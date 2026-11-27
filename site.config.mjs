@@ -10,7 +10,7 @@ export default {
 
   // Colors – restrained green accent
   colors: {
-    accent: "#9b5d43",
+    accent: "#884d35",
     accentDark: "#d59a79"
   },
 

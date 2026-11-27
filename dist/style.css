@@ -5,11 +5,12 @@
   --surface: #fffdf8;
   --surface-2: #eee9df;
   --fg: #292d27;
-  --muted: #73776d;
+  --muted: #62665d;
   --line: #ded9ce;
-  --accent: #9b5d43;
+  --accent: #884d35;
   --accent-hover: #824a34;
   --accent-soft: #f1e3d9;
+  --button-text: #fffaf4;
   --good: #476c55;
   --danger: #a34f43;
   --shadow: 0 12px 34px rgba(48, 43, 34, .07);
@@ -26,6 +27,7 @@
   --accent: #d59a79;
   --accent-hover: #e6b394;
   --accent-soft: #3c302a;
+  --button-text: #1c211d;
   --good: #9bc2a2;
   --danger: #e19a8f;
   --shadow: 0 12px 34px rgba(0, 0, 0, .18);
@@ -90,7 +92,7 @@ section[id] > h2, .how h2, .faqs h2, .related h2 { margin: 0 0 .3rem; font-famil
 .inwrap { position: relative; }
 .field input, .field select, .repeatable-control input, .repeatable-control select { width: 100%; min-width: 0; min-height: 46px; padding: .68rem .8rem; border: 1px solid var(--line); border-radius: 10px; outline: none; background: var(--bg); color: var(--fg); font: inherit; font-size: .95rem; transition: border-color .15s, box-shadow .15s, background .15s; }
 .field input:focus, .field select:focus, .repeatable-control input:focus, .repeatable-control select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 17%, transparent); }
-.field input::placeholder, .repeatable-control input::placeholder { color: var(--muted); opacity: .75; }
+.field input::placeholder, .repeatable-control input::placeholder { color: var(--muted); }
 .unit { position: absolute; right: .8rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: .85rem; pointer-events: none; }
 .help { display: block; margin-top: .35rem; color: var(--muted); font-size: .8rem; }
 .field[hidden] { display: none !important; }
@@ -105,7 +107,7 @@ section[id] > h2, .how h2, .faqs h2, .related h2 { margin: 0 0 .3rem; font-famil
 .repeatable-actions { display: flex; justify-content: flex-end; margin-top: .65rem; }
 .button { appearance: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .65rem 1rem; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: .9rem; font-weight: 750; cursor: pointer; transition: transform .15s, background .15s, border-color .15s; }
 .button:active { transform: translateY(1px); }
-.button-primary { background: var(--accent); border-color: var(--accent); color: #fffaf4; }
+.button-primary { background: var(--accent); border-color: var(--accent); color: var(--button-text); }
 .button-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .button-secondary { background: var(--surface); color: var(--fg); }
 .button-secondary:hover { border-color: var(--accent); background: var(--accent-soft); }
@@ -186,7 +188,7 @@ section[id] > h2, .how h2, .faqs h2, .related h2 { margin: 0 0 .3rem; font-famil
 .calculator-search-wrap:focus-within { border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent); }
 .calculator-search-wrap > span { font-size:1.65rem; line-height:1; }
 .calculator-search-wrap input { flex:1; width:100%; min-width:0; border:0; outline:0; background:transparent; color:var(--fg); font:inherit; font-size:1rem; }
-.calculator-search-wrap input::placeholder { color:var(--muted); opacity:.8; }
+.calculator-search-wrap input::placeholder { color:var(--muted); }
 .calculator-search-wrap kbd { padding:.15rem .45rem; border:1px solid var(--line); border-radius:5px; background:var(--surface); color:var(--muted); font: .75rem ui-monospace,monospace; }
 .search-empty { margin:.9rem 0 0; color:var(--muted); font-size:.9rem; }
 .search-empty button { padding:0; border:0; background:none; color:var(--accent); font:inherit; font-weight:750; text-decoration:underline; cursor:pointer; }

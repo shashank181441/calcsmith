@@ -8,6 +8,24 @@ import vm from "node:vm";
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const CALC_ROOT = join(ROOT, "calculators");
 const DIST_ROOT = join(ROOT, "dist");
+const STYLE_ROOT = join(ROOT, "static", "style.css");
+const site = (await import(pathToFileURL(join(ROOT, "site.config.mjs")).href)).default;
+
+function relativeLuminance(color) {
+  const channels = [1, 3, 5].map((start) => {
+    const channel = parseInt(color.slice(start, start + 2), 16) / 255;
+    return channel <= 0.04045
+      ? channel / 12.92
+      : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+}
+
+function contrastRatio(first, second) {
+  const [lighter, darker] = [relativeLuminance(first), relativeLuminance(second)]
+    .sort((a, b) => b - a);
+  return (lighter + 0.05) / (darker + 0.05);
+}
 
 function exampleValues(calc) {
   const values = {};
@@ -77,6 +95,32 @@ describe("Generated browser bundle", () => {
     assert.ok(result.some(row => row.label === "Total batch cost"));
     assert.ok(result.some(row => row.label === "Selling price per unit"));
     assert.ok(!result.some(row => row.label === "Error"));
+  });
+});
+
+describe("Accessibility color contrast", () => {
+  it("meets WCAG AA for reported text and button color combinations", () => {
+    const stylesheet = readFileSync(STYLE_ROOT, "utf8");
+    const lightTheme = stylesheet.match(/:root\s*\{([^}]+)\}/)[1];
+    const darkTheme = stylesheet.match(/:root\[data-theme="dark"\]\s*\{([^}]+)\}/)[1];
+    const token = (theme, name) =>
+      theme.match(new RegExp(`--${name}:\\s*(#[\\da-fA-F]{6})`))[1];
+
+    const checks = [
+      ["muted text on page", token(lightTheme, "muted"), token(lightTheme, "bg")],
+      ["muted text on section", token(lightTheme, "muted"), token(lightTheme, "surface-2")],
+      ["muted text on hero", token(lightTheme, "muted"), token(lightTheme, "accent-soft")],
+      ["accent text on section", site.colors.accent, token(lightTheme, "surface-2")],
+      ["accent text on hero", site.colors.accent, token(lightTheme, "accent-soft")],
+      ["light button text", token(lightTheme, "button-text"), site.colors.accent],
+      ["dark button text", token(darkTheme, "button-text"), token(darkTheme, "accent")],
+      ["dark button hover text", token(darkTheme, "button-text"), token(darkTheme, "accent-hover")],
+    ];
+
+    for (const [label, foreground, background] of checks) {
+      const ratio = contrastRatio(foreground, background);
+      assert.ok(ratio >= 4.5, `${label} contrast is ${ratio.toFixed(2)}:1`);
+    }
   });
 });
 

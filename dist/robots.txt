@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://makercost.example.com/sitemap.xml
+Sitemap: https://makercost.pshashank.com.np/sitemap.xml
