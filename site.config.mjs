@@ -3,7 +3,7 @@ export default {
   // Branding
   name: "MakerCost",
   tagline: "Know what your handmade products really cost.",
-  url: "https://makercost.example.com", // placeholder domain
+  url: "https://makercost.pshashank.com.np", // placeholder domain
   language: "en",
   locale: "en-US",
   currency: "USD",
