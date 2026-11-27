@@ -5,6 +5,10 @@ CalcSmith outputs plain static files to `dist/`. Any static host serves them.
 Before deploying, set `url` in `site.config.mjs` to your real domain — it feeds the
 canonical URLs and the sitemap.
 
+The build writes the sitemap to `dist/sitemap.xml`, served at
+`https://<your-domain>/sitemap.xml`. It also generates `dist/404.html`, which GitHub
+Pages and other static hosts can serve for unknown URLs.
+
 ## Vercel (fastest)
 
 ```bash
@@ -26,6 +30,8 @@ Framework preset: None. Build command `node build.js`, output directory `dist`.
 
 Build locally (or in an Action) and push `dist/` to the `gh-pages` branch. Note that
 project pages live under a subpath (`user.github.io/repo/`) — set `url` accordingly.
+The included Pages workflow uploads `dist/`; GitHub Pages automatically serves its
+`404.html` for missing pages.
 
 ## After the first deploy
 

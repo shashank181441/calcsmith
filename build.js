@@ -94,7 +94,7 @@ const esc = (s) =>
     .replace(/"/g, "&quot;");
 const url = (path) => `${site.url}${path}`;
 
-function shell({ title, description, path, body, jsonLd = [] }) {
+function shell({ title, description, path, body, jsonLd = [], noindex = false }) {
   const ld = jsonLd
     .map(
       (o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`,
@@ -110,7 +110,7 @@ function shell({ title, description, path, body, jsonLd = [] }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${esc(url(path))}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(url(path))}">`}
 <script>(function(){try{var t=localStorage.getItem("makercost-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}else{document.documentElement.dataset.theme="light";}}catch(e){document.documentElement.dataset.theme="light";}})();</script>
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/svg+xml" href="/makercost-icon.svg">
@@ -330,6 +330,30 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
 writeFileSync(join(OUT, "index.html"), indexPage());
+writeFileSync(
+  join(OUT, "404.html"),
+  shell({
+    title: `Page not found — ${site.name}`,
+    description: "The page you requested could not be found.",
+    path: "/404.html",
+    noindex: true,
+    body: `
+<article class="calc not-found" aria-labelledby="not-found-title">
+  <span class="not-found-mark"><img src="/makercost-icon.svg" alt="" aria-hidden="true" width="44" height="44"></span>
+  <p class="hero-kicker">404 · Page not found</p>
+  <h1 id="not-found-title">Looks like you've taken a wrong turn.</h1>
+  <p class="intro">The page may have moved, or the link may be out of date. Let’s get you back to making with clarity.</p>
+  <div class="not-found-actions">
+    <a class="button button-primary" href="/">Go to homepage</a>
+    <a class="button button-secondary" href="/#tools">Browse calculators</a>
+  </div>
+  <section class="not-found-explore" aria-label="Explore calculators">
+    <p>Or jump straight to a calculator</p>
+    <div class="not-found-links">${calcs.slice(0, 3).map((c) => `<a href="/${c.slug}/">${esc(c.h1)}</a>`).join("")}</div>
+  </section>
+</article>`,
+  }),
+);
 for (const c of calcs) {
   mkdirSync(join(OUT, c.slug), { recursive: true });
   writeFileSync(join(OUT, c.slug, "index.html"), calcPage(c));

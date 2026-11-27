@@ -41,3 +41,18 @@ describe("Generated calculator HTML", () => {
     });
   }
 });
+
+describe("Generated not-found page", () => {
+  it("writes a branded page with shared navigation and calculator links", () => {
+    const page = join(DIST, "404.html");
+    assert.ok(existsSync(page), `missing ${page}`);
+    const html = readFileSync(page, "utf8");
+    assert.match(html, /<header class="site-header">/);
+    assert.match(html, /<footer class="site-footer">/);
+    assert.match(html, /id="not-found-title"/);
+    assert.match(html, /<meta name="robots" content="noindex">/);
+    assert.doesNotMatch(html, /rel="canonical"/);
+    assert.match(html, /href="\/#tools"/);
+    assert.match(html, /class="not-found-links"/);
+  });
+});
