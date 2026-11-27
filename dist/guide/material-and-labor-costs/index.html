@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate Material and Labor Costs — MakerCost</title>
+<meta name="description" content="Guide on converting purchase quantities to consumed quantities, handling unit conversions, and accounting for labor hours and rates.">
+<link rel="canonical" href="https://makercost.example.com/guide/material-and-labor-costs/">
+<script>(function(){try{var t=localStorage.getItem("makercost-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}else{document.documentElement.dataset.theme="light";}}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/svg+xml" href="/makercost-icon.svg">
+<style>:root{--accent:#9b5d43;--accent-dark:#d59a79}</style>
+<!-- AdSense: set adsenseClientId in site.config.mjs once your account is approved -->
+
+
+    <meta property="og:title" content="${site.name}" />
+    <meta property="og:description" content="${site.tagline}" />
+    <meta property="og:url" content="${site.url}" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${site.name}" />
+    <meta name="twitter:description" content="${site.tagline}" />
+  
+</head>
+<body>
+<header class="site-header">
+<nav><a class="brand" href="/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost — Make with Clarity" width="400" height="90"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="400" height="90"></a>
+<div class="navlinks"><a href="/#everyday">Everyday</a><a href="/#money">Money</a><a href="/#tools">Calculators</a><a href="/guide/how-to-calculate-handmade-cost/">Guides</a></div>
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label>Dark mode</span></button>
+</nav>
+</header>
+<main>
+<article class="calc"><h1>How to Calculate Material and Labor Costs</h1>
+<h2>Purchase vs. consumption</h2>
+<p>Materials are bought in bulk (purchase quantity). Only a portion is used for a specific batch (consumed quantity). The engine converts both quantities to a common base unit before calculating the cost proportion.</p>
+<h2>Supported unit categories</h2>
+<p>The engine recognises three categories (see <a href="/guide/markup-vs-profit-margin/">Markup vs. Profit Margin</a> for details):</p>
+<ul>
+  <li>Mass: mg, g, kg, oz, lb</li>
+  <li>Volume: ml, L, fl oz</li>
+  <li>Count: pieces, units</li>
+</ul>
+<p>Both purchase and consumed units must belong to the same category; otherwise the calculator returns an error.</p>
+<h2>Example conversion</h2>
+<table>
+  <thead><tr><th>Material</th><th>Purchase qty</th><th>Purchase unit</th><th>Consumed qty</th><th>Consumed unit</th></tr></thead>
+  <tbody>
+    <tr><td>Wax</td><td>2</td><td>kg</td><td>1500</td><td>g</td></tr>
+    <tr><td>Essential oil</td><td>500</td><td>ml</td><td>0.3</td><td>L</td></tr>
+  </tbody>
+</table>
+<p>2 kg of wax = 2000 g. Consumed 1500 g → cost proportion = 1500 / 2000 = 0.75 of the purchase price.</p>
+<h2>Labor cost</h2>
+<p>Labor rows contain an <em>hours</em> field and an <em>hourly rate</em> field. The cost is simply <code>hours × rate</code>. Multiple labor rows are summed.</p>
+<h2>Process loss and double‑counting</h2>
+<p>Wastage is handled by specifying a consumed quantity that is lower than the purchase quantity. Do **not** also add a separate “wastage” line; the conversion already accounts for the proportion used.</p>
+<p>See the <a href="/guide/how-to-calculate-handmade-cost/">main cost guide</a> for a full example.</p>
+</article>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<div class="footer-brand-block"><a class="footer-brand" href="/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost" width="190" height="41"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="190" height="41"></a><p>Results are estimates for informational purposes only.<br>© 2026 MakerCost</p></div>
+<div class="footer-links"><a href="/about/">About</a><a href="/guide/how-to-calculate-handmade-cost/">Guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+</div></footer>
+<script src="/runtime.js" defer></script>
+<script src="/formulas.js" defer></script>
+</body>
+</html>

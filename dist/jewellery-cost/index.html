@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jewellery Cost Calculator — Batch Cost &amp; Pricing</title>
+<meta name="description" content="Calculate material, packaging, labor, and pricing for a batch of handmade jewellery. Supports repeatable components and automatic unit conversion.">
+<link rel="canonical" href="https://makercost.example.com/jewellery-cost/">
+<script>(function(){try{var t=localStorage.getItem("makercost-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}else{document.documentElement.dataset.theme="light";}}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/svg+xml" href="/makercost-icon.svg">
+<style>:root{--accent:#9b5d43;--accent-dark:#d59a79}</style>
+<!-- AdSense: set adsenseClientId in site.config.mjs once your account is approved -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Jewellery Cost Calculator","url":"https://makercost.example.com/jewellery-cost/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MakerCost","item":"https://makercost.example.com"},{"@type":"ListItem","position":2,"name":"Jewellery Cost Calculator","item":"https://makercost.example.com/jewellery-cost/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I add multiple material rows?","acceptedAnswer":{"@type":"Answer","text":"Yes – click the Add button next to Materials to add rows. Each row needs name, quantities, units, and price."}},{"@type":"Question","name":"What units are supported for materials?","acceptedAnswer":{"@type":"Answer","text":"Mass: mg, g, kg, oz, lb. Volume: ml, L, fl oz. Count: pieces, units. Purchase and consumed units must belong to the same category."}},{"@type":"Question","name":"How does the pricing method work?","acceptedAnswer":{"@type":"Answer","text":"Markup adds a percentage on top of unit cost. Target margin computes the selling price needed for the desired profit margin. Manual lets you set any price."}}]}</script>
+
+    <meta property="og:title" content="${site.name}" />
+    <meta property="og:description" content="${site.tagline}" />
+    <meta property="og:url" content="${site.url}" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${site.name}" />
+    <meta name="twitter:description" content="${site.tagline}" />
+  
+</head>
+<body>
+<header class="site-header">
+<nav><a class="brand" href="/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost — Make with Clarity" width="400" height="90"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="400" height="90"></a>
+<div class="navlinks"><a href="/#everyday">Everyday</a><a href="/#money">Money</a><a href="/#tools">Calculators</a><a href="/guide/how-to-calculate-handmade-cost/">Guides</a></div>
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label>Dark mode</span></button>
+</nav>
+</header>
+<main>
+
+<article class="calc">
+<h1>Jewellery Cost Calculator</h1>
+<p class="intro">Enter jewellery batch details, list materials, packaging, labor, and choose a pricing method to see costs and suggested selling price.</p>
+<form class="calc-form" data-config='{"slug":"jewellery-cost","locale":"en-US","currency":"USD","fields":[{"id":"productName","label":"Product name","type":"text","placeholder":"Silver Necklace","default":"Silver Necklace"},{"id":"jewelleryType","label":"Jewellery type","type":"select","default":"necklace","options":[{"value":"necklace","label":"Necklace"},{"value":"bracelet","label":"Bracelet"},{"value":"earrings","label":"Earrings"},{"value":"ring","label":"Ring"},{"value":"other","label":"Other"}]},{"id":"producedQty","label":"Batch quantity (units produced)","type":"number","min":0,"placeholder":"100","default":100,"step":"any"},{"id":"defectiveQty","label":"Defective units","type":"number","min":0,"placeholder":"0","default":0,"step":"any"},{"id":"currency","label":"Currency (ISO code)","type":"text","placeholder":"USD","default":"USD"},{"id":"materials","label":"Materials","type":"repeatable","subFields":[{"id":"name","label":"Material name","type":"text","placeholder":"Beads","default":"Beads"},{"id":"purchaseQty","label":"Purchase quantity","type":"number","min":0,"placeholder":"500","step":"any"},{"id":"purchaseUnit","label":"Purchase unit","type":"select","default":"g","options":[{"value":"mg","label":"mg"},{"value":"g","label":"g"},{"value":"kg","label":"kg"},{"value":"oz","label":"oz"},{"value":"lb","label":"lb"}]},{"id":"purchasePrice","label":"Purchase price (per purchaseQty)","type":"number","min":0,"placeholder":"10","step":"any"},{"id":"consumedQty","label":"Consumed quantity","type":"number","min":0,"placeholder":"400","step":"any"},{"id":"consumedUnit","label":"Consumed unit","type":"select","default":"g","options":[{"value":"mg","label":"mg"},{"value":"g","label":"g"},{"value":"kg","label":"kg"},{"value":"oz","label":"oz"},{"value":"lb","label":"lb"}]}]},{"id":"packaging","label":"Packaging","type":"repeatable","subFields":[{"id":"name","label":"Packaging name","type":"text","placeholder":"Jewellery box","default":"Jewellery box"},{"id":"purchaseQty","label":"Purchase quantity","type":"number","min":0,"placeholder":"200","step":"any"},{"id":"purchaseUnit","label":"Purchase unit","type":"select","default":"pieces","options":[{"value":"pieces","label":"pieces"},{"value":"units","label":"units"}]},{"id":"purchasePrice","label":"Purchase price (per purchaseQty)","type":"number","min":0,"placeholder":"5","step":"any"},{"id":"consumedQty","label":"Consumed quantity","type":"number","min":0,"placeholder":"150","step":"any"},{"id":"consumedUnit","label":"Consumed unit","type":"select","default":"pieces","options":[{"value":"pieces","label":"pieces"},{"value":"units","label":"units"}]}]},{"id":"labor","label":"Labor","type":"repeatable","subFields":[{"id":"name","label":"Task","type":"text","placeholder":"Assemble pieces","default":"Assemble pieces"},{"id":"hours","label":"Hours","type":"number","min":0,"placeholder":"2","step":"any"},{"id":"rate","label":"Hourly rate","type":"number","min":0,"placeholder":"15","step":"any"}]},{"id":"overhead","label":"Overhead (flat amount)","type":"number","min":0,"placeholder":"0","default":0,"step":"any"},{"id":"utilities","label":"Utilities (flat amount)","type":"number","min":0,"placeholder":"0","default":0,"step":"any"},{"id":"misc","label":"Miscellaneous expenses","type":"number","min":0,"placeholder":"0","default":0,"step":"any"},{"id":"pricingMode","label":"Pricing method","type":"select","default":"markup","options":[{"value":"markup","label":"Markup %"},{"value":"margin","label":"Target profit margin %"},{"value":"manual","label":"Manual selling price"}]},{"id":"markupPct","label":"Markup percentage","type":"number","min":0,"placeholder":"20","default":20,"step":"any"},{"id":"marginPct","label":"Target margin percentage","type":"number","min":0,"max":99,"placeholder":"25","default":25,"step":"any"},{"id":"manualPrice","label":"Manual selling price per unit","type":"number","min":0,"placeholder":"30","default":30,"step":"any"}]}' autocomplete="off">
+<div class="field" data-field="productName"><label for="productName">Product name</label><div class="inwrap"><input type="text" id="productName" name="productName" placeholder="Silver Necklace" value="Silver Necklace" required></div></div>
+<div class="field" data-field="jewelleryType"><label for="jewelleryType">Jewellery type</label><div class="inwrap"><select id="jewelleryType" name="jewelleryType" required><option value="necklace" selected>Necklace</option><option value="bracelet">Bracelet</option><option value="earrings">Earrings</option><option value="ring">Ring</option><option value="other">Other</option></select></div></div>
+<div class="field" data-field="producedQty"><label for="producedQty">Batch quantity (units produced)</label><div class="inwrap"><input type="number" id="producedQty" name="producedQty" min="0" step="any" placeholder="100" value="100" required></div></div>
+<div class="field" data-field="defectiveQty"><label for="defectiveQty">Defective units</label><div class="inwrap"><input type="number" id="defectiveQty" name="defectiveQty" min="0" step="any" placeholder="0" value="0" required></div></div>
+<div class="field" data-field="currency"><label for="currency">Currency (ISO code)</label><div class="inwrap"><input type="text" id="currency" name="currency" placeholder="USD" value="USD" required></div></div>
+<fieldset class="field repeatable-field" data-repeatable="materials">
+      <legend>Materials</legend>
+      <div class="repeatable-rows" data-rows="materials"></div>
+      <button type="button" class="button button-secondary add-row" data-add="materials">Add material</button>
+      
+    </fieldset>
+<fieldset class="field repeatable-field" data-repeatable="packaging">
+      <legend>Packaging</legend>
+      <div class="repeatable-rows" data-rows="packaging"></div>
+      <button type="button" class="button button-secondary add-row" data-add="packaging">Add packaging</button>
+      
+    </fieldset>
+<fieldset class="field repeatable-field" data-repeatable="labor">
+      <legend>Labor</legend>
+      <div class="repeatable-rows" data-rows="labor"></div>
+      <button type="button" class="button button-secondary add-row" data-add="labor">Add labor</button>
+      
+    </fieldset>
+<div class="field" data-field="overhead"><label for="overhead">Overhead (flat amount)</label><div class="inwrap"><input type="number" id="overhead" name="overhead" min="0" step="any" placeholder="0" value="0" required></div></div>
+<div class="field" data-field="utilities"><label for="utilities">Utilities (flat amount)</label><div class="inwrap"><input type="number" id="utilities" name="utilities" min="0" step="any" placeholder="0" value="0" required></div></div>
+<div class="field" data-field="misc"><label for="misc">Miscellaneous expenses</label><div class="inwrap"><input type="number" id="misc" name="misc" min="0" step="any" placeholder="0" value="0" required></div></div>
+<div class="field" data-field="pricingMode"><label for="pricingMode">Pricing method</label><div class="inwrap"><select id="pricingMode" name="pricingMode" required><option value="markup" selected>Markup %</option><option value="margin">Target profit margin %</option><option value="manual">Manual selling price</option></select></div></div>
+<div class="field" data-field="markupPct"><label for="markupPct">Markup percentage</label><div class="inwrap"><input type="number" id="markupPct" name="markupPct" min="0" step="any" placeholder="20" value="20" required></div></div>
+<div class="field" data-field="marginPct"><label for="marginPct">Target margin percentage</label><div class="inwrap"><input type="number" id="marginPct" name="marginPct" min="0" max="99" step="any" placeholder="25" value="25" required></div></div>
+<div class="field" data-field="manualPrice"><label for="manualPrice">Manual selling price per unit</label><div class="inwrap"><input type="number" id="manualPrice" name="manualPrice" min="0" step="any" placeholder="30" value="30" required></div></div>
+<div class="form-actions">
+  <button type="submit" class="button button-primary">Calculate</button>
+  <button type="button" class="button button-secondary" data-reset>Reset</button>
+</div>
+<div class="results" aria-live="polite" aria-atomic="true"></div>
+</form>
+<section class="how"><h2>How it works</h2><p>This calculator gathers jewellery batch details, materials, packaging, and labor, then uses the MakerCost costing engine to compute total costs, unit cost, and pricing based on the selected method.</p><p>Materials, packaging, and labor are entered via repeatable tables. The engine handles unit conversion and validates inputs.</p></section>
+<section class="faqs"><h2>FAQ</h2><h3>Can I add multiple material rows?</h3><p>Yes – click the Add button next to Materials to add rows. Each row needs name, quantities, units, and price.</p><h3>What units are supported for materials?</h3><p>Mass: mg, g, kg, oz, lb. Volume: ml, L, fl oz. Count: pieces, units. Purchase and consumed units must belong to the same category.</p><h3>How does the pricing method work?</h3><p>Markup adds a percentage on top of unit cost. Target margin computes the selling price needed for the desired profit margin. Manual lets you set any price.</p></section>
+<section class="related"><h2>Related calculators</h2><ul><li><a href="/candle-cost/">Candle Cost Calculator</a></li><li><a href="/handmade-product-cost/">Handmade Product Cost Calculator</a></li><li><a href="/soap-cost/">Soap Cost Calculator</a></li></ul></section>
+</article>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<div class="footer-brand-block"><a class="footer-brand" href="/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost" width="190" height="41"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="190" height="41"></a><p>Results are estimates for informational purposes only.<br>© 2026 MakerCost</p></div>
+<div class="footer-links"><a href="/about/">About</a><a href="/guide/how-to-calculate-handmade-cost/">Guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+</div></footer>
+<script src="/runtime.js" defer></script>
+<script src="/formulas.js" defer></script>
+</body>
+</html>

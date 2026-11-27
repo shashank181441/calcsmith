@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MakerCost — Handmade Product Cost &amp; Pricing Calculators</title>
+<meta name="description" content="Calculate the true cost of handmade candles, soap, jewellery and other products. Add materials, packaging, labour and overhead to find unit costs and suggested selling prices.">
+<link rel="canonical" href="https://makercost.example.com/">
+<script>(function(){try{var t=localStorage.getItem("makercost-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}else{document.documentElement.dataset.theme="light";}}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/svg+xml" href="/makercost-icon.svg">
+<style>:root{--accent:#9b5d43;--accent-dark:#d59a79}</style>
+<!-- AdSense: set adsenseClientId in site.config.mjs once your account is approved -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MakerCost","url":"https://makercost.example.com"}</script>
+
+    <meta property="og:title" content="${site.name}" />
+    <meta property="og:description" content="${site.tagline}" />
+    <meta property="og:url" content="${site.url}" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${site.name}" />
+    <meta name="twitter:description" content="${site.tagline}" />
+  
+</head>
+<body>
+<header class="site-header">
+<nav><a class="brand" href="/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost — Make with Clarity" width="400" height="90"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="400" height="90"></a>
+<div class="navlinks"><a href="/#everyday">Everyday</a><a href="/#money">Money</a><a href="/#tools">Calculators</a><a href="/guide/how-to-calculate-handmade-cost/">Guides</a></div>
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label>Dark mode</span></button>
+</nav>
+</header>
+<main>
+
+<section class="home-hero" aria-labelledby="home-title">
+  <div class="home-hero-copy">
+    <p class="hero-kicker">Free tools for makers</p>
+    <h1 id="home-title">Know what your handmade products <em>really cost.</em></h1>
+    <p class="home-hero-description">Add up materials, packaging, labour and overhead. Understand your true unit cost and choose a selling price with confidence.</p>
+    <div class="hero-proof"><span>✓ Free to use</span><span>✓ No account required</span><span>✓ Calculations stay in your browser</span></div>
+  </div>
+  <div class="featured-calculator" aria-label="Featured calculator">
+    <div class="featured-topline"><img class="featured-icon" src="/makercost-icon.svg" alt="" aria-hidden="true" width="38" height="38"><span class="featured-label">Start here · Featured calculator</span></div>
+    <h2>Candle Cost Calculator</h2>
+    <p>Enter candle batch details, list materials, packaging, labor, and choose a pricing method to see costs and suggested selling price.</p>
+    <a class="button button-primary featured-button" href="/candle-cost/">Start calculating <span aria-hidden="true">→</span></a>
+    <span class="featured-note">A guided breakdown from batch costs to suggested price.</span>
+  </div>
+</section>
+<section class="find-calculator" aria-labelledby="find-calculator-title">
+  <div class="find-heading"><div><p class="hero-kicker">Find your tool</p><h2 id="find-calculator-title">What are you making?</h2><p class="blurb">Jump straight to the calculator you need.</p></div><span class="calculator-count">7 free calculators</span></div>
+  <label class="calculator-search-wrap" for="calculator-search"><span aria-hidden="true">⌕</span><input id="calculator-search" type="search" placeholder="Search candles, soap, jewellery..." autocomplete="off" data-calculator-search><kbd>/</kbd></label>
+  <p class="search-empty" data-search-empty hidden>No calculators match that search. Try another product or <button type="button" data-clear-search>clear your search</button>.</p>
+</section>
+<section class="calculator-section" id="everyday" data-calculator-section><div class="section-heading"><div><h2>Everyday</h2><p class="blurb">Quick math for daily life.</p></div></div>
+<div class="cards"><a class="card calculator-card" data-calculator-card data-search="percentage calculator find x% of a number, what percent one number is of another, or the change between two values. everyday" href="/percentage-calculator/"><h3>Percentage Calculator</h3><p>Find X% of a number, what percent one number is of another, or the change between two values.</p><span class="card-link">Open calculator <span aria-hidden="true">↗</span></span></a><a class="card calculator-card" data-calculator-card data-search="tip calculator work out the tip, the total, and how much each person pays. everyday" href="/tip-calculator/"><h3>Tip Calculator</h3><p>Work out the tip, the total, and how much each person pays.</p><span class="card-link">Open calculator <span aria-hidden="true">↗</span></span></a></div></section>
+<section class="calculator-section" id="money" data-calculator-section><div class="section-heading"><div><h2>Money</h2><p class="blurb">Interest, growth and savings.</p></div></div>
+<div class="cards"><a class="card calculator-card" data-calculator-card data-search="compound interest calculator enter a starting amount, an annual rate and a time span to see what compounding does. money" href="/compound-interest-calculator/"><h3>Compound Interest Calculator</h3><p>Enter a starting amount, an annual rate and a time span to see what compounding does.</p><span class="card-link">Open calculator <span aria-hidden="true">↗</span></span></a></div></section>
+<section class="calculator-section" id="tools" data-calculator-section><div class="section-heading"><div><h2>Calculators</h2><p class="blurb">Handmade product costing &amp; pricing tools.</p></div></div>
+<div class="cards"><a class="card calculator-card" data-calculator-card data-search="candle cost calculator enter candle batch details, list materials, packaging, labor, and choose a pricing method to see costs and suggested selling price. calculators" href="/candle-cost/"><h3>Candle Cost Calculator</h3><p>Enter candle batch details, list materials, packaging, labor, and choose a pricing method to see costs and suggested selling price.</p><span class="card-link">Open calculator <span aria-hidden="true">↗</span></span></a><a class="card calculator-card" data-calculator-card data-search="handmade product cost calculator enter product batch details, list materials, packaging, labor, and choose a pricing method to see costs and suggested selling price. calculators" href="/handmade-product-cost/"><h3>Handmade Product Cost Calculator</h3><p>Enter product batch details, list materials, packaging, labor, and choose a pricing method to see costs and suggested selling price.</p><span class="card-link">Open calculator <span aria-hidden="true">↗</span></span></a><a class="card calculator-card" data-calculator-card data-search="jewellery cost calculator enter jewellery batch details, list materials, packaging, labor, and choose a pricing method to see costs and suggested selling price. calculators" href="/jewellery-cost/"><h3>Jewellery Cost Calculator</h3><p>Enter jewellery batch details, list materials, packaging, labor, and choose a pricing method to see costs and suggested selling price.</p><span class="card-link">Open calculator <span aria-hidden="true">↗</span></span></a><a class="card calculator-card" data-calculator-card data-search="soap cost calculator enter soap batch details, list materials, packaging, labor, and choose a pricing method to see costs and suggested selling price. calculators" href="/soap-cost/"><h3>Soap Cost Calculator</h3><p>Enter soap batch details, list materials, packaging, labor, and choose a pricing method to see costs and suggested selling price.</p><span class="card-link">Open calculator <span aria-hidden="true">↗</span></span></a></div></section>
+<section class="home-how"><div><p class="hero-kicker">Simple, useful, transparent</p><h2>From materials to a price you can stand behind.</h2><p>MakerCost helps you account for the costs that are easy to overlook, so your prices reflect the work and resources behind every product.</p></div><ol><li><span>01</span><div><strong>Enter your batch</strong><small>Set your quantity and production details.</small></div></li><li><span>02</span><div><strong>Add every cost</strong><small>Include materials, packaging, labour and overhead.</small></div></li><li><span>03</span><div><strong>Review your price</strong><small>See your unit cost and pricing breakdown.</small></div></li></ol></section>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<div class="footer-brand-block"><a class="footer-brand" href="/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost" width="190" height="41"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="190" height="41"></a><p>Results are estimates for informational purposes only.<br>© 2026 MakerCost</p></div>
+<div class="footer-links"><a href="/about/">About</a><a href="/guide/how-to-calculate-handmade-cost/">Guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+</div></footer>
+<script src="/runtime.js" defer></script>
+<script src="/formulas.js" defer></script>
+</body>
+</html>

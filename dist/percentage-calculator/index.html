@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percentage Calculator — What is X% of Y? (Free, Instant)</title>
+<meta name="description" content="Free percentage calculator: find X% of a number, what percent X is of Y, and percentage change. Instant results, no signup.">
+<link rel="canonical" href="https://makercost.example.com/percentage-calculator/">
+<script>(function(){try{var t=localStorage.getItem("makercost-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}else{document.documentElement.dataset.theme="light";}}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/svg+xml" href="/makercost-icon.svg">
+<style>:root{--accent:#9b5d43;--accent-dark:#d59a79}</style>
+<!-- AdSense: set adsenseClientId in site.config.mjs once your account is approved -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Percentage Calculator","url":"https://makercost.example.com/percentage-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MakerCost","item":"https://makercost.example.com"},{"@type":"ListItem","position":2,"name":"Percentage Calculator","item":"https://makercost.example.com/percentage-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate a percentage without a calculator?","acceptedAnswer":{"@type":"Answer","text":"Divide the percentage by 100 and multiply. A shortcut: 10% is the number with the decimal point moved one place left; 5% is half of that; 1% is two places left."}},{"@type":"Question","name":"Can percentage change be more than 100%?","acceptedAnswer":{"@type":"Answer","text":"Yes. Going from 50 to 150 is a 200% increase. Anything more than doubling is an increase above 100%."}}]}</script>
+
+    <meta property="og:title" content="${site.name}" />
+    <meta property="og:description" content="${site.tagline}" />
+    <meta property="og:url" content="${site.url}" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${site.name}" />
+    <meta name="twitter:description" content="${site.tagline}" />
+  
+</head>
+<body>
+<header class="site-header">
+<nav><a class="brand" href="/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost — Make with Clarity" width="400" height="90"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="400" height="90"></a>
+<div class="navlinks"><a href="/#everyday">Everyday</a><a href="/#money">Money</a><a href="/#tools">Calculators</a><a href="/guide/how-to-calculate-handmade-cost/">Guides</a></div>
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label>Dark mode</span></button>
+</nav>
+</header>
+<main>
+
+<article class="calc">
+<h1>Percentage Calculator</h1>
+<p class="intro">Find X% of a number, what percent one number is of another, or the change between two values.</p>
+<form class="calc-form" data-config='{"slug":"percentage-calculator","locale":"en-US","currency":"USD","fields":[{"id":"mode","label":"What do you want to know?","type":"select","default":"of","options":[{"value":"of","label":"What is X% of Y?"},{"value":"is","label":"X is what percent of Y?"},{"value":"change","label":"Percentage change from X to Y"}]},{"id":"x","label":"X","type":"number","placeholder":"25","default":25,"step":"any"},{"id":"y","label":"Y","type":"number","placeholder":"200","default":200,"step":"any"}]}' autocomplete="off">
+<div class="field" data-field="mode"><label for="mode">What do you want to know?</label><div class="inwrap"><select id="mode" name="mode" required><option value="of" selected>What is X% of Y?</option><option value="is">X is what percent of Y?</option><option value="change">Percentage change from X to Y</option></select></div></div>
+<div class="field" data-field="x"><label for="x">X</label><div class="inwrap"><input type="number" id="x" name="x" step="any" placeholder="25" value="25" required></div></div>
+<div class="field" data-field="y"><label for="y">Y</label><div class="inwrap"><input type="number" id="y" name="y" step="any" placeholder="200" value="200" required></div></div>
+<div class="form-actions">
+  <button type="submit" class="button button-primary">Calculate</button>
+  <button type="button" class="button button-secondary" data-reset>Reset</button>
+</div>
+<div class="results" aria-live="polite" aria-atomic="true"></div>
+</form>
+<section class="how"><h2>How it works</h2><p>To find X% of a number, divide X by 100 and multiply by the number. For example, 25% of 200 is 25 ÷ 100 × 200 = 50.</p><p>To find what percent X is of Y, divide X by Y and multiply by 100. Percentage change compares an old and a new value: (new − old) ÷ |old| × 100.</p></section>
+<section class="faqs"><h2>FAQ</h2><h3>How do I calculate a percentage without a calculator?</h3><p>Divide the percentage by 100 and multiply. A shortcut: 10% is the number with the decimal point moved one place left; 5% is half of that; 1% is two places left.</p><h3>Can percentage change be more than 100%?</h3><p>Yes. Going from 50 to 150 is a 200% increase. Anything more than doubling is an increase above 100%.</p></section>
+<section class="related"><h2>Related calculators</h2><ul><li><a href="/tip-calculator/">Tip Calculator</a></li></ul></section>
+</article>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<div class="footer-brand-block"><a class="footer-brand" href="/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost" width="190" height="41"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="190" height="41"></a><p>Results are estimates for informational purposes only.<br>© 2026 MakerCost</p></div>
+<div class="footer-links"><a href="/about/">About</a><a href="/guide/how-to-calculate-handmade-cost/">Guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+</div></footer>
+<script src="/runtime.js" defer></script>
+<script src="/formulas.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate the Cost of Handmade Products — MakerCost</title>
+<meta name="description" content="Learn how to calculate material, packaging, labor, overhead, utilities and other expenses for handmade products, and derive batch vs unit cost with a worked example.">
+<link rel="canonical" href="https://makercost.example.com/guide/how-to-calculate-handmade-cost/">
+<script>(function(){try{var t=localStorage.getItem("makercost-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}else{document.documentElement.dataset.theme="light";}}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/svg+xml" href="/makercost-icon.svg">
+<style>:root{--accent:#9b5d43;--accent-dark:#d59a79}</style>
+<!-- AdSense: set adsenseClientId in site.config.mjs once your account is approved -->
+
+
+    <meta property="og:title" content="${site.name}" />
+    <meta property="og:description" content="${site.tagline}" />
+    <meta property="og:url" content="${site.url}" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${site.name}" />
+    <meta name="twitter:description" content="${site.tagline}" />
+  
+</head>
+<body>
+<header class="site-header">
+<nav><a class="brand" href="/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost — Make with Clarity" width="400" height="90"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="400" height="90"></a>
+<div class="navlinks"><a href="/#everyday">Everyday</a><a href="/#money">Money</a><a href="/#tools">Calculators</a><a href="/guide/how-to-calculate-handmade-cost/">Guides</a></div>
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label>Dark mode</span></button>
+</nav>
+</header>
+<main>
+<article class="calc"><h1>How to Calculate the Cost of Handmade Products</h1>
+<h2>Components of a handmade‑product cost</h2>
+<p>Every batch incurs costs from the following categories:</p>
+<ul>
+  <li><strong>Materials</strong>: raw components purchased (e.g., beads, wax, wood). Use the purchase quantity and price, then specify how much is actually consumed in the batch.</li>
+  <li><strong>Packaging</strong>: boxes, pouches, labels, etc.</li>
+  <li><strong>Labor</strong>: time spent on cutting, assembling, finishing, etc., multiplied by an hourly rate.</li>
+  <li><strong>Overhead</strong>: fixed costs such as studio rent, tools depreciation.</li>
+  <li><strong>Utilities</strong>: electricity, water, gas used during production.</li>
+  <li><strong>Miscellaneous</strong>: any other expenses that don’t fit the categories above.</li>
+</ul>
+<h2>Batch cost vs. unit cost</h2>
+<p>The engine sums all categories to give <em>Total batch cost</em>. To find the <em>cost per sellable unit</em>, subtract defective units from the produced quantity and divide the batch cost by the sellable quantity.</p>
+<h2>Worked numerical example</h2>
+<table>
+  <thead><tr><th>Item</th><th>Purchase qty</th><th>Purchase unit</th><th>Purchase price</th><th>Consumed qty</th><th>Consumed unit</th></tr></thead>
+  <tbody>
+    <tr><td>Beads</td><td>1000</td><td>g</td><td>15 USD</td><td>800</td><td>g</td></tr>
+    <tr><td>Wire</td><td>200</td><td>g</td><td>5 USD</td><td>150</td><td>g</td></tr>
+    <tr><td>Jewellery box</td><td>200</td><td>pieces</td><td>4 USD</td><td>150</td><td>pieces</td></tr>
+  </tbody>
+</table>
+<p>Labor: 3 hours @ 12 USD/h = 36 USD</p>
+<p>Overhead: 20 USD, Utilities: 5 USD, Miscellaneous: 0 USD</p>
+<p>Produced quantity: 200 units, Defective: 10 units → sellable = 190.</p>
+<p>The calculator (Jewellery Cost Calculator) computes a total batch cost of <strong>≈ 126 USD</strong> and a unit cost of <strong>≈ 0.66 USD</strong>.</p>
+<h2>Next steps</h2>
+<p>Choose a pricing method (markup, target margin, or manual price) to obtain a selling price.</p>
+<p>Read the <a href="/guide/material-and-labor-costs/">Material and Labor Costs guide</a> for conversion details.</p>
+<p>Read the <a href="/guide/markup-vs-profit-margin/">Markup vs. Profit Margin guide</a> for pricing theory.</p>
+<p>Use the <a href="/jewellery-cost/">Jewellery Cost Calculator</a> to apply these numbers.</p>
+</article>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<div class="footer-brand-block"><a class="footer-brand" href="/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost" width="190" height="41"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="190" height="41"></a><p>Results are estimates for informational purposes only.<br>© 2026 MakerCost</p></div>
+<div class="footer-links"><a href="/about/">About</a><a href="/guide/how-to-calculate-handmade-cost/">Guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+</div></footer>
+<script src="/runtime.js" defer></script>
+<script src="/formulas.js" defer></script>
+</body>
+</html>

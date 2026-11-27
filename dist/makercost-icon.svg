@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" role="img" aria-labelledby="title">
+  <title id="title">MakerCost icon</title>
+  <rect x="2" y="2" width="84" height="84" rx="22" fill="#F3E9DC"/>
+  <path d="M15 27 36 14h29a8 8 0 0 1 8 8v43a8 8 0 0 1-8 8H23a8 8 0 0 1-8-8V33Z"
+        fill="none" stroke="#29483E" stroke-width="4.2" stroke-linejoin="round"/>
+  <circle cx="64" cy="27" r="4.2" fill="#C87558"/>
+  <path d="M29 59V48M45 59V38M61 59V31" stroke-linecap="round" stroke-width="7" />
+  <path d="M29 59V48M61 59V31" stroke="#29483E"/>
+  <path d="M45 59V38" stroke="#C87558"/>
+  <path d="M26 67h39" stroke="#29483E" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
