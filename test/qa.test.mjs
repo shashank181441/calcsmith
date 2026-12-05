@@ -4,6 +4,7 @@ import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import vm from "node:vm";
+import { createDevServer } from "../dev.js";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const CALC_ROOT = join(ROOT, "calculators");
@@ -249,5 +250,27 @@ describe("Generated page metadata", () => {
     assert.ok(existsSync(join(DIST_ROOT, "makercost-social.png")));
     assert.ok(existsSync(join(DIST_ROOT, "favicon-32x32.png")));
     assert.ok(existsSync(join(DIST_ROOT, "apple-touch-icon.png")));
+  });
+});
+
+describe("404 responses", () => {
+  it("serves the generated not-found page with an HTTP 404 status", async () => {
+    const server = createDevServer();
+    await new Promise((resolve, reject) => {
+      server.once("error", reject);
+      server.listen(0, "127.0.0.1", resolve);
+    });
+
+    try {
+      const address = server.address();
+      const response = await fetch(`http://127.0.0.1:${address.port}/missing-page/`);
+      assert.equal(response.status, 404);
+      assert.match(response.headers.get("content-type"), /text\/html/);
+      assert.match(await response.text(), /Looks like you've taken a wrong turn/);
+    } finally {
+      await new Promise((resolve, reject) => {
+        server.close((error) => error ? reject(error) : resolve());
+      });
+    }
   });
 });

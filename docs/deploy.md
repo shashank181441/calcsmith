@@ -6,8 +6,9 @@ Before deploying, set `url` in `site.config.mjs` to your real domain — it feed
 canonical URLs and the sitemap.
 
 The build writes the sitemap to `dist/sitemap.xml`, served at
-`https://<your-domain>/sitemap.xml`. It also generates `dist/404.html`, which GitHub
-Pages and other static hosts can serve for unknown URLs.
+`https://<your-domain>/sitemap.xml`. It also generates a branded `dist/404.html`.
+Publish the `dist/` directory unchanged so static hosts can serve that page for
+unknown URLs with an HTTP 404 status.
 
 ## Vercel (fastest)
 
