@@ -126,6 +126,16 @@ section[id] > h2, .how h2, .faqs h2, .related h2 { margin: 0 0 .3rem; font-famil
 .result-value { text-align: right; font-variant-numeric: tabular-nums; }
 .result-primary .result-label, .result-primary .result-value { color: var(--good); font-weight: 800; }
 .result-primary .result-value { font-size: 1.15rem; }
+.result-total, .result-price, .result-profit, .result-unit-profit { padding: .8rem .85rem; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); }
+.result-total .result-label, .result-total .result-value { color: var(--fg); font-weight: 750; }
+.result-price { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: var(--accent-soft); }
+.result-price .result-label, .result-price .result-value { color: var(--accent); font-weight: 800; }
+.result-price .result-value { font-size: 1.3rem; }
+.result-profit, .result-unit-profit { border-color: color-mix(in srgb, var(--good) 38%, var(--line)); background: color-mix(in srgb, var(--good) 8%, var(--surface)); }
+.result-profit .result-label, .result-profit .result-value, .result-unit-profit .result-label, .result-unit-profit .result-value { color: var(--good); font-weight: 800; }
+.result-profit .result-value { font-size: 1.2rem; }
+.result-negative { border-color: color-mix(in srgb, var(--danger) 38%, var(--line)); background: color-mix(in srgb, var(--danger) 8%, var(--surface)); }
+.result-negative .result-label, .result-negative .result-value { color: var(--danger); }
 .result-hint { grid-column: 1 / -1; color: var(--muted); font-size: .82rem; }
 .validation-message { grid-column: 1 / -1; margin: 0; padding: .7rem .85rem; border-radius: 10px; background: color-mix(in srgb, var(--danger) 10%, var(--surface)); color: var(--danger); font-size: .9rem; }
 .how, .faqs, .related { margin: 3rem 0 0; max-width: 780px; }

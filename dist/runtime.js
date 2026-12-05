@@ -271,13 +271,48 @@
       out.classList.remove("on");
       return;
     }
+    var resultPriority = {
+      "Total batch cost": 0,
+      "Selling price per unit": 1,
+      "Total profit": 2,
+      "Profit per unit": 3
+    };
+    var hasCostingSummary = rows.some(function (item) {
+      return Object.prototype.hasOwnProperty.call(resultPriority, item.label);
+    });
+    if (hasCostingSummary) {
+      rows = rows.slice().sort(function (a, b) {
+        var aPriority = Object.prototype.hasOwnProperty.call(resultPriority, a.label)
+          ? resultPriority[a.label]
+          : Number.MAX_SAFE_INTEGER;
+        var bPriority = Object.prototype.hasOwnProperty.call(resultPriority, b.label)
+          ? resultPriority[b.label]
+          : Number.MAX_SAFE_INTEGER;
+        return aPriority - bPriority;
+      });
+    }
     var heading = document.createElement("h2");
     heading.className = "results-title";
     heading.textContent = (languages[document.documentElement.lang] || languages.en).costingResults;
     out.appendChild(heading);
     rows.forEach(function (item, index) {
       var row = document.createElement("div");
-      row.className = "result-row" + (index === 0 ? " result-primary" : "");
+      var resultClass = item.label === "Total batch cost"
+        ? " result-total"
+        : item.label === "Selling price per unit"
+          ? " result-price"
+          : item.label === "Total profit"
+            ? " result-profit"
+            : item.label === "Profit per unit"
+              ? " result-unit-profit"
+              : "";
+      var isProfitOrLoss = item.label === "Total profit" || item.label === "Profit per unit";
+      if (isProfitOrLoss && typeof item.value === "number") {
+        resultClass += item.value < 0 ? " result-negative" : " result-positive";
+      }
+      row.className = "result-row" +
+        (index === 0 && !hasCostingSummary ? " result-primary" : "") +
+        resultClass;
       var label = document.createElement("span");
       label.className = "result-label";
       label.textContent = window.CalcSmithI18n ? window.CalcSmithI18n.translate(item.label) : escapeText(item.label);
