@@ -38,29 +38,6 @@
     }}
   };
 
-  function applyLanguage(code) {
-    var selected = languages[code] || languages.en;
-    document.documentElement.lang = code;
-    document.documentElement.dir = selected.dir;
-    document.querySelectorAll("[data-i18n]").forEach(function (element) {
-      var key = element.getAttribute("data-i18n");
-      if (selected[key]) element.textContent = selected[key];
-    });
-    document.querySelectorAll("[data-i18n-key]").forEach(function (element) {
-      var key = element.getAttribute("data-i18n-key");
-      var value = selected.fields && selected.fields[key];
-      if (value) element.textContent = value;
-    });
-    var cfgLocale = document.querySelector(".calc-form");
-    if (cfgLocale) {
-      try {
-        var cfg = JSON.parse(cfgLocale.getAttribute("data-config"));
-        cfg.locale = selected.locale;
-        cfgLocale.setAttribute("data-config", JSON.stringify(cfg).replace(/'/g, "&#39;"));
-      } catch (_) {}
-    }
-  }
-
   function setupLanguage() {
     var select = document.querySelector("[data-language-select]");
     if (!select) return;
@@ -69,12 +46,12 @@
     var i18n = window.CalcSmithI18n;
     var initial = i18n ? i18n.resolveCode(saved || navigator.language || "en") : "en";
     select.value = initial;
-    applyLanguage(initial);
     if (i18n) i18n.apply(initial);
     select.addEventListener("change", function () {
       try { localStorage.setItem("makercost-language", select.value); } catch (_) {}
-      applyLanguage(select.value);
       if (i18n) i18n.apply(select.value);
+      var search = document.querySelector("[data-calculator-search]");
+      if (search) search.dispatchEvent(new Event("input", { bubbles: true }));
     });
   }
   setupLanguage();
@@ -130,11 +107,19 @@
     var empty = document.querySelector("[data-search-empty]");
     var clear = document.querySelector("[data-clear-search]");
 
+    function normalize(value) {
+      return String(value || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLocaleLowerCase();
+    }
+
     function filter() {
-      var query = input.value.trim().toLocaleLowerCase();
+      var query = normalize(input.value.trim());
       var visible = 0;
       cards.forEach(function (card) {
-        var matches = !query || (card.getAttribute("data-search") || "").indexOf(query) !== -1;
+        var searchable = normalize((card.getAttribute("data-search") || "") + " " + (card.textContent || ""));
+        var matches = !query || searchable.indexOf(query) !== -1;
         card.hidden = !matches;
         if (matches) visible += 1;
       });

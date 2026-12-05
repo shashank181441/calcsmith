@@ -114,6 +114,30 @@ describe("Language support", () => {
     assert.match(i18n, /ar/);
     assert.match(i18n, /hi/);
   });
+
+  it("translates homepage proof points, calculator descriptions, and percentage help", () => {
+    const source = readFileSync(join(ROOT, "static", "i18n.js"), "utf8");
+    const document = { documentElement: { lang: "en" } };
+    const window = {};
+    vm.runInNewContext(source, { window, document });
+    const i18n = window.CalcSmithI18n;
+    const sample = [
+      "✓ Free to use",
+      "Enter candle batch details, list materials, packaging, labor, and choose a pricing method to see costs and suggested selling price.",
+      "To find X% of a number, divide X by 100 and multiply by the number. For example, 25% of 200 is 25 ÷ 100 × 200 = 50.",
+      "Divide the percentage by 100 and multiply. A shortcut: 10% is the number with the decimal point moved one place left; 5% is half of that; 1% is two places left.",
+      "Can percentage change be more than 100%?",
+      "Yes. Going from 50 to 150 is a 200% increase. Anything more than doubling is an increase above 100%."
+    ];
+    for (const language of site.languages) {
+      document.documentElement.lang = language.code;
+      for (const text of sample) {
+        const translated = i18n.translate(text);
+        assert.ok(translated, `${language.code} translated ${text}`);
+        if (language.code !== "en") assert.notEqual(translated, text, `${language.code} left text untranslated: ${text}`);
+      }
+    }
+  });
 });
 
 describe("Accessibility color contrast", () => {
