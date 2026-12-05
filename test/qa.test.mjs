@@ -98,6 +98,18 @@ describe("Generated browser bundle", () => {
   });
 });
 
+describe("Language support", () => {
+  it("declares and renders all supported languages", () => {
+    const expected = ["en", "zh-CN", "zh-TW", "es", "ar", "pt", "fr", "de", "ja", "ru", "hi"];
+    assert.deepEqual(site.languages.map((language) => language.code), expected);
+    const html = readFileSync(join(DIST_ROOT, "index.html"), "utf8");
+    assert.match(html, /data-language-select/);
+    for (const code of expected) {
+      assert.match(html, new RegExp(`<option value="${code}"`));
+    }
+  });
+});
+
 describe("Accessibility color contrast", () => {
   it("meets WCAG AA for reported text and button color combinations", () => {
     const stylesheet = readFileSync(STYLE_ROOT, "utf8");

@@ -103,6 +103,12 @@ function shell({ title, description, path, body, jsonLd = [], noindex = false })
   const adsense = site.adsenseClientId
     ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(site.adsenseClientId)}" crossorigin="anonymous"></script>`
     : "<!-- AdSense: set adsenseClientId in site.config.mjs once your account is approved -->";
+  const hreflang = (site.languages || [])
+    .map((language) => `<link rel="alternate" hreflang="${esc(language.code)}" href="${esc(url(path))}">`)
+    .join("\n");
+  const languageOptions = (site.languages || [])
+    .map((language) => `<option value="${esc(language.code)}">${esc(language.label)}</option>`)
+    .join("");
   return `<!DOCTYPE html>
 <html lang="${esc(site.language)}">
 <head>
@@ -111,6 +117,7 @@ function shell({ title, description, path, body, jsonLd = [], noindex = false })
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(url(path))}">`}
+${hreflang}
 <script>(function(){try{var t=localStorage.getItem("makercost-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}else{document.documentElement.dataset.theme="light";}}catch(e){document.documentElement.dataset.theme="light";}})();</script>
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/svg+xml" href="/makercost-icon.svg">
@@ -122,8 +129,9 @@ ${site.headExtra || ""}
 <body>
 <header class="site-header">
 <nav><a class="brand" href="/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost — Make with Clarity" width="400" height="90"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="400" height="90"></a>
-<div class="navlinks">${site.categories.map((c) => `<a href="/#${esc(c.id)}">${esc(c.title)}</a>`).join("")}<a href="/guide/how-to-calculate-handmade-cost/">Guides</a></div>
-<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label>Dark mode</span></button>
+<div class="navlinks">${site.categories.map((c) => `<a href="/#${esc(c.id)}">${esc(c.title)}</a>`).join("")}<a href="/guide/how-to-calculate-handmade-cost/" data-i18n="guides">Guides</a></div>
+<label class="language-select"><span class="sr-only">Language</span><select data-language-select aria-label="Language">${languageOptions}</select></label>
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label data-i18n="darkMode">Dark mode</span></button>
 </nav>
 </header>
 <main>
@@ -146,7 +154,7 @@ function renderControl(f, id = f.id, name = f.id) {
     const opts = f.options
       .map(
         (o) =>
-          `<option value="${esc(o.value)}"${String(o.value) === String(f.default) ? " selected" : ""}>${esc(o.label)}</option>`,
+          `<option value="${esc(o.value)}" data-i18n-key="${esc(f.id)}.${esc(o.value)}"${String(o.value) === String(f.default) ? " selected" : ""}>${esc(o.label)}</option>`,
       )
       .join("");
     return `<select id="${esc(id)}" name="${esc(name)}" ${required}>${opts}</select>${help}`;
@@ -172,14 +180,14 @@ function renderControl(f, id = f.id, name = f.id) {
 function fieldHtml(f) {
   if (f.type === "repeatable") {
     return `<fieldset class="field repeatable-field" data-repeatable="${esc(f.id)}">
-      <legend>${esc(f.label)}</legend>
+      <legend data-i18n-key="${esc(f.id)}">${esc(f.label)}</legend>
       <div class="repeatable-rows" data-rows="${esc(f.id)}"></div>
-      <button type="button" class="button button-secondary add-row" data-add="${esc(f.id)}">Add ${esc(f.label.toLowerCase().replace(/s$/, ""))}</button>
+      <button type="button" class="button button-secondary add-row" data-add="${esc(f.id)}" data-i18n="add"><span data-i18n="add">Add</span> ${esc(f.label.toLowerCase().replace(/s$/, ""))}</button>
       ${f.help ? `<small class="help">${esc(f.help)}</small>` : ""}
     </fieldset>`;
   }
   const control = renderControl(f);
-  return `<div class="field" data-field="${esc(f.id)}"><label for="${esc(f.id)}">${esc(f.label)}</label><div class="inwrap">${control}${f.unit ? `<span class="unit">${esc(f.unit)}</span>` : ""}</div></div>`;
+  return `<div class="field" data-field="${esc(f.id)}"><label for="${esc(f.id)}" data-i18n-key="${esc(f.id)}">${esc(f.label)}</label><div class="inwrap">${control}${f.unit ? `<span class="unit">${esc(f.unit)}</span>` : ""}</div></div>`;
 }
 
 function calcPage(c) {
@@ -234,8 +242,8 @@ function calcPage(c) {
 <form class="calc-form" data-config='${JSON.stringify(cfg).replace(/'/g, "&#39;")}' autocomplete="off">
 ${c.fields.map(fieldHtml).join("\n")}
 <div class="form-actions">
-  <button type="submit" class="button button-primary">Calculate</button>
-  <button type="button" class="button button-secondary" data-reset>Reset</button>
+  <button type="submit" class="button button-primary" data-i18n="calculate">Calculate</button>
+  <button type="button" class="button button-secondary" data-reset data-i18n="reset">Reset</button>
 </div>
 <div class="results" aria-live="polite" aria-atomic="true"></div>
 </form>

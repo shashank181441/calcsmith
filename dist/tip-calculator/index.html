@@ -6,6 +6,17 @@
 <title>Tip Calculator — Tip Amount &amp; Split the Bill</title>
 <meta name="description" content="Calculate the tip and total bill, and split it between any number of people. Free and instant.">
 <link rel="canonical" href="https://makercost.pshashank.com.np/tip-calculator/">
+<link rel="alternate" hreflang="en" href="https://makercost.pshashank.com.np/tip-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://makercost.pshashank.com.np/tip-calculator/">
+<link rel="alternate" hreflang="zh-TW" href="https://makercost.pshashank.com.np/tip-calculator/">
+<link rel="alternate" hreflang="es" href="https://makercost.pshashank.com.np/tip-calculator/">
+<link rel="alternate" hreflang="ar" href="https://makercost.pshashank.com.np/tip-calculator/">
+<link rel="alternate" hreflang="pt" href="https://makercost.pshashank.com.np/tip-calculator/">
+<link rel="alternate" hreflang="fr" href="https://makercost.pshashank.com.np/tip-calculator/">
+<link rel="alternate" hreflang="de" href="https://makercost.pshashank.com.np/tip-calculator/">
+<link rel="alternate" hreflang="ja" href="https://makercost.pshashank.com.np/tip-calculator/">
+<link rel="alternate" hreflang="ru" href="https://makercost.pshashank.com.np/tip-calculator/">
+<link rel="alternate" hreflang="hi" href="https://makercost.pshashank.com.np/tip-calculator/">
 <script>(function(){try{var t=localStorage.getItem("makercost-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}else{document.documentElement.dataset.theme="light";}}catch(e){document.documentElement.dataset.theme="light";}})();</script>
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/svg+xml" href="/makercost-icon.svg">
@@ -27,8 +38,9 @@
 <body>
 <header class="site-header">
 <nav><a class="brand" href="/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost — Make with Clarity" width="400" height="90"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="400" height="90"></a>
-<div class="navlinks"><a href="/#everyday">Everyday</a><a href="/#money">Money</a><a href="/#tools">Calculators</a><a href="/guide/how-to-calculate-handmade-cost/">Guides</a></div>
-<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label>Dark mode</span></button>
+<div class="navlinks"><a href="/#everyday">Everyday</a><a href="/#money">Money</a><a href="/#tools">Calculators</a><a href="/guide/how-to-calculate-handmade-cost/" data-i18n="guides">Guides</a></div>
+<label class="language-select"><span class="sr-only">Language</span><select data-language-select aria-label="Language"><option value="en">English</option><option value="zh-CN">Chinese (Simplified)</option><option value="zh-TW">Chinese (Traditional)</option><option value="es">Español</option><option value="ar">العربية</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ru">Русский</option><option value="hi">हिन्दी</option></select></label>
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label data-i18n="darkMode">Dark mode</span></button>
 </nav>
 </header>
 <main>
@@ -37,12 +49,12 @@
 <h1>Tip Calculator</h1>
 <p class="intro">Work out the tip, the total, and how much each person pays.</p>
 <form class="calc-form" data-config='{"slug":"tip-calculator","locale":"en-US","currency":"USD","fields":[{"id":"bill","label":"Bill amount","type":"number","min":0,"placeholder":"80","default":80,"step":"any"},{"id":"pct","label":"Tip percentage","type":"number","min":0,"max":100,"placeholder":"15","default":15,"step":"any","unit":"%"},{"id":"people","label":"Split between","type":"number","min":1,"step":1,"default":1,"unit":"people"}]}' autocomplete="off">
-<div class="field" data-field="bill"><label for="bill">Bill amount</label><div class="inwrap"><input type="number" id="bill" name="bill" min="0" step="any" placeholder="80" value="80" required></div></div>
-<div class="field" data-field="pct"><label for="pct">Tip percentage</label><div class="inwrap"><input type="number" id="pct" name="pct" min="0" max="100" step="any" placeholder="15" value="15" required><span class="unit">%</span></div></div>
-<div class="field" data-field="people"><label for="people">Split between</label><div class="inwrap"><input type="number" id="people" name="people" min="1" step="1" value="1" required><span class="unit">people</span></div></div>
+<div class="field" data-field="bill"><label for="bill" data-i18n-key="bill">Bill amount</label><div class="inwrap"><input type="number" id="bill" name="bill" min="0" step="any" placeholder="80" value="80" required></div></div>
+<div class="field" data-field="pct"><label for="pct" data-i18n-key="pct">Tip percentage</label><div class="inwrap"><input type="number" id="pct" name="pct" min="0" max="100" step="any" placeholder="15" value="15" required><span class="unit">%</span></div></div>
+<div class="field" data-field="people"><label for="people" data-i18n-key="people">Split between</label><div class="inwrap"><input type="number" id="people" name="people" min="1" step="1" value="1" required><span class="unit">people</span></div></div>
 <div class="form-actions">
-  <button type="submit" class="button button-primary">Calculate</button>
-  <button type="button" class="button button-secondary" data-reset>Reset</button>
+  <button type="submit" class="button button-primary" data-i18n="calculate">Calculate</button>
+  <button type="button" class="button button-secondary" data-reset data-i18n="reset">Reset</button>
 </div>
 <div class="results" aria-live="polite" aria-atomic="true"></div>
 </form>

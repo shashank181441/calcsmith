@@ -6,6 +6,17 @@
 <title>Percentage Calculator — What is X% of Y? (Free, Instant)</title>
 <meta name="description" content="Free percentage calculator: find X% of a number, what percent X is of Y, and percentage change. Instant results, no signup.">
 <link rel="canonical" href="https://makercost.pshashank.com.np/percentage-calculator/">
+<link rel="alternate" hreflang="en" href="https://makercost.pshashank.com.np/percentage-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://makercost.pshashank.com.np/percentage-calculator/">
+<link rel="alternate" hreflang="zh-TW" href="https://makercost.pshashank.com.np/percentage-calculator/">
+<link rel="alternate" hreflang="es" href="https://makercost.pshashank.com.np/percentage-calculator/">
+<link rel="alternate" hreflang="ar" href="https://makercost.pshashank.com.np/percentage-calculator/">
+<link rel="alternate" hreflang="pt" href="https://makercost.pshashank.com.np/percentage-calculator/">
+<link rel="alternate" hreflang="fr" href="https://makercost.pshashank.com.np/percentage-calculator/">
+<link rel="alternate" hreflang="de" href="https://makercost.pshashank.com.np/percentage-calculator/">
+<link rel="alternate" hreflang="ja" href="https://makercost.pshashank.com.np/percentage-calculator/">
+<link rel="alternate" hreflang="ru" href="https://makercost.pshashank.com.np/percentage-calculator/">
+<link rel="alternate" hreflang="hi" href="https://makercost.pshashank.com.np/percentage-calculator/">
 <script>(function(){try{var t=localStorage.getItem("makercost-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}else{document.documentElement.dataset.theme="light";}}catch(e){document.documentElement.dataset.theme="light";}})();</script>
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" type="image/svg+xml" href="/makercost-icon.svg">
@@ -27,8 +38,9 @@
 <body>
 <header class="site-header">
 <nav><a class="brand" href="/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost — Make with Clarity" width="400" height="90"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="400" height="90"></a>
-<div class="navlinks"><a href="/#everyday">Everyday</a><a href="/#money">Money</a><a href="/#tools">Calculators</a><a href="/guide/how-to-calculate-handmade-cost/">Guides</a></div>
-<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label>Dark mode</span></button>
+<div class="navlinks"><a href="/#everyday">Everyday</a><a href="/#money">Money</a><a href="/#tools">Calculators</a><a href="/guide/how-to-calculate-handmade-cost/" data-i18n="guides">Guides</a></div>
+<label class="language-select"><span class="sr-only">Language</span><select data-language-select aria-label="Language"><option value="en">English</option><option value="zh-CN">Chinese (Simplified)</option><option value="zh-TW">Chinese (Traditional)</option><option value="es">Español</option><option value="ar">العربية</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ru">Русский</option><option value="hi">हिन्दी</option></select></label>
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label data-i18n="darkMode">Dark mode</span></button>
 </nav>
 </header>
 <main>
@@ -37,12 +49,12 @@
 <h1>Percentage Calculator</h1>
 <p class="intro">Find X% of a number, what percent one number is of another, or the change between two values.</p>
 <form class="calc-form" data-config='{"slug":"percentage-calculator","locale":"en-US","currency":"USD","fields":[{"id":"mode","label":"What do you want to know?","type":"select","default":"of","options":[{"value":"of","label":"What is X% of Y?"},{"value":"is","label":"X is what percent of Y?"},{"value":"change","label":"Percentage change from X to Y"}]},{"id":"x","label":"X","type":"number","placeholder":"25","default":25,"step":"any"},{"id":"y","label":"Y","type":"number","placeholder":"200","default":200,"step":"any"}]}' autocomplete="off">
-<div class="field" data-field="mode"><label for="mode">What do you want to know?</label><div class="inwrap"><select id="mode" name="mode" required><option value="of" selected>What is X% of Y?</option><option value="is">X is what percent of Y?</option><option value="change">Percentage change from X to Y</option></select></div></div>
-<div class="field" data-field="x"><label for="x">X</label><div class="inwrap"><input type="number" id="x" name="x" step="any" placeholder="25" value="25" required></div></div>
-<div class="field" data-field="y"><label for="y">Y</label><div class="inwrap"><input type="number" id="y" name="y" step="any" placeholder="200" value="200" required></div></div>
+<div class="field" data-field="mode"><label for="mode" data-i18n-key="mode">What do you want to know?</label><div class="inwrap"><select id="mode" name="mode" required><option value="of" data-i18n-key="mode.of" selected>What is X% of Y?</option><option value="is" data-i18n-key="mode.is">X is what percent of Y?</option><option value="change" data-i18n-key="mode.change">Percentage change from X to Y</option></select></div></div>
+<div class="field" data-field="x"><label for="x" data-i18n-key="x">X</label><div class="inwrap"><input type="number" id="x" name="x" step="any" placeholder="25" value="25" required></div></div>
+<div class="field" data-field="y"><label for="y" data-i18n-key="y">Y</label><div class="inwrap"><input type="number" id="y" name="y" step="any" placeholder="200" value="200" required></div></div>
 <div class="form-actions">
-  <button type="submit" class="button button-primary">Calculate</button>
-  <button type="button" class="button button-secondary" data-reset>Reset</button>
+  <button type="submit" class="button button-primary" data-i18n="calculate">Calculate</button>
+  <button type="button" class="button button-secondary" data-reset data-i18n="reset">Reset</button>
 </div>
 <div class="results" aria-live="polite" aria-atomic="true"></div>
 </form>

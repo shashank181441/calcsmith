@@ -7,6 +7,19 @@ export default {
   language: "en",
   locale: "en-US",
   currency: "USD",
+  languages: [
+    { code: "en", label: "English", locale: "en-US", dir: "ltr" },
+    { code: "zh-CN", label: "Chinese (Simplified)", locale: "zh-CN", dir: "ltr" },
+    { code: "zh-TW", label: "Chinese (Traditional)", locale: "zh-TW", dir: "ltr" },
+    { code: "es", label: "Español", locale: "es-ES", dir: "ltr" },
+    { code: "ar", label: "العربية", locale: "ar", dir: "rtl" },
+    { code: "pt", label: "Português", locale: "pt-BR", dir: "ltr" },
+    { code: "fr", label: "Français", locale: "fr-FR", dir: "ltr" },
+    { code: "de", label: "Deutsch", locale: "de-DE", dir: "ltr" },
+    { code: "ja", label: "日本語", locale: "ja-JP", dir: "ltr" },
+    { code: "ru", label: "Русский", locale: "ru-RU", dir: "ltr" },
+    { code: "hi", label: "हिन्दी", locale: "hi-IN", dir: "ltr" }
+  ],
 
   // Colors – restrained green accent
   colors: {
