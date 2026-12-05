@@ -124,10 +124,23 @@ describe("Language support", () => {
     const sample = [
       "✓ Free to use",
       "Enter candle batch details, list materials, packaging, labor, and choose a pricing method to see costs and suggested selling price.",
+      "Enter a starting amount, an annual rate and a time span to see what compounding does.",
+      "Find X% of a number, what percent one number is of another, or the change between two values.",
+      "Work out the tip, the total, and how much each person pays.",
+      "How to Calculate the Cost of Handmade Products",
+      "Components of a handmade‑product cost",
+      "Batch cost vs. unit cost",
+      "Read the ",
       "To find X% of a number, divide X by 100 and multiply by the number. For example, 25% of 200 is 25 ÷ 100 × 200 = 50.",
       "Divide the percentage by 100 and multiply. A shortcut: 10% is the number with the decimal point moved one place left; 5% is half of that; 1% is two places left.",
       "Can percentage change be more than 100%?",
-      "Yes. Going from 50 to 150 is a 200% increase. Anything more than doubling is an increase above 100%."
+      "Yes. Going from 50 to 150 is a 200% increase. Anything more than doubling is an increase above 100%.",
+      "Every batch incurs costs from the following categories:",
+      "Materials are bought in bulk (purchase quantity). Only a portion is used for a specific batch (consumed quantity). The engine converts both quantities to a common base unit before calculating the cost proportion.",
+      "Results are estimates for informational purposes only.",
+      "Your inputs never leave your browser: all calculations run locally on your device and are not transmitted or stored.",
+      "MakerCost is a collection of free online calculators. Know what your handmade products really cost.",
+      "This site does not set cookies of its own and does not collect personal information."
     ];
     for (const language of site.languages) {
       document.documentElement.lang = language.code;
