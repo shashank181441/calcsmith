@@ -202,3 +202,52 @@ describe("Generated guide and site pages", () => {
     assert.equal(new Set(urls).size, urls.length, "sitemap URLs must be unique");
   });
 });
+
+describe("Generated page metadata", () => {
+  it("uses page-specific titles and descriptions with share images and icons", async () => {
+    const calculatorPages = [];
+    for (const file of readdirSync(CALC_ROOT).filter((name) => name.endsWith(".mjs"))) {
+      const { default: calculator } = await import(pathToFileURL(join(CALC_ROOT, file)).href);
+      calculatorPages.push([join(calculator.slug, "index.html"), `/${calculator.slug}/`]);
+    }
+    const pagePaths = [
+      ["index.html", "/"],
+      ...calculatorPages,
+      ...[
+        "about",
+        "contact",
+        "privacy",
+        "terms",
+        "guide/how-to-calculate-handmade-cost",
+        "guide/material-and-labor-costs",
+        "guide/markup-vs-profit-margin",
+        "guide/pricing-specific-products",
+      ].map((path) => [join(path, "index.html"), `/${path}/`]),
+      ["404.html", "/404.html"],
+    ];
+
+    for (const [file, path] of pagePaths) {
+      const html = readFileSync(join(DIST_ROOT, file), "utf8");
+      const title = html.match(/<title>(.*?)<\/title>/)?.[1];
+      const description = html.match(/<meta name="description" content="(.*?)">/)?.[1];
+
+      assert.ok(title, `${file} is missing a title`);
+      assert.ok(description, `${file} is missing a description`);
+      assert.match(title, /MakerCost/, `${file} title should identify the site`);
+      assert.equal(html.match(/<meta property="og:title" content="(.*?)">/)?.[1], title);
+      assert.equal(html.match(/<meta property="og:description" content="(.*?)">/)?.[1], description);
+      assert.equal(html.match(/<meta property="og:url" content="(.*?)">/)?.[1], `${site.url}${path}`);
+      assert.equal(html.match(/<meta property="og:image" content="(.*?)">/)?.[1], `${site.url}${site.socialImage}`);
+      assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+      assert.match(html, /<meta name="twitter:image" content="https:\/\/[^"]+\/makercost-social\.png">/);
+      assert.match(html, /<link rel="icon" type="image\/svg\+xml" href="\/makercost-icon\.svg">/);
+      assert.match(html, /<link rel="icon" type="image\/png" sizes="32x32" href="\/favicon-32x32\.png">/);
+      assert.match(html, /<link rel="apple-touch-icon" sizes="180x180" href="\/apple-touch-icon\.png">/);
+      assert.doesNotMatch(html, /\$\{site\.(?:name|tagline|url)\}/, `${file} contains an unsubstituted placeholder`);
+    }
+
+    assert.ok(existsSync(join(DIST_ROOT, "makercost-social.png")));
+    assert.ok(existsSync(join(DIST_ROOT, "favicon-32x32.png")));
+    assert.ok(existsSync(join(DIST_ROOT, "apple-touch-icon.png")));
+  });
+});

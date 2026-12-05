@@ -115,6 +115,10 @@ function shell({ title, description, path, body, jsonLd = [], noindex = false })
   const languageOptions = (site.languages || [])
     .map((language) => `<option value="${esc(language.code)}">${esc(language.label)}</option>`)
     .join("");
+  const pageUrl = url(path);
+  const socialImageUrl = url(site.socialImage || "/makercost-social.png");
+  const socialImageAlt = site.socialImageAlt || `${site.name} — ${site.tagline}`;
+  const socialType = path.startsWith("/guide/") ? "article" : "website";
   return `<!DOCTYPE html>
 <html lang="${esc(site.language)}">
 <head>
@@ -122,15 +126,37 @@ function shell({ title, description, path, body, jsonLd = [], noindex = false })
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<meta name="author" content="${esc(site.name)}">
+<meta name="application-name" content="${esc(site.name)}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(url(path))}">`}
 ${hreflang}
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:locale" content="${esc(site.locale)}">
+<meta property="og:type" content="${socialType}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${esc(pageUrl)}">
+<meta property="og:image" content="${esc(socialImageUrl)}">
+<meta property="og:image:secure_url" content="${esc(socialImageUrl)}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(socialImageAlt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${esc(socialImageUrl)}">
+<meta name="twitter:image:alt" content="${esc(socialImageAlt)}">
+<meta name="theme-color" content="#F3E9DC">
 <script>(function(){try{var t=localStorage.getItem("makercost-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}else{document.documentElement.dataset.theme="light";}}catch(e){document.documentElement.dataset.theme="light";}})();</script>
 <link rel="stylesheet" href="${assetUrl("style.css")}">
 <link rel="icon" type="image/svg+xml" href="/makercost-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="mask-icon" href="/makercost-icon.svg" color="#29483E">
 <style>:root{--accent:${site.colors.accent};--accent-dark:${site.colors.accentDark}}</style>
 ${adsense}
 ${ld}
-${site.headExtra || ""}
 </head>
 <body>
 <header class="site-header">
@@ -259,7 +285,7 @@ ${c.faqs?.length ? `<section class="faqs"><h2>FAQ</h2>${c.faqs.map((f) => `<h3>$
 ${related.length ? `<section class="related"><h2>Related calculators</h2><ul>${related.map((r) => `<li><a href="/${r.slug}/">${esc(r.h1)}</a></li>`).join("")}</ul></section>` : ""}
 </article>`;
   return shell({
-    title: c.title,
+    title: `${c.title} — ${site.name}`,
     description: c.description,
     path: `/${c.slug}/`,
     body,

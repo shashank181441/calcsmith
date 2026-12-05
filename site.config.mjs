@@ -4,6 +4,8 @@ export default {
   name: "MakerCost",
   tagline: "Know what your handmade products really cost.",
   url: "https://makercost.pshashank.com.np", // placeholder domain
+  socialImage: "/makercost-social.png",
+  socialImageAlt: "MakerCost — free calculators for handmade product costing and pricing",
   language: "en",
   locale: "en-US",
   currency: "USD",
@@ -40,15 +42,4 @@ export default {
   // Monetization – leave empty until AdSense is approved
   adsenseClientId: "",
 
-  // Open Graph / Twitter metadata (injected into <head>)
-  // The placeholders are kept literal so they are substituted later by the generator.
-  headExtra: `
-    <meta property="og:title" content="\${site.name}" />
-    <meta property="og:description" content="\${site.tagline}" />
-    <meta property="og:url" content="\${site.url}" />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="\${site.name}" />
-    <meta name="twitter:description" content="\${site.tagline}" />
-  `
 };

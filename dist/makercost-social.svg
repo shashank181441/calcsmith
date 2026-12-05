@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F3E9DC"/>
+  <rect x="34" y="34" width="1132" height="562" rx="34" fill="#FFFDF9" stroke="#E3D7C8" stroke-width="2"/>
+  <circle cx="1050" cy="145" r="118" fill="#F7EEE4"/>
+  <circle cx="1050" cy="145" r="77" fill="#E9D9C9"/>
+  <g transform="translate(88 78) scale(1.05)">
+    <rect x="2" y="2" width="84" height="84" rx="22" fill="#F3E9DC"/>
+    <path d="M15 27 36 14h29a8 8 0 0 1 8 8v43a8 8 0 0 1-8 8H23a8 8 0 0 1-8-8V33Z" fill="none" stroke="#29483E" stroke-width="4.2" stroke-linejoin="round"/>
+    <circle cx="64" cy="27" r="4.2" fill="#C87558"/>
+    <path d="M29 59V48M45 59V38M61 59V31" stroke-linecap="round" stroke-width="7"/>
+    <path d="M29 59V48M61 59V31" stroke="#29483E"/>
+    <path d="M45 59V38" stroke="#C87558"/>
+    <path d="M26 67h39" stroke="#29483E" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <text x="202" y="133" fill="#29483E" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700">MakerCost</text>
+  <text x="205" y="166" fill="#718078" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" letter-spacing="3">MAKE WITH CLARITY</text>
+  <rect x="91" y="232" width="84" height="7" rx="3.5" fill="#C87558"/>
+  <text x="91" y="326" fill="#29483E" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700">Know your costs.</text>
+  <text x="91" y="399" fill="#29483E" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700">Price with confidence.</text>
+  <text x="94" y="472" fill="#53645C" font-family="Arial, Helvetica, sans-serif" font-size="26">Free calculators for handmade products and everyday math.</text>
+  <rect x="91" y="520" width="310" height="42" rx="21" fill="#29483E"/>
+  <text x="115" y="548" fill="#FFFDF9" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">makercost.pshashank.com.np</text>
+</svg>
