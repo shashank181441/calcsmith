@@ -107,6 +107,12 @@ describe("Language support", () => {
     for (const code of expected) {
       assert.match(html, new RegExp(`<option value="${code}"`));
     }
+    assert.ok(existsSync(join(DIST_ROOT, "i18n.js")), "missing generated i18n bundle");
+    const i18n = readFileSync(join(DIST_ROOT, "i18n.js"), "utf8");
+    assert.match(i18n, /zh-CN/);
+    assert.match(i18n, /zh-TW/);
+    assert.match(i18n, /ar/);
+    assert.match(i18n, /hi/);
   });
 });
 

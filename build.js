@@ -141,6 +141,7 @@ ${body}
 <div class="footer-brand-block"><a class="footer-brand" href="/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost" width="190" height="41"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="190" height="41"></a><p>${esc(site.footerNote)}<br>© ${new Date().getFullYear()} ${esc(site.name)}</p></div>
 <div class="footer-links"><a href="/about/">About</a><a href="/guide/how-to-calculate-handmade-cost/">Guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
+<script src="/i18n.js" defer></script>
 <script src="/runtime.js" defer></script>
 <script src="/formulas.js" defer></script>
 </body>
@@ -594,7 +595,7 @@ writeFileSync(
 // static assets
 if (existsSync(join(ROOT, "public")))
   cpSync(join(ROOT, "public"), OUT, { recursive: true });
-for (const f of ["style.css", "runtime.js"])
+for (const f of ["style.css", "runtime.js", "i18n.js"])
   copyFileSync(join(ROOT, "static", f), join(OUT, f));
 if (existsSync(join(ROOT, "static", "extra"))) {
   for (const f of readdirSync(join(ROOT, "static", "extra")))

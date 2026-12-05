@@ -66,15 +66,15 @@
     if (!select) return;
     var saved = null;
     try { saved = localStorage.getItem("makercost-language"); } catch (_) {}
-    var initial = saved && languages[saved] ? saved : (navigator.language || "en").split("-")[0];
-    if (navigator.language && navigator.language.toLowerCase() === "zh-tw") initial = "zh-TW";
-    if (navigator.language && navigator.language.toLowerCase() === "zh-cn") initial = "zh-CN";
-    if (!languages[initial]) initial = "en";
+    var i18n = window.CalcSmithI18n;
+    var initial = i18n ? i18n.resolveCode(saved || navigator.language || "en") : "en";
     select.value = initial;
     applyLanguage(initial);
+    if (i18n) i18n.apply(initial);
     select.addEventListener("change", function () {
       try { localStorage.setItem("makercost-language", select.value); } catch (_) {}
       applyLanguage(select.value);
+      if (i18n) i18n.apply(select.value);
     });
   }
   setupLanguage();
@@ -186,7 +186,7 @@
     label.htmlFor = id;
     label.setAttribute("data-i18n-key", field.id);
     var language = languages[document.documentElement.lang] || languages.en;
-    label.textContent = (language.fields && language.fields[field.id]) || field.label;
+    label.textContent = (window.CalcSmithI18n && window.CalcSmithI18n.translate(field.label)) || (language.fields && language.fields[field.id]) || field.label;
     wrap.appendChild(label);
 
     var control;
@@ -281,7 +281,7 @@
       row.className = "result-row" + (index === 0 ? " result-primary" : "");
       var label = document.createElement("span");
       label.className = "result-label";
-      label.textContent = escapeText(item.label);
+      label.textContent = window.CalcSmithI18n ? window.CalcSmithI18n.translate(item.label) : escapeText(item.label);
       var value = document.createElement("strong");
       value.className = "result-value";
       value.textContent = formatValue(item.value, item.format, cfg.locale || "en-US", values.currency || cfg.currency || "USD");
@@ -289,7 +289,7 @@
       if (item.hint) {
         var hint = document.createElement("small");
         hint.className = "result-hint";
-        hint.textContent = item.hint;
+        hint.textContent = window.CalcSmithI18n ? window.CalcSmithI18n.translate(item.hint) : item.hint;
         row.appendChild(hint);
       }
       out.appendChild(row);
