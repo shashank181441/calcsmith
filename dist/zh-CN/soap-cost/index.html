@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>肥皂成本计算器 — MakerCost</title>
+<meta name="description" content="输入肥皂批次信息，列出材料、包装和人工，并选择定价方式，查看成本和建议售价。">
+<meta name="author" content="MakerCost">
+<meta name="application-name" content="MakerCost">
+<link rel="canonical" href="https://makercost.pshashank.com.np/zh-CN/soap-cost/">
+<link rel="alternate" hreflang="en" href="https://makercost.pshashank.com.np/soap-cost/">
+<link rel="alternate" hreflang="zh-CN" href="https://makercost.pshashank.com.np/zh-CN/soap-cost/">
+<link rel="alternate" hreflang="zh-TW" href="https://makercost.pshashank.com.np/zh-TW/soap-cost/">
+<link rel="alternate" hreflang="es" href="https://makercost.pshashank.com.np/es/soap-cost/">
+<link rel="alternate" hreflang="ar" href="https://makercost.pshashank.com.np/ar/soap-cost/">
+<link rel="alternate" hreflang="pt" href="https://makercost.pshashank.com.np/pt/soap-cost/">
+<link rel="alternate" hreflang="fr" href="https://makercost.pshashank.com.np/fr/soap-cost/">
+<link rel="alternate" hreflang="de" href="https://makercost.pshashank.com.np/de/soap-cost/">
+<link rel="alternate" hreflang="ja" href="https://makercost.pshashank.com.np/ja/soap-cost/">
+<link rel="alternate" hreflang="ru" href="https://makercost.pshashank.com.np/ru/soap-cost/">
+<link rel="alternate" hreflang="hi" href="https://makercost.pshashank.com.np/hi/soap-cost/">
+<link rel="alternate" hreflang="x-default" href="https://makercost.pshashank.com.np/soap-cost/">
+<meta property="og:site_name" content="MakerCost">
+<meta property="og:locale" content="zh-CN">
+<meta property="og:type" content="website">
+<meta property="og:title" content="肥皂成本计算器 — MakerCost">
+<meta property="og:description" content="输入肥皂批次信息，列出材料、包装和人工，并选择定价方式，查看成本和建议售价。">
+<meta property="og:url" content="https://makercost.pshashank.com.np/zh-CN/soap-cost/">
+<meta property="og:image" content="https://makercost.pshashank.com.np/makercost-social.png">
+<meta property="og:image:secure_url" content="https://makercost.pshashank.com.np/makercost-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MakerCost — free calculators for handmade product costing and pricing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="肥皂成本计算器 — MakerCost">
+<meta name="twitter:description" content="输入肥皂批次信息，列出材料、包装和人工，并选择定价方式，查看成本和建议售价。">
+<meta name="twitter:image" content="https://makercost.pshashank.com.np/makercost-social.png">
+<meta name="twitter:image:alt" content="MakerCost — free calculators for handmade product costing and pricing">
+<meta name="theme-color" content="#F3E9DC">
+<script>(function(){try{var t=localStorage.getItem("makercost-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}else{document.documentElement.dataset.theme="light";}}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<link rel="stylesheet" href="/style.css?v=77a9a8e51f">
+<link rel="icon" type="image/svg+xml" href="/makercost-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="mask-icon" href="/makercost-icon.svg" color="#29483E">
+<style>:root{--accent:#884d35;--accent-dark:#d59a79}</style>
+<!-- AdSense: set adsenseClientId in site.config.mjs once your account is approved -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"肥皂成本计算器","url":"https://makercost.pshashank.com.np/zh-CN/soap-cost/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MakerCost","item":"https://makercost.pshashank.com.np"},{"@type":"ListItem","position":2,"name":"肥皂成本计算器","item":"https://makercost.pshashank.com.np/zh-CN/soap-cost/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I add multiple material rows?","acceptedAnswer":{"@type":"Answer","text":"Yes – click the Add button next to Materials to add rows. Each row needs name, quantities, units, and price."}},{"@type":"Question","name":"What units are supported for materials?","acceptedAnswer":{"@type":"Answer","text":"Mass: mg, g, kg, oz, lb. Volume: ml, L, fl oz. Count: pieces, units. Purchase and consumed units must belong to the same category."}},{"@type":"Question","name":"How does the pricing method work?","acceptedAnswer":{"@type":"Answer","text":"Markup adds a percentage on top of unit cost. Target margin computes the selling price needed for the desired profit margin. Manual lets you set any price."}}]}</script>
+</head>
+<body>
+<header class="site-header">
+<nav><a class="brand" href="/zh-CN/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost — Make with Clarity" width="400" height="90"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="400" height="90"></a>
+<div class="navlinks"><a href="/zh-CN/#everyday">日常</a><a href="/zh-CN/#money">理财</a><a href="/zh-CN/#tools">计算器</a><a href="/zh-CN/guide/how-to-calculate-handmade-cost/" data-i18n="guides">指南</a></div>
+<label class="language-select"><span class="sr-only">语言</span><select data-language-select aria-label="语言"><option value="en">English</option><option value="zh-CN" selected>Chinese (Simplified)</option><option value="zh-TW">Chinese (Traditional)</option><option value="es">Español</option><option value="ar">العربية</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ru">Русский</option><option value="hi">हिन्दी</option></select></label>
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="切换颜色主题"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label data-i18n="darkMode">深色模式</span></button>
+</nav>
+</header>
+<main>
+
+<article class="calc">
+<h1>肥皂成本计算器</h1>
+<p class="intro">输入肥皂批次信息，列出材料、包装和人工，并选择定价方式，查看成本和建议售价。</p>
+<form class="calc-form" data-config='{"slug":"soap-cost","locale":"zh-CN","currency":"USD","fields":[{"id":"productName","label":"Product name","type":"text","placeholder":"Lavender Soap","default":"Lavender Soap"},{"id":"soapMethod","label":"Soap making method","type":"select","default":"cold","options":[{"value":"cold","label":"Cold Process"},{"value":"hot","label":"Hot Process"},{"value":"melt-and-pour","label":"Melt & Pour"},{"value":"other","label":"Other"}]},{"id":"producedQty","label":"Total soaps produced","type":"number","min":0,"placeholder":"100","default":100,"step":"any"},{"id":"defectiveQty","label":"Defective soaps","type":"number","min":0,"placeholder":"0","default":0,"step":"any"},{"id":"currency","label":"Currency (ISO code)","type":"text","placeholder":"USD","default":"USD"},{"id":"materials","label":"Materials","type":"repeatable","subFields":[{"id":"name","label":"Material name","type":"text","placeholder":"Olive Oil","default":"Olive Oil"},{"id":"purchaseQty","label":"Purchase quantity","type":"number","min":0,"placeholder":"2000","step":"any"},{"id":"purchaseUnit","label":"Purchase unit","type":"select","default":"g","options":[{"value":"mg","label":"mg"},{"value":"g","label":"g"},{"value":"kg","label":"kg"},{"value":"oz","label":"oz"},{"value":"lb","label":"lb"}]},{"id":"purchasePrice","label":"Purchase price (per purchaseQty)","type":"number","min":0,"placeholder":"15","step":"any"},{"id":"consumedQty","label":"Consumed quantity","type":"number","min":0,"placeholder":"1500","step":"any"},{"id":"consumedUnit","label":"Consumed unit","type":"select","default":"g","options":[{"value":"mg","label":"mg"},{"value":"g","label":"g"},{"value":"kg","label":"kg"},{"value":"oz","label":"oz"},{"value":"lb","label":"lb"}]}]},{"id":"packaging","label":"Packaging","type":"repeatable","subFields":[{"id":"name","label":"Packaging name","type":"text","placeholder":"Box"},{"id":"purchaseQty","label":"Purchase quantity","type":"number","min":0,"placeholder":"100","step":"any"},{"id":"purchaseUnit","label":"Purchase unit","type":"select","default":"pieces","options":[{"value":"pieces","label":"pieces"},{"value":"units","label":"units"}]},{"id":"purchasePrice","label":"Purchase price (per purchaseQty)","type":"number","min":0,"placeholder":"4","step":"any"},{"id":"consumedQty","label":"Consumed quantity","type":"number","min":0,"placeholder":"80","step":"any"},{"id":"consumedUnit","label":"Consumed unit","type":"select","default":"pieces","options":[{"value":"pieces","label":"pieces"},{"value":"units","label":"units"}]}]},{"id":"labor","label":"Labor","type":"repeatable","subFields":[{"id":"name","label":"Task","type":"text","placeholder":"Mix oils"},{"id":"hours","label":"Hours","type":"number","min":0,"placeholder":"3","step":"any"},{"id":"rate","label":"Hourly rate","type":"number","min":0,"placeholder":"12","step":"any"}]},{"id":"overhead","label":"Overhead (flat amount)","type":"number","min":0,"placeholder":"0","default":0,"step":"any"},{"id":"utilities","label":"Utilities (flat amount)","type":"number","min":0,"placeholder":"0","default":0,"step":"any"},{"id":"misc","label":"Miscellaneous expenses","type":"number","min":0,"placeholder":"0","default":0,"step":"any"},{"id":"pricingMode","label":"Pricing method","type":"select","default":"markup","options":[{"value":"markup","label":"Markup %"},{"value":"margin","label":"Target profit margin %"},{"value":"manual","label":"Manual selling price"}]},{"id":"markupPct","label":"Markup percentage","type":"number","min":0,"placeholder":"20","default":20,"step":"any"},{"id":"marginPct","label":"Target margin percentage","type":"number","min":0,"max":99,"placeholder":"25","default":25,"step":"any"},{"id":"manualPrice","label":"Manual selling price per unit","type":"number","min":0,"placeholder":"10","default":10,"step":"any"}]}' autocomplete="off">
+<div class="field" data-field="productName"><label for="productName" data-i18n-key="productName">产品名称</label><div class="inwrap"><input type="text" id="productName" name="productName" placeholder="Lavender Soap" value="Lavender Soap" required></div></div>
+<div class="field" data-field="soapMethod"><label for="soapMethod" data-i18n-key="soapMethod">制皂方法</label><div class="inwrap"><select id="soapMethod" name="soapMethod" required><option value="cold" data-i18n-key="soapMethod.cold" selected>Cold Process</option><option value="hot" data-i18n-key="soapMethod.hot">Hot Process</option><option value="melt-and-pour" data-i18n-key="soapMethod.melt-and-pour">Melt &amp; Pour</option><option value="other" data-i18n-key="soapMethod.other">Other</option></select></div></div>
+<div class="field" data-field="producedQty"><label for="producedQty" data-i18n-key="producedQty">Total soaps produced</label><div class="inwrap"><input type="number" id="producedQty" name="producedQty" min="0" step="any" placeholder="100" value="100" required></div></div>
+<div class="field" data-field="defectiveQty"><label for="defectiveQty" data-i18n-key="defectiveQty">Defective soaps</label><div class="inwrap"><input type="number" id="defectiveQty" name="defectiveQty" min="0" step="any" placeholder="0" value="0" required></div></div>
+<div class="field" data-field="currency"><label for="currency" data-i18n-key="currency">货币（ISO代码）</label><div class="inwrap"><input type="text" id="currency" name="currency" placeholder="USD" value="USD" required></div></div>
+<fieldset class="field repeatable-field" data-repeatable="materials">
+      <legend data-i18n-key="materials">材料</legend>
+      <div class="repeatable-rows" data-rows="materials"></div>
+      <button type="button" class="button button-secondary add-row" data-add="materials" data-i18n="add"><span data-i18n="add">添加</span> material</button>
+      
+    </fieldset>
+<fieldset class="field repeatable-field" data-repeatable="packaging">
+      <legend data-i18n-key="packaging">包装</legend>
+      <div class="repeatable-rows" data-rows="packaging"></div>
+      <button type="button" class="button button-secondary add-row" data-add="packaging" data-i18n="add"><span data-i18n="add">添加</span> packaging</button>
+      
+    </fieldset>
+<fieldset class="field repeatable-field" data-repeatable="labor">
+      <legend data-i18n-key="labor">人工</legend>
+      <div class="repeatable-rows" data-rows="labor"></div>
+      <button type="button" class="button button-secondary add-row" data-add="labor" data-i18n="add"><span data-i18n="add">添加</span> labor</button>
+      
+    </fieldset>
+<div class="field" data-field="overhead"><label for="overhead" data-i18n-key="overhead">Overhead (flat amount)</label><div class="inwrap"><input type="number" id="overhead" name="overhead" min="0" step="any" placeholder="0" value="0" required></div></div>
+<div class="field" data-field="utilities"><label for="utilities" data-i18n-key="utilities">Utilities (flat amount)</label><div class="inwrap"><input type="number" id="utilities" name="utilities" min="0" step="any" placeholder="0" value="0" required></div></div>
+<div class="field" data-field="misc"><label for="misc" data-i18n-key="misc">Miscellaneous expenses</label><div class="inwrap"><input type="number" id="misc" name="misc" min="0" step="any" placeholder="0" value="0" required></div></div>
+<div class="field" data-field="pricingMode"><label for="pricingMode" data-i18n-key="pricingMode">定价方式</label><div class="inwrap"><select id="pricingMode" name="pricingMode" required><option value="markup" data-i18n-key="pricingMode.markup" selected>Markup %</option><option value="margin" data-i18n-key="pricingMode.margin">Target profit margin %</option><option value="manual" data-i18n-key="pricingMode.manual">Manual selling price</option></select></div></div>
+<div class="field" data-field="markupPct"><label for="markupPct" data-i18n-key="markupPct">加价百分比</label><div class="inwrap"><input type="number" id="markupPct" name="markupPct" min="0" step="any" placeholder="20" value="20" required></div></div>
+<div class="field" data-field="marginPct"><label for="marginPct" data-i18n-key="marginPct">目标利润率</label><div class="inwrap"><input type="number" id="marginPct" name="marginPct" min="0" max="99" step="any" placeholder="25" value="25" required></div></div>
+<div class="field" data-field="manualPrice"><label for="manualPrice" data-i18n-key="manualPrice">每件手动售价</label><div class="inwrap"><input type="number" id="manualPrice" name="manualPrice" min="0" step="any" placeholder="10" value="10" required></div></div>
+<div class="form-actions">
+  <button type="submit" class="button button-primary" data-i18n="calculate">计算</button>
+  <button type="button" class="button button-secondary" data-reset data-i18n="reset">重置</button>
+</div>
+<div class="results" aria-live="polite" aria-atomic="true"></div>
+</form>
+<section class="how"><h2>工作原理</h2><p>This calculator gathers soap batch details, materials, packaging, and labor, then uses the MakerCost costing engine to compute total costs, unit cost, and pricing based on the selected method.</p><p>Materials, packaging, and labor are entered via repeatable tables. The engine handles unit conversion and validates inputs.</p></section>
+<section class="faqs"><h2>常见问题</h2><h3>Can I add multiple material rows?</h3><p>Yes – click the Add button next to Materials to add rows. Each row needs name, quantities, units, and price.</p><h3>What units are supported for materials?</h3><p>Mass: mg, g, kg, oz, lb. Volume: ml, L, fl oz. Count: pieces, units. Purchase and consumed units must belong to the same category.</p><h3>How does the pricing method work?</h3><p>Markup adds a percentage on top of unit cost. Target margin computes the selling price needed for the desired profit margin. Manual lets you set any price.</p></section>
+<section class="related"><h2>相关计算器</h2><ul><li><a href="/zh-CN/candle-cost/">蜡烛成本计算器</a></li><li><a href="/zh-CN/handmade-product-cost/">手工产品成本计算器</a></li><li><a href="/zh-CN/jewellery-cost/">珠宝成本计算器</a></li></ul></section>
+</article>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<div class="footer-brand-block"><a class="footer-brand" href="/zh-CN/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost" width="190" height="41"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="190" height="41"></a><p>结果仅为信息参考和估算。<br>© 2026 MakerCost</p></div>
+<div class="footer-links"><a href="/zh-CN/about/">关于</a><a href="/zh-CN/guide/how-to-calculate-handmade-cost/">指南</a><a href="/zh-CN/contact/">联系</a><a href="/zh-CN/privacy/">隐私</a><a href="/zh-CN/terms/">条款</a></div>
+</div></footer>
+<script src="/i18n.js?v=da86b0768c" defer></script>
+<script src="/runtime.js?v=88c5435502" defer></script>
+<script src="/formulas.js" defer></script>
+</body>
+</html>

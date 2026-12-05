@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>材料費と人件費の計算方法 — MakerCost</title>
+<meta name="description" content="購入量と使用量: 材料はまとめて購入しますが、特定のバッチで使うのは一部（使用量）だけです。原価割合を計算する前に、両方の数量を共通の基本単位に換算します。">
+<meta name="author" content="MakerCost">
+<meta name="application-name" content="MakerCost">
+<link rel="canonical" href="https://makercost.pshashank.com.np/ja/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="en" href="https://makercost.pshashank.com.np/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="zh-CN" href="https://makercost.pshashank.com.np/zh-CN/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="zh-TW" href="https://makercost.pshashank.com.np/zh-TW/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="es" href="https://makercost.pshashank.com.np/es/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="ar" href="https://makercost.pshashank.com.np/ar/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="pt" href="https://makercost.pshashank.com.np/pt/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="fr" href="https://makercost.pshashank.com.np/fr/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="de" href="https://makercost.pshashank.com.np/de/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="ja" href="https://makercost.pshashank.com.np/ja/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="ru" href="https://makercost.pshashank.com.np/ru/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="hi" href="https://makercost.pshashank.com.np/hi/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="x-default" href="https://makercost.pshashank.com.np/guide/material-and-labor-costs/">
+<meta property="og:site_name" content="MakerCost">
+<meta property="og:locale" content="ja-JP">
+<meta property="og:type" content="article">
+<meta property="og:title" content="材料費と人件費の計算方法 — MakerCost">
+<meta property="og:description" content="購入量と使用量: 材料はまとめて購入しますが、特定のバッチで使うのは一部（使用量）だけです。原価割合を計算する前に、両方の数量を共通の基本単位に換算します。">
+<meta property="og:url" content="https://makercost.pshashank.com.np/ja/guide/material-and-labor-costs/">
+<meta property="og:image" content="https://makercost.pshashank.com.np/makercost-social.png">
+<meta property="og:image:secure_url" content="https://makercost.pshashank.com.np/makercost-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MakerCost — free calculators for handmade product costing and pricing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="材料費と人件費の計算方法 — MakerCost">
+<meta name="twitter:description" content="購入量と使用量: 材料はまとめて購入しますが、特定のバッチで使うのは一部（使用量）だけです。原価割合を計算する前に、両方の数量を共通の基本単位に換算します。">
+<meta name="twitter:image" content="https://makercost.pshashank.com.np/makercost-social.png">
+<meta name="twitter:image:alt" content="MakerCost — free calculators for handmade product costing and pricing">
+<meta name="theme-color" content="#F3E9DC">
+<script>(function(){try{var t=localStorage.getItem("makercost-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}else{document.documentElement.dataset.theme="light";}}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<link rel="stylesheet" href="/style.css?v=77a9a8e51f">
+<link rel="icon" type="image/svg+xml" href="/makercost-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="mask-icon" href="/makercost-icon.svg" color="#29483E">
+<style>:root{--accent:#884d35;--accent-dark:#d59a79}</style>
+<!-- AdSense: set adsenseClientId in site.config.mjs once your account is approved -->
+
+</head>
+<body>
+<header class="site-header">
+<nav><a class="brand" href="/ja/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost — Make with Clarity" width="400" height="90"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="400" height="90"></a>
+<div class="navlinks"><a href="/ja/#everyday">日常</a><a href="/ja/#money">お金</a><a href="/ja/#tools">計算ツール</a><a href="/ja/guide/how-to-calculate-handmade-cost/" data-i18n="guides">ガイド</a></div>
+<label class="language-select"><span class="sr-only">言語</span><select data-language-select aria-label="言語"><option value="en">English</option><option value="zh-CN">Chinese (Simplified)</option><option value="zh-TW">Chinese (Traditional)</option><option value="es">Español</option><option value="ar">العربية</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja" selected>日本語</option><option value="ru">Русский</option><option value="hi">हिन्दी</option></select></label>
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="カラーテーマを切り替え"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label data-i18n="darkMode">ダークモード</span></button>
+</nav>
+</header>
+<main>
+<article class="calc"><h1>材料費と人件費の計算方法</h1>
+<h2>購入量と使用量</h2>
+<p>材料はまとめて購入しますが、特定のバッチで使うのは一部（使用量）だけです。原価割合を計算する前に、両方の数量を共通の基本単位に換算します。</p>
+<h2>対応する単位の種類</h2>
+<p>対応する単位は 3 種類です（詳細は <a href="/ja/guide/markup-vs-profit-margin/">Markup vs. Profit Margin</a> を参照してください）。</p>
+<ul>
+  <li>質量：mg、g、kg、oz、lb</li>
+  <li>体積：ml、L、fl oz</li>
+  <li>個数：pieces、units</li>
+</ul>
+<p>購入単位と使用単位は同じ種類である必要があります。異なる場合はエラーになります。</p>
+<h2>換算例</h2>
+<table>
+  <thead><tr><th>Material</th><th>購入数量</th><th>購入単位</th><th>使用量</th><th>使用単位</th></tr></thead>
+  <tbody>
+    <tr><td>Wax</td><td>2</td><td>kg</td><td>1500</td><td>g</td></tr>
+    <tr><td>Essential oil</td><td>500</td><td>ml</td><td>0.3</td><td>L</td></tr>
+  </tbody>
+</table>
+<p>ワックス 2 kg = 2000 g。1500 g 使用 → 原価割合 = 1500 / 2000 = 購入価格の 0.75。</p>
+<h2>人件費</h2>
+<p>人件費の項目には <em>時間</em> の項目と <em>時給</em> の項目があります。費用は単純に <code>hours × rate</code>。複数の作業項目は合計されます。</p>
+<h2>工程ロスと二重計上</h2>
+<p>購入量より少ない使用量を入力するとロスが反映されます。別途「ロス」の項目を追加しないでください。換算時に使用割合がすでに反映されています。</p>
+<p>詳しくは <a href="/ja/guide/how-to-calculate-handmade-cost/">メインの原価ガイド</a> で詳しい例を確認できます。</p>
+</article>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<div class="footer-brand-block"><a class="footer-brand" href="/ja/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost" width="190" height="41"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="190" height="41"></a><p>結果は情報提供のみを目的とした概算です。<br>© 2026 MakerCost</p></div>
+<div class="footer-links"><a href="/ja/about/">概要</a><a href="/ja/guide/how-to-calculate-handmade-cost/">ガイド</a><a href="/ja/contact/">お問い合わせ</a><a href="/ja/privacy/">プライバシー</a><a href="/ja/terms/">利用規約</a></div>
+</div></footer>
+<script src="/i18n.js?v=da86b0768c" defer></script>
+<script src="/runtime.js?v=88c5435502" defer></script>
+<script src="/formulas.js" defer></script>
+</body>
+</html>

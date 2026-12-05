@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment calculer les coûts des matériaux et de la main-d'œuvre — MakerCost</title>
+<meta name="description" content="Achat et consommation: Les matériaux sont achetés en gros (quantité achetée), mais seule une partie est utilisée pour un lot (quantité consommée). Le moteur convertit les deux quantités dans une unité de base commune avant de calculer la proportion du coût.">
+<meta name="author" content="MakerCost">
+<meta name="application-name" content="MakerCost">
+<link rel="canonical" href="https://makercost.pshashank.com.np/fr/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="en" href="https://makercost.pshashank.com.np/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="zh-CN" href="https://makercost.pshashank.com.np/zh-CN/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="zh-TW" href="https://makercost.pshashank.com.np/zh-TW/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="es" href="https://makercost.pshashank.com.np/es/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="ar" href="https://makercost.pshashank.com.np/ar/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="pt" href="https://makercost.pshashank.com.np/pt/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="fr" href="https://makercost.pshashank.com.np/fr/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="de" href="https://makercost.pshashank.com.np/de/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="ja" href="https://makercost.pshashank.com.np/ja/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="ru" href="https://makercost.pshashank.com.np/ru/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="hi" href="https://makercost.pshashank.com.np/hi/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="x-default" href="https://makercost.pshashank.com.np/guide/material-and-labor-costs/">
+<meta property="og:site_name" content="MakerCost">
+<meta property="og:locale" content="fr-FR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Comment calculer les coûts des matériaux et de la main-d'œuvre — MakerCost">
+<meta property="og:description" content="Achat et consommation: Les matériaux sont achetés en gros (quantité achetée), mais seule une partie est utilisée pour un lot (quantité consommée). Le moteur convertit les deux quantités dans une unité de base commune avant de calculer la proportion du coût.">
+<meta property="og:url" content="https://makercost.pshashank.com.np/fr/guide/material-and-labor-costs/">
+<meta property="og:image" content="https://makercost.pshashank.com.np/makercost-social.png">
+<meta property="og:image:secure_url" content="https://makercost.pshashank.com.np/makercost-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MakerCost — free calculators for handmade product costing and pricing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Comment calculer les coûts des matériaux et de la main-d'œuvre — MakerCost">
+<meta name="twitter:description" content="Achat et consommation: Les matériaux sont achetés en gros (quantité achetée), mais seule une partie est utilisée pour un lot (quantité consommée). Le moteur convertit les deux quantités dans une unité de base commune avant de calculer la proportion du coût.">
+<meta name="twitter:image" content="https://makercost.pshashank.com.np/makercost-social.png">
+<meta name="twitter:image:alt" content="MakerCost — free calculators for handmade product costing and pricing">
+<meta name="theme-color" content="#F3E9DC">
+<script>(function(){try{var t=localStorage.getItem("makercost-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}else{document.documentElement.dataset.theme="light";}}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<link rel="stylesheet" href="/style.css?v=77a9a8e51f">
+<link rel="icon" type="image/svg+xml" href="/makercost-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="mask-icon" href="/makercost-icon.svg" color="#29483E">
+<style>:root{--accent:#884d35;--accent-dark:#d59a79}</style>
+<!-- AdSense: set adsenseClientId in site.config.mjs once your account is approved -->
+
+</head>
+<body>
+<header class="site-header">
+<nav><a class="brand" href="/fr/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost — Make with Clarity" width="400" height="90"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="400" height="90"></a>
+<div class="navlinks"><a href="/fr/#everyday">Au quotidien</a><a href="/fr/#money">Argent</a><a href="/fr/#tools">Calculateurs</a><a href="/fr/guide/how-to-calculate-handmade-cost/" data-i18n="guides">Guides</a></div>
+<label class="language-select"><span class="sr-only">Langue</span><select data-language-select aria-label="Langue"><option value="en">English</option><option value="zh-CN">Chinese (Simplified)</option><option value="zh-TW">Chinese (Traditional)</option><option value="es">Español</option><option value="ar">العربية</option><option value="pt">Português</option><option value="fr" selected>Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ru">Русский</option><option value="hi">हिन्दी</option></select></label>
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Changer le thème de couleur"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label data-i18n="darkMode">Mode sombre</span></button>
+</nav>
+</header>
+<main>
+<article class="calc"><h1>Comment calculer les coûts des matériaux et de la main-d'œuvre</h1>
+<h2>Achat et consommation</h2>
+<p>Les matériaux sont achetés en gros (quantité achetée), mais seule une partie est utilisée pour un lot (quantité consommée). Le moteur convertit les deux quantités dans une unité de base commune avant de calculer la proportion du coût.</p>
+<h2>Catégories d'unités prises en charge</h2>
+<p>Le moteur reconnaît trois catégories (voir <a href="/fr/guide/markup-vs-profit-margin/">Markup vs. Profit Margin</a> pour plus de détails) :</p>
+<ul>
+  <li>Masse : mg, g, kg, oz, lb</li>
+  <li>Volume : ml, L, fl oz</li>
+  <li>Nombre : pièces, unités</li>
+</ul>
+<p>Les unités d'achat et de consommation doivent appartenir à la même catégorie, sinon le calculateur renvoie une erreur.</p>
+<h2>Exemple de conversion</h2>
+<table>
+  <thead><tr><th>Material</th><th>Qté achetée</th><th>Unité achetée</th><th>Qté consommée</th><th>Unité consommée</th></tr></thead>
+  <tbody>
+    <tr><td>Wax</td><td>2</td><td>kg</td><td>1500</td><td>g</td></tr>
+    <tr><td>Essential oil</td><td>500</td><td>ml</td><td>0.3</td><td>L</td></tr>
+  </tbody>
+</table>
+<p>2 kg de cire = 2000 g. Pour 1500 g consommés, la proportion du coût est de 1500 / 2000 = 0,75 du prix d'achat.</p>
+<h2>Coût de la main-d'œuvre</h2>
+<p>Les lignes de main-d'œuvre comportent un champ <em>heures</em> et un champ <em>taux horaire</em> champ. Le coût correspond simplement à <code>hours × rate</code>. Les coûts de toutes les lignes sont additionnés.</p>
+<h2>Pertes de production et double comptabilisation</h2>
+<p>Les pertes sont prises en compte en indiquant une quantité consommée inférieure à la quantité achetée. N'ajoutez pas de ligne « perte » distincte : la conversion tient déjà compte de la proportion utilisée.</p>
+<p>Consultez le <a href="/fr/guide/how-to-calculate-handmade-cost/">guide principal sur les coûts</a> pour consulter un exemple complet.</p>
+</article>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<div class="footer-brand-block"><a class="footer-brand" href="/fr/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost" width="190" height="41"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="190" height="41"></a><p>Les résultats sont des estimations fournies à titre informatif uniquement.<br>© 2026 MakerCost</p></div>
+<div class="footer-links"><a href="/fr/about/">À propos</a><a href="/fr/guide/how-to-calculate-handmade-cost/">Guides</a><a href="/fr/contact/">Contact</a><a href="/fr/privacy/">Confidentialité</a><a href="/fr/terms/">Conditions</a></div>
+</div></footer>
+<script src="/i18n.js?v=da86b0768c" defer></script>
+<script src="/runtime.js?v=88c5435502" defer></script>
+<script src="/formulas.js" defer></script>
+</body>
+</html>

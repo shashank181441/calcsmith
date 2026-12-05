@@ -44,7 +44,11 @@
     var saved = null;
     try { saved = localStorage.getItem("makercost-language"); } catch (_) {}
     var i18n = window.CalcSmithI18n;
-    var initial = i18n ? i18n.resolveCode(saved || navigator.language || "en") : "en";
+    var supported = i18n ? i18n.languages : {};
+    var route = new URL(window.location.href);
+    var routeSegments = route.pathname.split("/").filter(Boolean);
+    var routeLanguage = routeSegments.length && supported[routeSegments[0]] ? routeSegments[0] : null;
+    var initial = routeLanguage || (i18n ? i18n.resolveCode(saved || navigator.language || "en") : "en");
     select.value = initial;
     if (i18n) i18n.apply(initial);
     var themeButton = document.querySelector("[data-theme-toggle]");
@@ -54,13 +58,13 @@
     }
     select.addEventListener("change", function () {
       try { localStorage.setItem("makercost-language", select.value); } catch (_) {}
-      if (i18n) i18n.apply(select.value);
-      if (i18n && themeButton) {
-        var ariaKey = document.documentElement.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
-        themeButton.setAttribute("aria-label", i18n.translate(ariaKey));
-      }
-      var search = document.querySelector("[data-calculator-search]");
-      if (search) search.dispatchEvent(new Event("input", { bubbles: true }));
+      if (select.value === routeLanguage || (!routeLanguage && select.value === "en")) return;
+      if (routeLanguage) routeSegments.shift();
+      var localizedPath = route.pathname;
+      if (select.value !== "en") routeSegments.unshift(select.value);
+      localizedPath = "/" + routeSegments.join("/") + (route.pathname.endsWith("/") ? "/" : "");
+      route.pathname = localizedPath.replace(/\/{2,}/g, "/");
+      window.location.assign(route.pathname + route.search + route.hash);
     });
   }
   setupLanguage();

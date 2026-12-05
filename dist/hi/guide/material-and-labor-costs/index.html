@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hi" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>सामग्री और श्रम लागत की गणना कैसे करें — MakerCost</title>
+<meta name="description" content="खरीद बनाम उपयोग: सामग्री थोक में खरीदी जाती है, लेकिन किसी बैच में उसका केवल कुछ हिस्सा उपयोग होता है। लागत अनुपात निकालने से पहले दोनों मात्राओं को समान आधार इकाई में बदला जाता है।">
+<meta name="author" content="MakerCost">
+<meta name="application-name" content="MakerCost">
+<link rel="canonical" href="https://makercost.pshashank.com.np/hi/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="en" href="https://makercost.pshashank.com.np/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="zh-CN" href="https://makercost.pshashank.com.np/zh-CN/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="zh-TW" href="https://makercost.pshashank.com.np/zh-TW/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="es" href="https://makercost.pshashank.com.np/es/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="ar" href="https://makercost.pshashank.com.np/ar/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="pt" href="https://makercost.pshashank.com.np/pt/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="fr" href="https://makercost.pshashank.com.np/fr/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="de" href="https://makercost.pshashank.com.np/de/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="ja" href="https://makercost.pshashank.com.np/ja/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="ru" href="https://makercost.pshashank.com.np/ru/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="hi" href="https://makercost.pshashank.com.np/hi/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="x-default" href="https://makercost.pshashank.com.np/guide/material-and-labor-costs/">
+<meta property="og:site_name" content="MakerCost">
+<meta property="og:locale" content="hi-IN">
+<meta property="og:type" content="article">
+<meta property="og:title" content="सामग्री और श्रम लागत की गणना कैसे करें — MakerCost">
+<meta property="og:description" content="खरीद बनाम उपयोग: सामग्री थोक में खरीदी जाती है, लेकिन किसी बैच में उसका केवल कुछ हिस्सा उपयोग होता है। लागत अनुपात निकालने से पहले दोनों मात्राओं को समान आधार इकाई में बदला जाता है।">
+<meta property="og:url" content="https://makercost.pshashank.com.np/hi/guide/material-and-labor-costs/">
+<meta property="og:image" content="https://makercost.pshashank.com.np/makercost-social.png">
+<meta property="og:image:secure_url" content="https://makercost.pshashank.com.np/makercost-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MakerCost — free calculators for handmade product costing and pricing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="सामग्री और श्रम लागत की गणना कैसे करें — MakerCost">
+<meta name="twitter:description" content="खरीद बनाम उपयोग: सामग्री थोक में खरीदी जाती है, लेकिन किसी बैच में उसका केवल कुछ हिस्सा उपयोग होता है। लागत अनुपात निकालने से पहले दोनों मात्राओं को समान आधार इकाई में बदला जाता है।">
+<meta name="twitter:image" content="https://makercost.pshashank.com.np/makercost-social.png">
+<meta name="twitter:image:alt" content="MakerCost — free calculators for handmade product costing and pricing">
+<meta name="theme-color" content="#F3E9DC">
+<script>(function(){try{var t=localStorage.getItem("makercost-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}else{document.documentElement.dataset.theme="light";}}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<link rel="stylesheet" href="/style.css?v=77a9a8e51f">
+<link rel="icon" type="image/svg+xml" href="/makercost-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="mask-icon" href="/makercost-icon.svg" color="#29483E">
+<style>:root{--accent:#884d35;--accent-dark:#d59a79}</style>
+<!-- AdSense: set adsenseClientId in site.config.mjs once your account is approved -->
+
+</head>
+<body>
+<header class="site-header">
+<nav><a class="brand" href="/hi/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost — Make with Clarity" width="400" height="90"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="400" height="90"></a>
+<div class="navlinks"><a href="/hi/#everyday">दैनिक</a><a href="/hi/#money">धन</a><a href="/hi/#tools">कैलकुलेटर</a><a href="/hi/guide/how-to-calculate-handmade-cost/" data-i18n="guides">गाइड</a></div>
+<label class="language-select"><span class="sr-only">भाषा</span><select data-language-select aria-label="भाषा"><option value="en">English</option><option value="zh-CN">Chinese (Simplified)</option><option value="zh-TW">Chinese (Traditional)</option><option value="es">Español</option><option value="ar">العربية</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ru">Русский</option><option value="hi" selected>हिन्दी</option></select></label>
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="रंग थीम बदलें"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label data-i18n="darkMode">डार्क मोड</span></button>
+</nav>
+</header>
+<main>
+<article class="calc"><h1>सामग्री और श्रम लागत की गणना कैसे करें</h1>
+<h2>खरीद बनाम उपयोग</h2>
+<p>सामग्री थोक में खरीदी जाती है, लेकिन किसी बैच में उसका केवल कुछ हिस्सा उपयोग होता है। लागत अनुपात निकालने से पहले दोनों मात्राओं को समान आधार इकाई में बदला जाता है।</p>
+<h2>समर्थित इकाई श्रेणियाँ</h2>
+<p>इंजन तीन श्रेणियों को पहचानता है (देखें <a href="/hi/guide/markup-vs-profit-margin/">Markup vs. Profit Margin</a> में विवरण देखें):</p>
+<ul>
+  <li>द्रव्यमान: mg, g, kg, oz, lb</li>
+  <li>आयतन: ml, L, fl oz</li>
+  <li>गिनती: pieces, units</li>
+</ul>
+<p>खरीद और उपयोग की इकाइयाँ एक ही श्रेणी की होनी चाहिए, अन्यथा कैलकुलेटर त्रुटि दिखाएगा।</p>
+<h2>रूपांतरण उदाहरण</h2>
+<table>
+  <thead><tr><th>Material</th><th>खरीद मात्रा</th><th>खरीद इकाई</th><th>उपयोग की मात्रा</th><th>उपयोग इकाई</th></tr></thead>
+  <tbody>
+    <tr><td>Wax</td><td>2</td><td>kg</td><td>1500</td><td>g</td></tr>
+    <tr><td>Essential oil</td><td>500</td><td>ml</td><td>0.3</td><td>L</td></tr>
+  </tbody>
+</table>
+<p>2 kg मोम = 2000 g। 1500 g उपयोग → लागत अनुपात = 1500 / 2000 = खरीद मूल्य का 0.75।</p>
+<h2>श्रम लागत</h2>
+<p>श्रम पंक्तियों में <em>घंटे</em> और फ़ील्ड <em>प्रति घंटे की दर</em> फ़ील्ड होता है। लागत का सूत्र है <code>hours × rate</code>। श्रम की सभी पंक्तियों को जोड़ दिया जाता है。</p>
+<h2>प्रक्रिया में नुकसान और दोहरी गणना</h2>
+<p>खरीद मात्रा से कम उपयोग मात्रा दर्ज करके नुकसान शामिल करें। अलग से “wastage” पंक्ति न जोड़ें; रूपांतरण में उपयोग का अनुपात पहले से शामिल है।</p>
+<p>देखें <a href="/hi/guide/how-to-calculate-handmade-cost/">मुख्य लागत गाइड</a> में पूरा उदाहरण देखें。</p>
+</article>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<div class="footer-brand-block"><a class="footer-brand" href="/hi/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost" width="190" height="41"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="190" height="41"></a><p>परिणाम केवल जानकारी के लिए अनुमान हैं。<br>© 2026 MakerCost</p></div>
+<div class="footer-links"><a href="/hi/about/">हमारे बारे में</a><a href="/hi/guide/how-to-calculate-handmade-cost/">गाइड</a><a href="/hi/contact/">संपर्क</a><a href="/hi/privacy/">गोपनीयता</a><a href="/hi/terms/">शर्तें</a></div>
+</div></footer>
+<script src="/i18n.js?v=da86b0768c" defer></script>
+<script src="/runtime.js?v=88c5435502" defer></script>
+<script src="/formulas.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيفية حساب تكاليف المواد والعمالة — MakerCost</title>
+<meta name="description" content="الشراء مقابل الاستهلاك: تُشترى المواد بكميات كبيرة (كمية الشراء)، ولا يُستخدم إلا جزء منها في كل دفعة (الكمية المستهلكة). يحوّل النظام الكميتين إلى وحدة أساس مشتركة قبل حساب نسبة التكلفة.">
+<meta name="author" content="MakerCost">
+<meta name="application-name" content="MakerCost">
+<link rel="canonical" href="https://makercost.pshashank.com.np/ar/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="en" href="https://makercost.pshashank.com.np/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="zh-CN" href="https://makercost.pshashank.com.np/zh-CN/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="zh-TW" href="https://makercost.pshashank.com.np/zh-TW/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="es" href="https://makercost.pshashank.com.np/es/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="ar" href="https://makercost.pshashank.com.np/ar/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="pt" href="https://makercost.pshashank.com.np/pt/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="fr" href="https://makercost.pshashank.com.np/fr/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="de" href="https://makercost.pshashank.com.np/de/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="ja" href="https://makercost.pshashank.com.np/ja/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="ru" href="https://makercost.pshashank.com.np/ru/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="hi" href="https://makercost.pshashank.com.np/hi/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="x-default" href="https://makercost.pshashank.com.np/guide/material-and-labor-costs/">
+<meta property="og:site_name" content="MakerCost">
+<meta property="og:locale" content="ar">
+<meta property="og:type" content="article">
+<meta property="og:title" content="كيفية حساب تكاليف المواد والعمالة — MakerCost">
+<meta property="og:description" content="الشراء مقابل الاستهلاك: تُشترى المواد بكميات كبيرة (كمية الشراء)، ولا يُستخدم إلا جزء منها في كل دفعة (الكمية المستهلكة). يحوّل النظام الكميتين إلى وحدة أساس مشتركة قبل حساب نسبة التكلفة.">
+<meta property="og:url" content="https://makercost.pshashank.com.np/ar/guide/material-and-labor-costs/">
+<meta property="og:image" content="https://makercost.pshashank.com.np/makercost-social.png">
+<meta property="og:image:secure_url" content="https://makercost.pshashank.com.np/makercost-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MakerCost — free calculators for handmade product costing and pricing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="كيفية حساب تكاليف المواد والعمالة — MakerCost">
+<meta name="twitter:description" content="الشراء مقابل الاستهلاك: تُشترى المواد بكميات كبيرة (كمية الشراء)، ولا يُستخدم إلا جزء منها في كل دفعة (الكمية المستهلكة). يحوّل النظام الكميتين إلى وحدة أساس مشتركة قبل حساب نسبة التكلفة.">
+<meta name="twitter:image" content="https://makercost.pshashank.com.np/makercost-social.png">
+<meta name="twitter:image:alt" content="MakerCost — free calculators for handmade product costing and pricing">
+<meta name="theme-color" content="#F3E9DC">
+<script>(function(){try{var t=localStorage.getItem("makercost-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}else{document.documentElement.dataset.theme="light";}}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<link rel="stylesheet" href="/style.css?v=77a9a8e51f">
+<link rel="icon" type="image/svg+xml" href="/makercost-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="mask-icon" href="/makercost-icon.svg" color="#29483E">
+<style>:root{--accent:#884d35;--accent-dark:#d59a79}</style>
+<!-- AdSense: set adsenseClientId in site.config.mjs once your account is approved -->
+
+</head>
+<body>
+<header class="site-header">
+<nav><a class="brand" href="/ar/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost — Make with Clarity" width="400" height="90"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="400" height="90"></a>
+<div class="navlinks"><a href="/ar/#everyday">يومي</a><a href="/ar/#money">المال</a><a href="/ar/#tools">آلات حاسبة</a><a href="/ar/guide/how-to-calculate-handmade-cost/" data-i18n="guides">الأدلة</a></div>
+<label class="language-select"><span class="sr-only">اللغة</span><select data-language-select aria-label="اللغة"><option value="en">English</option><option value="zh-CN">Chinese (Simplified)</option><option value="zh-TW">Chinese (Traditional)</option><option value="es">Español</option><option value="ar" selected>العربية</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ru">Русский</option><option value="hi">हिन्दी</option></select></label>
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="تغيير سمة الألوان"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label data-i18n="darkMode">الوضع الداكن</span></button>
+</nav>
+</header>
+<main>
+<article class="calc"><h1>كيفية حساب تكاليف المواد والعمالة</h1>
+<h2>الشراء مقابل الاستهلاك</h2>
+<p>تُشترى المواد بكميات كبيرة (كمية الشراء)، ولا يُستخدم إلا جزء منها في كل دفعة (الكمية المستهلكة). يحوّل النظام الكميتين إلى وحدة أساس مشتركة قبل حساب نسبة التكلفة.</p>
+<h2>فئات الوحدات المدعومة</h2>
+<p>يتعرف النظام على ثلاث فئات (راجع <a href="/ar/guide/markup-vs-profit-margin/">Markup vs. Profit Margin</a> للتفاصيل):</p>
+<ul>
+  <li>الكتلة: mg، g، kg، oz، lb</li>
+  <li>الحجم: ml، L، fl oz</li>
+  <li>العدد: قطع، وحدات</li>
+</ul>
+<p>يجب أن تنتمي وحدتا الشراء والاستهلاك إلى الفئة نفسها، وإلا ستعرض الآلة الحاسبة خطأ.</p>
+<h2>مثال على التحويل</h2>
+<table>
+  <thead><tr><th>Material</th><th>كمية الشراء</th><th>وحدة الشراء</th><th>الكمية المستهلكة</th><th>وحدة الاستهلاك</th></tr></thead>
+  <tbody>
+    <tr><td>Wax</td><td>2</td><td>kg</td><td>1500</td><td>g</td></tr>
+    <tr><td>Essential oil</td><td>500</td><td>ml</td><td>0.3</td><td>L</td></tr>
+  </tbody>
+</table>
+<p>2 kg من الشمع = 2000 g. استُهلك 1500 g → نسبة التكلفة = 1500 / 2000 = 0.75 من سعر الشراء.</p>
+<h2>تكلفة العمالة</h2>
+<p>تحتوي بنود العمالة على حقل <em>ساعات</em> وحقل <em>الأجر بالساعة</em> حقل. والتكلفة هي ببساطة <code>hours × rate</code>. وتُجمع تكاليف جميع صفوف العمالة.</p>
+<h2>فاقد الإنتاج والاحتساب المزدوج</h2>
+<p>يُحتسب الفاقد بإدخال كمية مستهلكة أقل من كمية الشراء. لا تضف بندًا منفصلًا للفاقد؛ فالتحويل يحسب نسبة الاستخدام بالفعل.</p>
+<p>راجع <a href="/ar/guide/how-to-calculate-handmade-cost/">دليل التكلفة الرئيسي</a> للاطلاع على مثال كامل.</p>
+</article>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<div class="footer-brand-block"><a class="footer-brand" href="/ar/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost" width="190" height="41"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="190" height="41"></a><p>النتائج تقديرية ولأغراض المعلومات فقط.<br>© 2026 MakerCost</p></div>
+<div class="footer-links"><a href="/ar/about/">حول</a><a href="/ar/guide/how-to-calculate-handmade-cost/">الأدلة</a><a href="/ar/contact/">اتصل بنا</a><a href="/ar/privacy/">الخصوصية</a><a href="/ar/terms/">الشروط</a></div>
+</div></footer>
+<script src="/i18n.js?v=da86b0768c" defer></script>
+<script src="/runtime.js?v=88c5435502" defer></script>
+<script src="/formulas.js" defer></script>
+</body>
+</html>

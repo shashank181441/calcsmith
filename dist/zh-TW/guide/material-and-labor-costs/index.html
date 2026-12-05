@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-TW" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何計算材料與人工成本 — MakerCost</title>
+<meta name="description" content="購買量與消耗量: 材料通常以大量採購（購買量），但特定批次只會使用其中一部分（消耗量）。引擎會先將兩種數量換算為相同基準單位，再計算成本比例。">
+<meta name="author" content="MakerCost">
+<meta name="application-name" content="MakerCost">
+<link rel="canonical" href="https://makercost.pshashank.com.np/zh-TW/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="en" href="https://makercost.pshashank.com.np/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="zh-CN" href="https://makercost.pshashank.com.np/zh-CN/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="zh-TW" href="https://makercost.pshashank.com.np/zh-TW/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="es" href="https://makercost.pshashank.com.np/es/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="ar" href="https://makercost.pshashank.com.np/ar/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="pt" href="https://makercost.pshashank.com.np/pt/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="fr" href="https://makercost.pshashank.com.np/fr/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="de" href="https://makercost.pshashank.com.np/de/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="ja" href="https://makercost.pshashank.com.np/ja/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="ru" href="https://makercost.pshashank.com.np/ru/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="hi" href="https://makercost.pshashank.com.np/hi/guide/material-and-labor-costs/">
+<link rel="alternate" hreflang="x-default" href="https://makercost.pshashank.com.np/guide/material-and-labor-costs/">
+<meta property="og:site_name" content="MakerCost">
+<meta property="og:locale" content="zh-TW">
+<meta property="og:type" content="article">
+<meta property="og:title" content="如何計算材料與人工成本 — MakerCost">
+<meta property="og:description" content="購買量與消耗量: 材料通常以大量採購（購買量），但特定批次只會使用其中一部分（消耗量）。引擎會先將兩種數量換算為相同基準單位，再計算成本比例。">
+<meta property="og:url" content="https://makercost.pshashank.com.np/zh-TW/guide/material-and-labor-costs/">
+<meta property="og:image" content="https://makercost.pshashank.com.np/makercost-social.png">
+<meta property="og:image:secure_url" content="https://makercost.pshashank.com.np/makercost-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MakerCost — free calculators for handmade product costing and pricing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何計算材料與人工成本 — MakerCost">
+<meta name="twitter:description" content="購買量與消耗量: 材料通常以大量採購（購買量），但特定批次只會使用其中一部分（消耗量）。引擎會先將兩種數量換算為相同基準單位，再計算成本比例。">
+<meta name="twitter:image" content="https://makercost.pshashank.com.np/makercost-social.png">
+<meta name="twitter:image:alt" content="MakerCost — free calculators for handmade product costing and pricing">
+<meta name="theme-color" content="#F3E9DC">
+<script>(function(){try{var t=localStorage.getItem("makercost-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}else{document.documentElement.dataset.theme="light";}}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<link rel="stylesheet" href="/style.css?v=77a9a8e51f">
+<link rel="icon" type="image/svg+xml" href="/makercost-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="mask-icon" href="/makercost-icon.svg" color="#29483E">
+<style>:root{--accent:#884d35;--accent-dark:#d59a79}</style>
+<!-- AdSense: set adsenseClientId in site.config.mjs once your account is approved -->
+
+</head>
+<body>
+<header class="site-header">
+<nav><a class="brand" href="/zh-TW/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost — Make with Clarity" width="400" height="90"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="400" height="90"></a>
+<div class="navlinks"><a href="/zh-TW/#everyday">日常</a><a href="/zh-TW/#money">理財</a><a href="/zh-TW/#tools">計算器</a><a href="/zh-TW/guide/how-to-calculate-handmade-cost/" data-i18n="guides">指南</a></div>
+<label class="language-select"><span class="sr-only">語言</span><select data-language-select aria-label="語言"><option value="en">English</option><option value="zh-CN">Chinese (Simplified)</option><option value="zh-TW" selected>Chinese (Traditional)</option><option value="es">Español</option><option value="ar">العربية</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ru">Русский</option><option value="hi">हिन्दी</option></select></label>
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="切換色彩主題"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label data-i18n="darkMode">深色模式</span></button>
+</nav>
+</header>
+<main>
+<article class="calc"><h1>如何計算材料與人工成本</h1>
+<h2>購買量與消耗量</h2>
+<p>材料通常以大量採購（購買量），但特定批次只會使用其中一部分（消耗量）。引擎會先將兩種數量換算為相同基準單位，再計算成本比例。</p>
+<h2>支援的單位類別</h2>
+<p>引擎支援三種單位類別（詳見 <a href="/zh-TW/guide/markup-vs-profit-margin/">Markup vs. Profit Margin</a> 了解詳情）：</p>
+<ul>
+  <li>質量：mg、g、kg、oz、lb</li>
+  <li>體積：ml、L、fl oz</li>
+  <li>計數：件、單位</li>
+</ul>
+<p>購買單位與消耗單位必須屬於同一類別，否則計算器會回報錯誤。</p>
+<h2>換算範例</h2>
+<table>
+  <thead><tr><th>Material</th><th>購買數量</th><th>購買單位</th><th>消耗數量</th><th>消耗單位</th></tr></thead>
+  <tbody>
+    <tr><td>Wax</td><td>2</td><td>kg</td><td>1500</td><td>g</td></tr>
+    <tr><td>Essential oil</td><td>500</td><td>ml</td><td>0.3</td><td>L</td></tr>
+  </tbody>
+</table>
+<p>2 kg 蠟 = 2000 g。使用 1500 g → 成本比例 = 1500 / 2000 = 購買價格的 0.75。</p>
+<h2>人工成本</h2>
+<p>人工項目包含 <em>小時</em> 欄位以及 <em>每小時費率</em> 欄位。成本計算方式很簡單： <code>hours × rate</code>。多筆人工費用會加總。</p>
+<h2>製程損耗與重複計算</h2>
+<p>將消耗量設定為低於購買量即可計入耗損。不要另外新增「耗損」項目；單位換算已計入實際使用比例。</p>
+<p>請參閱 <a href="/zh-TW/guide/how-to-calculate-handmade-cost/">主要成本指南</a> 了解完整範例。</p>
+</article>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<div class="footer-brand-block"><a class="footer-brand" href="/zh-TW/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost" width="190" height="41"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="190" height="41"></a><p>結果僅供資訊參考，且為估算值。<br>© 2026 MakerCost</p></div>
+<div class="footer-links"><a href="/zh-TW/about/">關於</a><a href="/zh-TW/guide/how-to-calculate-handmade-cost/">指南</a><a href="/zh-TW/contact/">聯絡</a><a href="/zh-TW/privacy/">隱私</a><a href="/zh-TW/terms/">條款</a></div>
+</div></footer>
+<script src="/i18n.js?v=da86b0768c" defer></script>
+<script src="/runtime.js?v=88c5435502" defer></script>
+<script src="/formulas.js" defer></script>
+</body>
+</html>

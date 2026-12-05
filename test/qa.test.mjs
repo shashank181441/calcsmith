@@ -116,6 +116,19 @@ describe("Language support", () => {
     assert.match(i18n, /zh-TW/);
     assert.match(i18n, /ar/);
     assert.match(i18n, /hi/);
+    assert.ok(!existsSync(join(DIST_ROOT, "en")), "English stays at the root URL");
+
+    const spanish = readFileSync(join(DIST_ROOT, "es", "percentage-calculator", "index.html"), "utf8");
+    assert.match(spanish, /<html lang="es" dir="ltr">/);
+    assert.match(spanish, /<title>Calculadora de porcentajes — MakerCost<\/title>/);
+    assert.match(spanish, /href="https:\/\/makercost\.pshashank\.com\.np\/es\/percentage-calculator\/"/);
+    assert.match(spanish, /name="description" content="Calcula el X % de un número/);
+    assert.match(spanish, /href="\/es\/tip-calculator\/"/);
+    assert.match(spanish, /¿Qué porcentaje de Y es X\?/);
+
+    const arabic = readFileSync(join(DIST_ROOT, "ar", "index.html"), "utf8");
+    assert.match(arabic, /<html lang="ar" dir="rtl">/);
+    assert.match(arabic, /اعرف التكلفة الحقيقية لمنتجاتك اليدوية/);
   });
 
   it("translates homepage proof points, calculator descriptions, and percentage help", () => {
@@ -199,8 +212,12 @@ describe("Generated guide and site pages", () => {
   it("generates a sitemap with unique URLs", () => {
     const sitemap = readFileSync(join(DIST_ROOT, "sitemap.xml"), "utf8");
     const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
-    assert.ok(urls.length >= 15);
     assert.equal(new Set(urls).size, urls.length, "sitemap URLs must be unique");
+    assert.equal(urls.length, 16 * site.languages.length);
+    for (const language of site.languages) {
+      assert.ok(urls.includes(`${site.url}${language.code === site.language ? "/" : `/${language.code}/`}`));
+      assert.ok(urls.includes(`${site.url}${language.code === site.language ? "/guide/how-to-calculate-handmade-cost/" : `/${language.code}/guide/how-to-calculate-handmade-cost/`}`));
+    }
   });
 });
 
@@ -245,7 +262,32 @@ describe("Generated page metadata", () => {
       assert.match(html, /<link rel="icon" type="image\/png" sizes="32x32" href="\/favicon-32x32\.png">/);
       assert.match(html, /<link rel="apple-touch-icon" sizes="180x180" href="\/apple-touch-icon\.png">/);
       assert.doesNotMatch(html, /\$\{site\.(?:name|tagline|url)\}/, `${file} contains an unsubstituted placeholder`);
-      assert.doesNotMatch(html, /hreflang=/, `${file} must not advertise language URLs that do not exist`);
+      if (path !== "/404.html") {
+        for (const language of site.languages) {
+          const localePath = language.code === site.language ? path : `/${language.code}${path}`;
+          assert.ok(
+            html.includes(`<link rel="alternate" hreflang="${language.code}" href="${site.url}${localePath}">`),
+            `${file} is missing the ${language.code} alternate`,
+          );
+          const localizedFile = language.code === site.language
+            ? join(DIST_ROOT, file)
+            : join(
+              DIST_ROOT,
+              language.code,
+              path === "/" ? "index.html" : `${path.slice(1)}index.html`,
+            );
+          assert.ok(existsSync(localizedFile), `missing localized page ${localizedFile}`);
+          const localizedHtml = language.code === site.language
+            ? html
+            : readFileSync(localizedFile, "utf8");
+          assert.match(localizedHtml, new RegExp(`<html lang="${language.code}"`));
+          assert.ok(
+            localizedHtml.includes(`<link rel="canonical" href="${site.url}${localePath}">`),
+            `${localizedFile} canonical does not match its locale URL`,
+          );
+        }
+        assert.ok(html.includes(`<link rel="alternate" hreflang="x-default" href="${site.url}${path}">`));
+      }
     }
 
     assert.ok(existsSync(join(DIST_ROOT, "makercost-social.png")));
@@ -264,6 +306,12 @@ describe("404 responses", () => {
 
     try {
       const address = server.address();
+      const localizedResponse = await fetch(
+        `http://127.0.0.1:${address.port}/es/percentage-calculator/`,
+      );
+      assert.equal(localizedResponse.status, 200);
+      assert.match(await localizedResponse.text(), /<html lang="es"/);
+
       const response = await fetch(`http://127.0.0.1:${address.port}/missing-page/`);
       assert.equal(response.status, 404);
       assert.match(response.headers.get("content-type"), /text\/html/);

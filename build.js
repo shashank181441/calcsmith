@@ -11,6 +11,7 @@ import {
   readFileSync,
 } from "fs";
 import { createHash } from "crypto";
+import vm from "vm";
 import { join, dirname } from "path";
 import { fileURLToPath, pathToFileURL } from "url";
 
@@ -18,6 +19,12 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, "dist");
 const site = (await import(pathToFileURL(join(ROOT, "site.config.mjs")).href))
   .default;
+const i18nWindow = {};
+vm.runInNewContext(readFileSync(join(ROOT, "static", "i18n.js"), "utf8"), {
+  window: i18nWindow,
+  document: { documentElement: { lang: site.language } },
+});
+const translations = i18nWindow.CalcSmithI18n.languages;
 
 /* ---------- load & validate calculators ---------- */
 const calcDir = join(ROOT, "calculators");
@@ -94,11 +101,189 @@ const esc = (s) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 const url = (path) => `${site.url}${path}`;
+const localizedPath = (languageCode, path) =>
+  languageCode === site.language ? path : `/${languageCode}${path}`;
+const localizedUrl = (languageCode, path) => url(localizedPath(languageCode, path));
 const assetUrl = (file) => {
   const contents = readFileSync(join(ROOT, "static", file));
   const version = createHash("sha256").update(contents).digest("hex").slice(0, 10);
   return `/${file}?v=${version}`;
 };
+
+function decodeHtmlEntities(value) {
+  const named = {
+    amp: "&",
+    apos: "'",
+    gt: ">",
+    hellip: "…",
+    ldquo: "“",
+    lsquo: "‘",
+    lt: "<",
+    mdash: "—",
+    nbsp: "\u00a0",
+    ndash: "–",
+    quot: '"',
+    rdquo: "”",
+    rsquo: "’",
+    times: "×",
+    divide: "÷",
+  };
+  return value.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (entity, code) => {
+    if (code[0] === "#") {
+      const number = code[1].toLowerCase() === "x"
+        ? Number.parseInt(code.slice(2), 16)
+        : Number.parseInt(code.slice(1), 10);
+      return Number.isInteger(number) && number >= 0 && number <= 0x10ffff
+        ? String.fromCodePoint(number)
+        : entity;
+    }
+    return named[code.toLowerCase()] ?? entity;
+  });
+}
+
+function translateMarkupText(value, languageCode) {
+  const match = value.match(/^(\s*)([\s\S]*?)(\s*)$/);
+  const original = decodeHtmlEntities(match[2]);
+  const dictionary = translations[languageCode]?.text || {};
+  const count = original.match(/^(\d+) free calculators$/);
+  const translated = dictionary[original] ??
+    (count && dictionary["free calculators"]
+      ? `${count[1]} ${dictionary["free calculators"]}`
+      : undefined);
+  return translated === undefined || translated === original
+    ? value
+    : `${match[1]}${esc(translated)}${match[3]}`;
+}
+
+function localizePageHtml(sourceHtml, language, route, routes) {
+  const dictionary = translations[language.code].text;
+  let html = sourceHtml.replace(
+    /(<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<!--[\s\S]*?-->|<[^>]+>|[^<]+)/gi,
+    (token) => {
+      if (token[0] !== "<") return translateMarkupText(token, language.code);
+      if (/^<(?:script|style)\b|^<!--/i.test(token)) return token;
+      return token.replace(
+        /(^|\s)(aria-label|placeholder|content|alt|title)="([^"]*)"/gi,
+        (attribute, whitespace, name, value) => {
+          const translated = dictionary[decodeHtmlEntities(value)];
+          return translated === undefined
+            ? attribute
+            : `${whitespace}${name}="${esc(translated)}"`;
+        },
+      );
+    },
+  );
+
+  html = html.replace(/<html\b[^>]*>/i, `<html lang="${esc(language.code)}" dir="${esc(language.dir)}">`);
+  html = html.replace(
+    /<option value="([^"]+)">/g,
+    (option, code) => code === language.code
+      ? `<option value="${code}" selected>`
+      : option,
+  );
+  html = html.replace(
+    /<meta property="og:locale" content="[^"]*">/,
+    `<meta property="og:locale" content="${esc(language.locale)}">`,
+  );
+  const targetUrl = localizedUrl(language.code, route);
+  html = html.replace(
+    /<link rel="canonical" href="[^"]*">/,
+    `<link rel="canonical" href="${esc(targetUrl)}">`,
+  );
+  html = html.replace(
+    /<meta property="og:url" content="[^"]*">/,
+    `<meta property="og:url" content="${esc(targetUrl)}">`,
+  );
+  html = html.replace(
+    /data-config='([^']*)'/g,
+    (attribute, config) => `data-config='${config.replace(/"locale":"[^"]*"/, `"locale":"${language.locale}"`)}'`,
+  );
+  html = html.replace(
+    /<([a-z][\w-]*)\b([^>]*\bdata-i18n-content="([^"]+)"[^>]*)>[\s\S]*?<\/\1>/gi,
+    (element, tag, attributes, key) => {
+      const translated = dictionary[key];
+      return translated === undefined
+        ? element
+        : `<${tag}${attributes}>${esc(translated)}</${tag}>`;
+    },
+  );
+  html = html.replace(
+    /href="(\/[^"]*)"/g,
+    (attribute, href) => {
+      const suffixIndex = href.search(/[?#]/);
+      const path = suffixIndex < 0 ? href : href.slice(0, suffixIndex);
+      const suffix = suffixIndex < 0 ? "" : href.slice(suffixIndex);
+      return routes.has(path) ? `href="${localizedPath(language.code, path)}${suffix}"` : attribute;
+    },
+  );
+
+  const heading = html.match(/<main\b[\s\S]*?<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1];
+  if (heading) {
+    const title = `${decodeHtmlEntities(heading.replace(/<[^>]*>/g, "")).trim()} — ${site.name}`;
+    html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(title)}</title>`);
+    html = html.replace(
+      /<meta property="og:title" content="[^"]*">/,
+      `<meta property="og:title" content="${esc(title)}">`,
+    );
+    html = html.replace(
+      /<meta name="twitter:title" content="[^"]*">/,
+      `<meta name="twitter:title" content="${esc(title)}">`,
+    );
+  }
+
+  const firstParagraph =
+    html.match(/<p class="(?:intro|home-hero-description)">([\s\S]*?)<\/p>/i)?.[1] ||
+    html.match(/<article\b[\s\S]*?<h1\b[^>]*>[\s\S]*?<\/h1>[\s\S]*?<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1];
+  const guideSummary = html.match(
+    /<article\b[\s\S]*?<h1\b[^>]*>[\s\S]*?<\/h1>[\s\S]*?<h2\b[^>]*>([\s\S]*?)<\/h2>\s*<p\b[^>]*>([\s\S]*?)<\/p>/i,
+  );
+  const bodyDescription = route.startsWith("/guide/") && guideSummary
+    ? `${guideSummary[1]}: ${guideSummary[2]}`
+    : firstParagraph;
+  if (bodyDescription) {
+    const description = decodeHtmlEntities(bodyDescription.replace(/<[^>]*>/g, ""))
+      .replace(/\s+/g, " ")
+      .trim();
+    html = html.replace(
+      /<meta name="description" content="[^"]*">/,
+      `<meta name="description" content="${esc(description)}">`,
+    );
+    html = html.replace(
+      /<meta property="og:description" content="[^"]*">/,
+      `<meta property="og:description" content="${esc(description)}">`,
+    );
+    html = html.replace(
+      /<meta name="twitter:description" content="[^"]*">/,
+      `<meta name="twitter:description" content="${esc(description)}">`,
+    );
+  }
+
+  html = html.replace(
+    /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g,
+    (script, start, json, end) => {
+      const localizeStructuredData = (value) => {
+        if (typeof value === "string") {
+          if (value.startsWith(`${site.url}/`)) {
+            const parsed = new URL(value);
+            if (routes.has(parsed.pathname)) {
+              return `${localizedUrl(language.code, parsed.pathname)}${parsed.search}${parsed.hash}`;
+            }
+          }
+          return dictionary[value] ?? value;
+        }
+        if (Array.isArray(value)) return value.map(localizeStructuredData);
+        if (value && typeof value === "object") {
+          return Object.fromEntries(
+            Object.entries(value).map(([key, item]) => [key, localizeStructuredData(item)]),
+          );
+        }
+        return value;
+      };
+      return `${start}${JSON.stringify(localizeStructuredData(JSON.parse(json)))}${end}`;
+    },
+  );
+  return html;
+}
 
 function shell({ title, description, path, body, jsonLd = [], noindex = false }) {
   const ld = jsonLd
@@ -112,12 +297,18 @@ function shell({ title, description, path, body, jsonLd = [], noindex = false })
   const languageOptions = (site.languages || [])
     .map((language) => `<option value="${esc(language.code)}">${esc(language.label)}</option>`)
     .join("");
+  const hreflang = noindex
+    ? ""
+    : [
+        ...(site.languages || []).map((language) => `<link rel="alternate" hreflang="${esc(language.code)}" href="${esc(localizedUrl(language.code, path))}">`),
+        `<link rel="alternate" hreflang="x-default" href="${esc(url(path))}">`,
+      ].join("\n");
   const pageUrl = url(path);
   const socialImageUrl = url(site.socialImage || "/makercost-social.png");
   const socialImageAlt = site.socialImageAlt || `${site.name} — ${site.tagline}`;
   const socialType = path.startsWith("/guide/") ? "article" : "website";
   return `<!DOCTYPE html>
-<html lang="${esc(site.language)}">
+<html lang="${esc(site.language)}" dir="${esc(site.languages.find((language) => language.code === site.language)?.dir || "ltr")}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -126,6 +317,7 @@ function shell({ title, description, path, body, jsonLd = [], noindex = false })
 <meta name="author" content="${esc(site.name)}">
 <meta name="application-name" content="${esc(site.name)}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(url(path))}">`}
+${hreflang}
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:locale" content="${esc(site.locale)}">
 <meta property="og:type" content="${socialType}">
@@ -598,18 +790,39 @@ writeFileSync(
     `window.CalcSmith.formulas = {\n${formulaEntries}\n};\n})();\n`,
 );
 
+function findHtmlPages(dir, base = dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return findHtmlPages(path, base);
+    if (entry.isFile() && entry.name.endsWith(".html")) return [path.slice(base.length + 1)];
+    return [];
+  });
+}
+
+const sourcePages = findHtmlPages(OUT).filter((file) => file !== "404.html");
+const pageRoutes = sourcePages.map((file) =>
+  file === "index.html" ? "/" : `/${file.replace(/\/index\.html$/, "/")}`,
+);
+const pageRouteSet = new Set(pageRoutes);
+
+for (const language of site.languages.filter(({ code }) => code !== site.language)) {
+  sourcePages.forEach((file, index) => {
+    const sourcePath = join(OUT, file);
+    const outputPath = join(OUT, language.code, file);
+    mkdirSync(dirname(outputPath), { recursive: true });
+    writeFileSync(
+      outputPath,
+      localizePageHtml(readFileSync(sourcePath, "utf8"), language, pageRoutes[index], pageRouteSet),
+    );
+  });
+}
+
 // sitemap + robots
 const urls = [
-  "/",
-  ...calcs.map((c) => `/${c.slug}/`),
-  "/about/",
-  "/privacy/",
-  "/contact/",
-  "/terms/",
-  "/guide/how-to-calculate-handmade-cost/",
-  "/guide/material-and-labor-costs/",
-  "/guide/markup-vs-profit-margin/",
-  "/guide/pricing-specific-products/",
+  ...pageRoutes,
+  ...site.languages
+    .filter(({ code }) => code !== site.language)
+    .flatMap(({ code }) => pageRoutes.map((path) => localizedPath(code, path))),
 ];
 writeFileSync(
   join(OUT, "sitemap.xml"),

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-TW" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蠟燭成本計算器 — MakerCost</title>
+<meta name="description" content="輸入蠟燭批次資料，列出材料、包裝和人工，並選擇定價方式以查看成本和建議售價。">
+<meta name="author" content="MakerCost">
+<meta name="application-name" content="MakerCost">
+<link rel="canonical" href="https://makercost.pshashank.com.np/zh-TW/candle-cost/">
+<link rel="alternate" hreflang="en" href="https://makercost.pshashank.com.np/candle-cost/">
+<link rel="alternate" hreflang="zh-CN" href="https://makercost.pshashank.com.np/zh-CN/candle-cost/">
+<link rel="alternate" hreflang="zh-TW" href="https://makercost.pshashank.com.np/zh-TW/candle-cost/">
+<link rel="alternate" hreflang="es" href="https://makercost.pshashank.com.np/es/candle-cost/">
+<link rel="alternate" hreflang="ar" href="https://makercost.pshashank.com.np/ar/candle-cost/">
+<link rel="alternate" hreflang="pt" href="https://makercost.pshashank.com.np/pt/candle-cost/">
+<link rel="alternate" hreflang="fr" href="https://makercost.pshashank.com.np/fr/candle-cost/">
+<link rel="alternate" hreflang="de" href="https://makercost.pshashank.com.np/de/candle-cost/">
+<link rel="alternate" hreflang="ja" href="https://makercost.pshashank.com.np/ja/candle-cost/">
+<link rel="alternate" hreflang="ru" href="https://makercost.pshashank.com.np/ru/candle-cost/">
+<link rel="alternate" hreflang="hi" href="https://makercost.pshashank.com.np/hi/candle-cost/">
+<link rel="alternate" hreflang="x-default" href="https://makercost.pshashank.com.np/candle-cost/">
+<meta property="og:site_name" content="MakerCost">
+<meta property="og:locale" content="zh-TW">
+<meta property="og:type" content="website">
+<meta property="og:title" content="蠟燭成本計算器 — MakerCost">
+<meta property="og:description" content="輸入蠟燭批次資料，列出材料、包裝和人工，並選擇定價方式以查看成本和建議售價。">
+<meta property="og:url" content="https://makercost.pshashank.com.np/zh-TW/candle-cost/">
+<meta property="og:image" content="https://makercost.pshashank.com.np/makercost-social.png">
+<meta property="og:image:secure_url" content="https://makercost.pshashank.com.np/makercost-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MakerCost — free calculators for handmade product costing and pricing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="蠟燭成本計算器 — MakerCost">
+<meta name="twitter:description" content="輸入蠟燭批次資料，列出材料、包裝和人工，並選擇定價方式以查看成本和建議售價。">
+<meta name="twitter:image" content="https://makercost.pshashank.com.np/makercost-social.png">
+<meta name="twitter:image:alt" content="MakerCost — free calculators for handmade product costing and pricing">
+<meta name="theme-color" content="#F3E9DC">
+<script>(function(){try{var t=localStorage.getItem("makercost-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}else{document.documentElement.dataset.theme="light";}}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<link rel="stylesheet" href="/style.css?v=77a9a8e51f">
+<link rel="icon" type="image/svg+xml" href="/makercost-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="mask-icon" href="/makercost-icon.svg" color="#29483E">
+<style>:root{--accent:#884d35;--accent-dark:#d59a79}</style>
+<!-- AdSense: set adsenseClientId in site.config.mjs once your account is approved -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"蠟燭成本計算器","url":"https://makercost.pshashank.com.np/zh-TW/candle-cost/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MakerCost","item":"https://makercost.pshashank.com.np"},{"@type":"ListItem","position":2,"name":"蠟燭成本計算器","item":"https://makercost.pshashank.com.np/zh-TW/candle-cost/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I add multiple material rows?","acceptedAnswer":{"@type":"Answer","text":"Yes – click the Add button next to Materials to add as many rows as needed. Each row needs name, quantities, units, and price."}},{"@type":"Question","name":"What units are supported for materials?","acceptedAnswer":{"@type":"Answer","text":"Mass units: mg, g, kg, oz, lb. Volume units: ml, L, fl oz. Count units: pieces, units. Purchase and consumed units must be from the same category."}},{"@type":"Question","name":"How does the pricing method work?","acceptedAnswer":{"@type":"Answer","text":"Markup adds a percentage on top of unit cost. Target margin computes the selling price needed to achieve the desired profit margin. Manual lets you set any selling price you like."}}]}</script>
+</head>
+<body>
+<header class="site-header">
+<nav><a class="brand" href="/zh-TW/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost — Make with Clarity" width="400" height="90"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="400" height="90"></a>
+<div class="navlinks"><a href="/zh-TW/#everyday">日常</a><a href="/zh-TW/#money">理財</a><a href="/zh-TW/#tools">計算器</a><a href="/zh-TW/guide/how-to-calculate-handmade-cost/" data-i18n="guides">指南</a></div>
+<label class="language-select"><span class="sr-only">語言</span><select data-language-select aria-label="語言"><option value="en">English</option><option value="zh-CN">Chinese (Simplified)</option><option value="zh-TW" selected>Chinese (Traditional)</option><option value="es">Español</option><option value="ar">العربية</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ru">Русский</option><option value="hi">हिन्दी</option></select></label>
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="切換色彩主題"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label data-i18n="darkMode">深色模式</span></button>
+</nav>
+</header>
+<main>
+
+<article class="calc">
+<h1>蠟燭成本計算器</h1>
+<p class="intro">輸入蠟燭批次資料，列出材料、包裝和人工，並選擇定價方式以查看成本和建議售價。</p>
+<form class="calc-form" data-config='{"slug":"candle-cost","locale":"zh-TW","currency":"USD","fields":[{"id":"productName","label":"Product name","type":"text","placeholder":"Soy Candle","default":"Soy Candle"},{"id":"candleType","label":"Candle type","type":"select","default":"container","options":[{"value":"container","label":"Container"},{"value":"pillar","label":"Pillar"},{"value":"votive","label":"Votive"},{"value":"wax-melt","label":"Wax‑melt"},{"value":"other","label":"Other"}]},{"id":"producedQty","label":"Total candles produced","type":"number","min":0,"placeholder":"100","default":100,"step":"any"},{"id":"defectiveQty","label":"Defective candles","type":"number","min":0,"placeholder":"0","default":0,"step":"any"},{"id":"currency","label":"Currency (ISO code)","type":"text","placeholder":"USD","default":"USD"},{"id":"materials","label":"Materials","type":"repeatable","subFields":[{"id":"name","label":"Material name","type":"text","placeholder":"Wax","default":"Wax"},{"id":"purchaseQty","label":"Purchase quantity","type":"number","min":0,"placeholder":"1000","step":"any"},{"id":"purchaseUnit","label":"Purchase unit","type":"select","default":"g","options":[{"value":"mg","label":"mg"},{"value":"g","label":"g"},{"value":"kg","label":"kg"},{"value":"oz","label":"oz"},{"value":"lb","label":"lb"}]},{"id":"purchasePrice","label":"Purchase price (per purchaseQty)","type":"number","min":0,"placeholder":"12","step":"any"},{"id":"consumedQty","label":"Consumed quantity","type":"number","min":0,"placeholder":"600","step":"any"},{"id":"consumedUnit","label":"Consumed unit","type":"select","default":"g","options":[{"value":"mg","label":"mg"},{"value":"g","label":"g"},{"value":"kg","label":"kg"},{"value":"oz","label":"oz"},{"value":"lb","label":"lb"}]}]},{"id":"packaging","label":"Packaging","type":"repeatable","subFields":[{"id":"name","label":"Packaging name","type":"text","placeholder":"Container"},{"id":"purchaseQty","label":"Purchase quantity","type":"number","min":0,"placeholder":"200","step":"any"},{"id":"purchaseUnit","label":"Purchase unit","type":"select","default":"pieces","options":[{"value":"pieces","label":"pieces"},{"value":"units","label":"units"}]},{"id":"purchasePrice","label":"Purchase price (per purchaseQty)","type":"number","min":0,"placeholder":"5","step":"any"},{"id":"consumedQty","label":"Consumed quantity","type":"number","min":0,"placeholder":"150","step":"any"},{"id":"consumedUnit","label":"Consumed unit","type":"select","default":"pieces","options":[{"value":"pieces","label":"pieces"},{"value":"units","label":"units"}]}]},{"id":"labor","label":"Labor","type":"repeatable","subFields":[{"id":"name","label":"Task","type":"text","placeholder":"Mix wax"},{"id":"hours","label":"Hours","type":"number","min":0,"placeholder":"2","step":"any"},{"id":"rate","label":"Hourly rate","type":"number","min":0,"placeholder":"15","step":"any"}]},{"id":"overhead","label":"Overhead (flat amount)","type":"number","min":0,"placeholder":"0","default":0,"step":"any"},{"id":"utilities","label":"Utilities (flat amount)","type":"number","min":0,"placeholder":"0","default":0,"step":"any"},{"id":"misc","label":"Miscellaneous expenses","type":"number","min":0,"placeholder":"0","default":0,"step":"any"},{"id":"pricingMode","label":"Pricing method","type":"select","default":"markup","options":[{"value":"markup","label":"Markup %"},{"value":"margin","label":"Target profit margin %"},{"value":"manual","label":"Manual selling price"}]},{"id":"markupPct","label":"Markup percentage","type":"number","min":0,"placeholder":"20","default":20,"step":"any"},{"id":"marginPct","label":"Target margin percentage","type":"number","min":0,"max":99,"placeholder":"25","default":25,"step":"any"},{"id":"manualPrice","label":"Manual selling price per unit","type":"number","min":0,"placeholder":"10","default":10,"step":"any"}]}' autocomplete="off">
+<div class="field" data-field="productName"><label for="productName" data-i18n-key="productName">產品名稱</label><div class="inwrap"><input type="text" id="productName" name="productName" placeholder="Soy Candle" value="Soy Candle" required></div></div>
+<div class="field" data-field="candleType"><label for="candleType" data-i18n-key="candleType">蠟燭類型</label><div class="inwrap"><select id="candleType" name="candleType" required><option value="container" data-i18n-key="candleType.container" selected>Container</option><option value="pillar" data-i18n-key="candleType.pillar">Pillar</option><option value="votive" data-i18n-key="candleType.votive">Votive</option><option value="wax-melt" data-i18n-key="candleType.wax-melt">Wax‑melt</option><option value="other" data-i18n-key="candleType.other">Other</option></select></div></div>
+<div class="field" data-field="producedQty"><label for="producedQty" data-i18n-key="producedQty">Total candles produced</label><div class="inwrap"><input type="number" id="producedQty" name="producedQty" min="0" step="any" placeholder="100" value="100" required></div></div>
+<div class="field" data-field="defectiveQty"><label for="defectiveQty" data-i18n-key="defectiveQty">Defective candles</label><div class="inwrap"><input type="number" id="defectiveQty" name="defectiveQty" min="0" step="any" placeholder="0" value="0" required></div></div>
+<div class="field" data-field="currency"><label for="currency" data-i18n-key="currency">貨幣（ISO代碼）</label><div class="inwrap"><input type="text" id="currency" name="currency" placeholder="USD" value="USD" required></div></div>
+<fieldset class="field repeatable-field" data-repeatable="materials">
+      <legend data-i18n-key="materials">材料</legend>
+      <div class="repeatable-rows" data-rows="materials"></div>
+      <button type="button" class="button button-secondary add-row" data-add="materials" data-i18n="add"><span data-i18n="add">新增</span> material</button>
+      
+    </fieldset>
+<fieldset class="field repeatable-field" data-repeatable="packaging">
+      <legend data-i18n-key="packaging">包裝</legend>
+      <div class="repeatable-rows" data-rows="packaging"></div>
+      <button type="button" class="button button-secondary add-row" data-add="packaging" data-i18n="add"><span data-i18n="add">新增</span> packaging</button>
+      
+    </fieldset>
+<fieldset class="field repeatable-field" data-repeatable="labor">
+      <legend data-i18n-key="labor">人工</legend>
+      <div class="repeatable-rows" data-rows="labor"></div>
+      <button type="button" class="button button-secondary add-row" data-add="labor" data-i18n="add"><span data-i18n="add">新增</span> labor</button>
+      
+    </fieldset>
+<div class="field" data-field="overhead"><label for="overhead" data-i18n-key="overhead">Overhead (flat amount)</label><div class="inwrap"><input type="number" id="overhead" name="overhead" min="0" step="any" placeholder="0" value="0" required></div></div>
+<div class="field" data-field="utilities"><label for="utilities" data-i18n-key="utilities">Utilities (flat amount)</label><div class="inwrap"><input type="number" id="utilities" name="utilities" min="0" step="any" placeholder="0" value="0" required></div></div>
+<div class="field" data-field="misc"><label for="misc" data-i18n-key="misc">Miscellaneous expenses</label><div class="inwrap"><input type="number" id="misc" name="misc" min="0" step="any" placeholder="0" value="0" required></div></div>
+<div class="field" data-field="pricingMode"><label for="pricingMode" data-i18n-key="pricingMode">定價方式</label><div class="inwrap"><select id="pricingMode" name="pricingMode" required><option value="markup" data-i18n-key="pricingMode.markup" selected>Markup %</option><option value="margin" data-i18n-key="pricingMode.margin">Target profit margin %</option><option value="manual" data-i18n-key="pricingMode.manual">Manual selling price</option></select></div></div>
+<div class="field" data-field="markupPct"><label for="markupPct" data-i18n-key="markupPct">加價百分比</label><div class="inwrap"><input type="number" id="markupPct" name="markupPct" min="0" step="any" placeholder="20" value="20" required></div></div>
+<div class="field" data-field="marginPct"><label for="marginPct" data-i18n-key="marginPct">目標利潤率</label><div class="inwrap"><input type="number" id="marginPct" name="marginPct" min="0" max="99" step="any" placeholder="25" value="25" required></div></div>
+<div class="field" data-field="manualPrice"><label for="manualPrice" data-i18n-key="manualPrice">每件手動售價</label><div class="inwrap"><input type="number" id="manualPrice" name="manualPrice" min="0" step="any" placeholder="10" value="10" required></div></div>
+<div class="form-actions">
+  <button type="submit" class="button button-primary" data-i18n="calculate">計算</button>
+  <button type="button" class="button button-secondary" data-reset data-i18n="reset">重設</button>
+</div>
+<div class="results" aria-live="polite" aria-atomic="true"></div>
+</form>
+<section class="how"><h2>運作方式</h2><p>This calculator gathers candle batch details, material, packaging, and labor information, then uses the MakerCost costing engine to compute total costs, unit cost, and suggested selling price based on the selected pricing method.</p><p>Materials, packaging, and labor are entered via repeatable tables. The engine handles unit conversion, validates inputs, and returns a detailed financial breakdown.</p></section>
+<section class="faqs"><h2>常見問題</h2><h3>Can I add multiple material rows?</h3><p>Yes – click the Add button next to Materials to add as many rows as needed. Each row needs name, quantities, units, and price.</p><h3>What units are supported for materials?</h3><p>Mass units: mg, g, kg, oz, lb. Volume units: ml, L, fl oz. Count units: pieces, units. Purchase and consumed units must be from the same category.</p><h3>How does the pricing method work?</h3><p>Markup adds a percentage on top of unit cost. Target margin computes the selling price needed to achieve the desired profit margin. Manual lets you set any selling price you like.</p></section>
+<section class="related"><h2>相關計算器</h2><ul><li><a href="/zh-TW/handmade-product-cost/">手工產品成本計算器</a></li><li><a href="/zh-TW/jewellery-cost/">珠寶成本計算器</a></li><li><a href="/zh-TW/soap-cost/">肥皂成本計算器</a></li></ul></section>
+</article>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<div class="footer-brand-block"><a class="footer-brand" href="/zh-TW/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost" width="190" height="41"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="190" height="41"></a><p>結果僅供資訊參考，且為估算值。<br>© 2026 MakerCost</p></div>
+<div class="footer-links"><a href="/zh-TW/about/">關於</a><a href="/zh-TW/guide/how-to-calculate-handmade-cost/">指南</a><a href="/zh-TW/contact/">聯絡</a><a href="/zh-TW/privacy/">隱私</a><a href="/zh-TW/terms/">條款</a></div>
+</div></footer>
+<script src="/i18n.js?v=da86b0768c" defer></script>
+<script src="/runtime.js?v=88c5435502" defer></script>
+<script src="/formulas.js" defer></script>
+</body>
+</html>

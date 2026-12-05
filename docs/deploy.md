@@ -10,6 +10,12 @@ The build writes the sitemap to `dist/sitemap.xml`, served at
 Publish the `dist/` directory unchanged so static hosts can serve that page for
 unknown URLs with an HTTP 404 status.
 
+English pages use the root paths; translated pages use locale prefixes such as
+`/es/`, `/zh-CN/`, and `/ar/`. The build generates each page in every configured
+language, adds reciprocal `hreflang` and self-canonical links, and lists all
+language URLs in the sitemap. The language selector links to the equivalent page
+in the selected language.
+
 ## Vercel (fastest)
 
 ```bash
