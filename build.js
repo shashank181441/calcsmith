@@ -109,9 +109,6 @@ function shell({ title, description, path, body, jsonLd = [], noindex = false })
   const adsense = site.adsenseClientId
     ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(site.adsenseClientId)}" crossorigin="anonymous"></script>`
     : "<!-- AdSense: set adsenseClientId in site.config.mjs once your account is approved -->";
-  const hreflang = (site.languages || [])
-    .map((language) => `<link rel="alternate" hreflang="${esc(language.code)}" href="${esc(url(path))}">`)
-    .join("\n");
   const languageOptions = (site.languages || [])
     .map((language) => `<option value="${esc(language.code)}">${esc(language.label)}</option>`)
     .join("");
@@ -129,7 +126,6 @@ function shell({ title, description, path, body, jsonLd = [], noindex = false })
 <meta name="author" content="${esc(site.name)}">
 <meta name="application-name" content="${esc(site.name)}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(url(path))}">`}
-${hreflang}
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:locale" content="${esc(site.locale)}">
 <meta property="og:type" content="${socialType}">

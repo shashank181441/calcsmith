@@ -245,6 +245,7 @@ describe("Generated page metadata", () => {
       assert.match(html, /<link rel="icon" type="image\/png" sizes="32x32" href="\/favicon-32x32\.png">/);
       assert.match(html, /<link rel="apple-touch-icon" sizes="180x180" href="\/apple-touch-icon\.png">/);
       assert.doesNotMatch(html, /\$\{site\.(?:name|tagline|url)\}/, `${file} contains an unsubstituted placeholder`);
+      assert.doesNotMatch(html, /hreflang=/, `${file} must not advertise language URLs that do not exist`);
     }
 
     assert.ok(existsSync(join(DIST_ROOT, "makercost-social.png")));
