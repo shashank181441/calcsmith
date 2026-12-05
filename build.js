@@ -10,6 +10,7 @@ import {
   existsSync,
   readFileSync,
 } from "fs";
+import { createHash } from "crypto";
 import { join, dirname } from "path";
 import { fileURLToPath, pathToFileURL } from "url";
 
@@ -93,6 +94,11 @@ const esc = (s) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 const url = (path) => `${site.url}${path}`;
+const assetUrl = (file) => {
+  const contents = readFileSync(join(ROOT, "static", file));
+  const version = createHash("sha256").update(contents).digest("hex").slice(0, 10);
+  return `/${file}?v=${version}`;
+};
 
 function shell({ title, description, path, body, jsonLd = [], noindex = false }) {
   const ld = jsonLd
@@ -119,7 +125,7 @@ function shell({ title, description, path, body, jsonLd = [], noindex = false })
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(url(path))}">`}
 ${hreflang}
 <script>(function(){try{var t=localStorage.getItem("makercost-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}else{document.documentElement.dataset.theme="light";}}catch(e){document.documentElement.dataset.theme="light";}})();</script>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="${assetUrl("style.css")}">
 <link rel="icon" type="image/svg+xml" href="/makercost-icon.svg">
 <style>:root{--accent:${site.colors.accent};--accent-dark:${site.colors.accentDark}}</style>
 ${adsense}
@@ -141,8 +147,8 @@ ${body}
 <div class="footer-brand-block"><a class="footer-brand" href="/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost" width="190" height="41"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="190" height="41"></a><p>${esc(site.footerNote)}<br>© ${new Date().getFullYear()} ${esc(site.name)}</p></div>
 <div class="footer-links"><a href="/about/">About</a><a href="/guide/how-to-calculate-handmade-cost/">Guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
-<script src="/i18n.js" defer></script>
-<script src="/runtime.js" defer></script>
+<script src="${assetUrl("i18n.js")}" defer></script>
+<script src="${assetUrl("runtime.js")}" defer></script>
 <script src="/formulas.js" defer></script>
 </body>
 </html>`;
@@ -428,7 +434,7 @@ const guides = [
   <li><strong>Miscellaneous</strong>: any other expenses that don’t fit the categories above.</li>
 </ul>
 <h2>Batch cost vs. unit cost</h2>
-<p>The engine sums all categories to give <em>Total batch cost</em>. To find the <em>cost per sellable unit</em>, subtract defective units from the produced quantity and divide the batch cost by the sellable quantity.</p>
+<p data-i18n-content="batchCostExplanation">The total batch cost is the sum of all cost categories. To find the cost per sellable unit, subtract defective units from the quantity produced, then divide the batch cost by the remaining sellable units.</p>
 <h2>Worked numerical example</h2>
 <table>
   <thead><tr><th>Item</th><th>Purchase qty</th><th>Purchase unit</th><th>Purchase price</th><th>Consumed qty</th><th>Consumed unit</th></tr></thead>

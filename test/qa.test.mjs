@@ -104,6 +104,8 @@ describe("Language support", () => {
     assert.deepEqual(site.languages.map((language) => language.code), expected);
     const html = readFileSync(join(DIST_ROOT, "index.html"), "utf8");
     assert.match(html, /data-language-select/);
+    assert.match(html, /src="\/i18n\.js\?v=[a-f0-9]{10}"/);
+    assert.match(html, /src="\/runtime\.js\?v=[a-f0-9]{10}"/);
     for (const code of expected) {
       assert.match(html, new RegExp(`<option value="${code}"`));
     }
@@ -131,6 +133,7 @@ describe("Language support", () => {
       "Components of a handmade‑product cost",
       "Batch cost vs. unit cost",
       "Read the ",
+      "batchCostExplanation",
       "To find X% of a number, divide X by 100 and multiply by the number. For example, 25% of 200 is 25 ÷ 100 × 200 = 50.",
       "Divide the percentage by 100 and multiply. A shortcut: 10% is the number with the decimal point moved one place left; 5% is half of that; 1% is two places left.",
       "Can percentage change be more than 100%?",

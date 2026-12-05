@@ -412,7 +412,13 @@
     "pieces": ["pieces", "件", "件", "piezas", "قطع", "peças", "pièces", "Stück", "個", "штук", "टुकड़े"],
     "units": ["units", "单位", "單位", "unidades", "وحدات", "unidades", "unités", "Einheiten", "単位", "единиц", "इकाइयाँ"],
     "hours": ["hours", "小时", "小時", "horas", "ساعات", "horas", "heures", "Stunden", "時間", "часа", "घंटे"],
-    "hourly rate": ["hourly rate", "小时费率", "每小時費率", "tarifa por hora", "الأجر بالساعة", "valor por hora", "taux horaire", "Stundenlohn", "時給", "почасовая ставка", "प्रति घंटे की दर"]
+    "hourly rate": ["hourly rate", "小时费率", "每小時費率", "tarifa por hora", "الأجر بالساعة", "valor por hora", "taux horaire", "Stundenlohn", "時給", "почасовая ставка", "प्रति घंटे की दर"],
+    "Switch color theme": ["Switch color theme", "切换颜色主题", "切換色彩主題", "Cambiar tema de color", "تغيير سمة الألوان", "Alterar tema de cores", "Changer le thème de couleur", "Farbschema wechseln", "カラーテーマを切り替え", "Сменить цветовую тему", "रंग थीम बदलें"],
+    "Switch to light theme": ["Switch to light theme", "切换到浅色主题", "切換至淺色主題", "Cambiar al tema claro", "التبديل إلى السمة الفاتحة", "Mudar para o tema claro", "Passer au thème clair", "Zum hellen Design wechseln", "ライトテーマに切り替え", "Переключить на светлую тему", "लाइट थीम पर जाएँ"],
+    "Switch to dark theme": ["Switch to dark theme", "切换到深色主题", "切換至深色主題", "Cambiar al tema oscuro", "التبديل إلى السمة الداكنة", "Mudar para o tema escuro", "Passer au thème sombre", "Zum dunklen Design wechseln", "ダークテーマに切り替え", "Переключить на тёмную тему", "डार्क थीम पर जाएँ"],
+    "Featured calculator": ["Featured calculator", "特色计算器", "精選計算器", "Calculadora destacada", "الآلة الحاسبة المميزة", "Calculadora em destaque", "Calculateur à la une", "Empfohlener Rechner", "おすすめの計算機", "Рекомендуемый калькулятор", "विशेष कैलकुलेटर"],
+    "Explore calculators": ["Explore calculators", "浏览计算器", "瀏覽計算器", "Explorar calculadoras", "استكشف الآلات الحاسبة", "Explorar calculadoras", "Explorer les calculateurs", "Rechner entdecken", "計算機を見る", "Каталог калькуляторов", "कैलकुलेटर देखें"],
+    "batchCostExplanation": ["The total batch cost is the sum of all cost categories. To find the cost per sellable unit, subtract defective units from the quantity produced, then divide the batch cost by the remaining sellable units.", "批次总成本是所有成本类别的总和。要计算每个可销售单位的成本，先从生产数量中减去不合格数量，再用批次总成本除以剩余的可销售数量。", "批次總成本是所有成本類別的總和。若要計算每個可銷售單位的成本，先從生產數量中扣除不良品數量，再用批次總成本除以剩餘的可銷售數量。", "El coste total del lote es la suma de todas las categorías de costes. Para calcular el coste por unidad vendible, resta las unidades defectuosas de la cantidad producida y divide el coste del lote entre las unidades vendibles restantes.", "إجمالي تكلفة الدفعة هو مجموع جميع فئات التكلفة. لحساب تكلفة الوحدة القابلة للبيع، اطرح الوحدات المعيبة من الكمية المنتجة، ثم اقسم تكلفة الدفعة على الوحدات المتبقية القابلة للبيع.", "O custo total do lote é a soma de todas as categorias de custos. Para calcular o custo por unidade vendável, subtraia as unidades defeituosas da quantidade produzida e divida o custo do lote pelas unidades vendáveis restantes.", "Le coût total du lot correspond à la somme de toutes les catégories de coûts. Pour calculer le coût par unité vendable, soustrayez les unités défectueuses de la quantité produite, puis divisez le coût du lot par le nombre d'unités vendables restantes.", "Die gesamten Chargenkosten ergeben sich aus der Summe aller Kostenkategorien. Um die Kosten pro verkaufsfähiger Einheit zu berechnen, ziehen Sie die fehlerhaften Stücke von der Produktionsmenge ab und teilen die Chargenkosten durch die verbleibende verkaufsfähige Menge.", "バッチ総原価は、すべての費用項目の合計です。販売可能な1個あたりの原価を求めるには、生産数から不良品数を差し引き、バッチ総原価を残った販売可能数で割ります。", "Общая стоимость партии — это сумма всех категорий затрат. Чтобы рассчитать себестоимость одной товарной единицы, вычтите брак из произведённого количества, а затем разделите стоимость партии на оставшееся количество годных изделий.", "बैच की कुल लागत सभी लागत श्रेणियों का योग है। प्रति बिक्री योग्य इकाई की लागत निकालने के लिए, उत्पादित मात्रा में से दोषपूर्ण इकाइयाँ घटाएँ और बैच लागत को बची हुई बिक्री योग्य इकाइयों से भाग दें।"]
   };
 
   Object.keys(remainingTranslations).forEach(function (source) {
@@ -444,6 +450,11 @@
     document.documentElement.lang = resolved;
     document.documentElement.dir = language.dir;
 
+    document.querySelectorAll("[data-i18n-content]").forEach(function (element) {
+      var source = element.getAttribute("data-i18n-content");
+      if (language.text[source] !== undefined) element.textContent = language.text[source];
+    });
+
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     var nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -462,6 +473,16 @@
       var translated = language.text[input.__calcsmithOriginalPlaceholder];
       if (translated !== undefined) input.setAttribute("placeholder", translated);
     });
+
+    document.querySelectorAll("[aria-label]").forEach(function (element) {
+      if (!element.__calcsmithOriginalAriaLabel) element.__calcsmithOriginalAriaLabel = element.getAttribute("aria-label");
+      var translated = language.text[element.__calcsmithOriginalAriaLabel];
+      if (translated !== undefined) element.setAttribute("aria-label", translated);
+    });
+
+    var title = document.querySelector("title");
+    var pageHeading = document.querySelector("main h1");
+    if (title && pageHeading) title.textContent = pageHeading.textContent.trim() + " — MakerCost";
 
     var cfgLocale = document.querySelector(".calc-form");
     if (cfgLocale) {

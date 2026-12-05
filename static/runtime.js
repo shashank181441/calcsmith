@@ -47,9 +47,18 @@
     var initial = i18n ? i18n.resolveCode(saved || navigator.language || "en") : "en";
     select.value = initial;
     if (i18n) i18n.apply(initial);
+    var themeButton = document.querySelector("[data-theme-toggle]");
+    if (i18n && themeButton) {
+      var ariaKey = document.documentElement.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+      themeButton.setAttribute("aria-label", i18n.translate(ariaKey));
+    }
     select.addEventListener("change", function () {
       try { localStorage.setItem("makercost-language", select.value); } catch (_) {}
       if (i18n) i18n.apply(select.value);
+      if (i18n && themeButton) {
+        var ariaKey = document.documentElement.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+        themeButton.setAttribute("aria-label", i18n.translate(ariaKey));
+      }
       var search = document.querySelector("[data-calculator-search]");
       if (search) search.dispatchEvent(new Event("input", { bubbles: true }));
     });
@@ -68,7 +77,8 @@
       var language = languages[root.lang] || languages.en;
       if (icon) icon.textContent = selected === "dark" ? "☀" : "☾";
       if (label) label.textContent = selected === "dark" ? language.lightMode : language.darkMode;
-      button.setAttribute("aria-label", selected === "dark" ? "Switch to light theme" : "Switch to dark theme");
+      var ariaKey = selected === "dark" ? "Switch to light theme" : "Switch to dark theme";
+      button.setAttribute("aria-label", window.CalcSmithI18n ? window.CalcSmithI18n.translate(ariaKey) : ariaKey);
       if (persist) {
         try { localStorage.setItem("makercost-theme", selected); } catch (_) {}
       }
