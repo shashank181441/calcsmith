@@ -7,6 +7,7 @@
 <meta name="description" content="開始金額、年利率、期間を入力して、複利の効果を確認しましょう。">
 <meta name="author" content="MakerCost">
 <meta name="application-name" content="MakerCost">
+
 <link rel="canonical" href="https://makercost.pshashank.com.np/ja/compound-interest-calculator/">
 <link rel="alternate" hreflang="en" href="https://makercost.pshashank.com.np/compound-interest-calculator/">
 <link rel="alternate" hreflang="zh-CN" href="https://makercost.pshashank.com.np/zh-CN/compound-interest-calculator/">
@@ -47,13 +48,13 @@
 <style>:root{--accent:#884d35;--accent-dark:#d59a79}</style>
 <!-- AdSense: set adsenseClientId in site.config.mjs once your account is approved -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"複利計算機","url":"https://makercost.pshashank.com.np/ja/compound-interest-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MakerCost","item":"https://makercost.pshashank.com.np"},{"@type":"ListItem","position":2,"name":"複利計算機","item":"https://makercost.pshashank.com.np/ja/compound-interest-calculator/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What's the difference between simple and compound interest?","acceptedAnswer":{"@type":"Answer","text":"Simple interest is only paid on the original amount. Compound interest is paid on the original amount plus all interest already earned, which is why it accelerates over time."}},{"@type":"Question","name":"What is the rule of 72?","acceptedAnswer":{"@type":"Answer","text":"A quick estimate of doubling time: divide 72 by the annual rate. At 8% a year, money doubles roughly every 9 years."}},{"@type":"Question","name":"Does this include monthly contributions?","acceptedAnswer":{"@type":"Answer","text":"No — this calculator models a single lump sum. Regular contributions grow faster; that needs a savings-with-contributions calculator."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MakerCost","item":"https://makercost.pshashank.com.np/ja/"},{"@type":"ListItem","position":2,"name":"お金","item":"https://makercost.pshashank.com.np/ja/#money"},{"@type":"ListItem","position":3,"name":"複利計算機","item":"https://makercost.pshashank.com.np/ja/compound-interest-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"単利と複利の違いは何ですか？","acceptedAnswer":{"@type":"Answer","text":"単利は元金のみに利息が付きます。複利は元金に加えて得られた利息にも利息が付くため、時間とともに増加が加速します。"}},{"@type":"Question","name":"72の法則とは何ですか？","acceptedAnswer":{"@type":"Answer","text":"倍増するまでの期間を概算する方法です。72を年利で割ります。年利8%なら、約9年ごとに資金が倍になります。"}},{"@type":"Question","name":"毎月の積立は含まれますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。この計算機は一括預入をモデル化します。定期積立を含めるには、積立対応の貯蓄計算機が必要です。"}}]}</script>
 </head>
 <body>
 <header class="site-header">
 <nav><a class="brand" href="/ja/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost — Make with Clarity" width="400" height="90"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="400" height="90"></a>
-<div class="navlinks"><a href="/ja/#everyday">日常</a><a href="/ja/#money">お金</a><a href="/ja/#tools">計算ツール</a><a href="/ja/guide/how-to-calculate-handmade-cost/" data-i18n="guides">ガイド</a></div>
+<div class="navlinks"><a href="/ja/#everyday">日常</a><a href="/ja/#money">お金</a><a href="/ja/#tools">計算ツール</a><a href="/ja/guide/" data-i18n="guides">ガイド</a></div>
 <label class="language-select"><span class="sr-only">言語</span><select data-language-select aria-label="言語"><option value="en">English</option><option value="zh-CN">Chinese (Simplified)</option><option value="zh-TW">Chinese (Traditional)</option><option value="es">Español</option><option value="ar">العربية</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja" selected>日本語</option><option value="ru">Русский</option><option value="hi">हिन्दी</option></select></label>
 <button class="theme-toggle" type="button" data-theme-toggle aria-label="カラーテーマを切り替え"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label data-i18n="darkMode">ダークモード</span></button>
 </nav>
@@ -74,16 +75,16 @@
 </div>
 <div class="results" aria-live="polite" aria-atomic="true"></div>
 </form>
-<section class="how"><h2>仕組み</h2><p>Compound interest means you earn interest on your interest. The formula is A = P × (1 + r/n)^(n×t), where P is the starting amount, r the annual rate, n how many times per year interest compounds, and t the years.</p><p>More frequent compounding grows slightly faster: 8% compounded monthly ends higher than 8% compounded yearly, because each month's interest starts earning interest of its own.</p></section>
-<section class="faqs"><h2>よくある質問</h2><h3>What's the difference between simple and compound interest?</h3><p>Simple interest is only paid on the original amount. Compound interest is paid on the original amount plus all interest already earned, which is why it accelerates over time.</p><h3>What is the rule of 72?</h3><p>A quick estimate of doubling time: divide 72 by the annual rate. At 8% a year, money doubles roughly every 9 years.</p><h3>Does this include monthly contributions?</h3><p>No — this calculator models a single lump sum. Regular contributions grow faster; that needs a savings-with-contributions calculator.</p></section>
+<section class="how"><h2>仕組み</h2><p>複利とは、得られた利息にも利息が付くことです。式は A = P × (1 + r/n)^(n×t) で、P は元金、r は年利、n は年間の利息計算回数、t は年数です。</p><p>複利の頻度が高いほど通常はわずかに増えます。月次複利の8%は年次複利の8%より最終額が高くなります。毎月の利息にも次の利息が付くためです。</p><p>この計算機は、固定年利の初回預入額1件を、選択した頻度（年次、月次、日次）で複利計算します。開始額と期間を同じにして比較すると、金利や頻度の影響が分かります。成長倍率は最終残高と元金の比率で、年率換算リターンではありません。</p><p>実際の口座では実質年率が表示されたり、変動金利や異なる計算頻度が使われたりする場合があります。この試算には定期的な入出金、税金、手数料、インフレ、金利変更は含まれません。投資収益は不確実です。預金口座では条件を確認し、残高と期間に適用される利率を使ってください。</p><p>複利の頻度は、得られた利息をいつ残高に加えるかを変えるもので、表示された年利自体を変えるものではありません。同じ名目金利なら、頻度が高いほど通常は結果が少し増えますが、差は小さい場合があります。商品を比較する前に、表示金利が名目か実効か確認してください。</p></section>
+<section class="faqs"><h2>よくある質問</h2><h3>単利と複利の違いは何ですか？</h3><p>単利は元金のみに利息が付きます。複利は元金に加えて得られた利息にも利息が付くため、時間とともに増加が加速します。</p><h3>72の法則とは何ですか？</h3><p>倍増するまでの期間を概算する方法です。72を年利で割ります。年利8%なら、約9年ごとに資金が倍になります。</p><h3>毎月の積立は含まれますか？</h3><p>いいえ。この計算機は一括預入をモデル化します。定期積立を含めるには、積立対応の貯蓄計算機が必要です。</p></section>
 
 </article>
 </main>
 <footer class="site-footer"><div class="footer-inner">
 <div class="footer-brand-block"><a class="footer-brand" href="/ja/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost" width="190" height="41"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="190" height="41"></a><p>結果は情報提供のみを目的とした概算です。<br>© 2026 MakerCost</p></div>
-<div class="footer-links"><a href="/ja/about/">概要</a><a href="/ja/guide/how-to-calculate-handmade-cost/">ガイド</a><a href="/ja/contact/">お問い合わせ</a><a href="/ja/privacy/">プライバシー</a><a href="/ja/terms/">利用規約</a></div>
+<div class="footer-links"><a href="/ja/about/">概要</a><a href="/ja/guide/" data-i18n="guides">ガイド</a><a href="/ja/contact/">お問い合わせ</a><a href="/ja/privacy/">プライバシー</a><a href="/ja/terms/">利用規約</a></div>
 </div></footer>
-<script src="/i18n.js?v=da86b0768c" defer></script>
+<script src="/i18n.js?v=2a94645271" defer></script>
 <script src="/runtime.js?v=88c5435502" defer></script>
 <script src="/formulas.js" defer></script>
 </body>

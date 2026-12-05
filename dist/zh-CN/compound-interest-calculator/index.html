@@ -7,6 +7,7 @@
 <meta name="description" content="输入本金、年利率和期限，了解复利的增长效果。">
 <meta name="author" content="MakerCost">
 <meta name="application-name" content="MakerCost">
+
 <link rel="canonical" href="https://makercost.pshashank.com.np/zh-CN/compound-interest-calculator/">
 <link rel="alternate" hreflang="en" href="https://makercost.pshashank.com.np/compound-interest-calculator/">
 <link rel="alternate" hreflang="zh-CN" href="https://makercost.pshashank.com.np/zh-CN/compound-interest-calculator/">
@@ -47,13 +48,13 @@
 <style>:root{--accent:#884d35;--accent-dark:#d59a79}</style>
 <!-- AdSense: set adsenseClientId in site.config.mjs once your account is approved -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"复利计算器","url":"https://makercost.pshashank.com.np/zh-CN/compound-interest-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MakerCost","item":"https://makercost.pshashank.com.np"},{"@type":"ListItem","position":2,"name":"复利计算器","item":"https://makercost.pshashank.com.np/zh-CN/compound-interest-calculator/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What's the difference between simple and compound interest?","acceptedAnswer":{"@type":"Answer","text":"Simple interest is only paid on the original amount. Compound interest is paid on the original amount plus all interest already earned, which is why it accelerates over time."}},{"@type":"Question","name":"What is the rule of 72?","acceptedAnswer":{"@type":"Answer","text":"A quick estimate of doubling time: divide 72 by the annual rate. At 8% a year, money doubles roughly every 9 years."}},{"@type":"Question","name":"Does this include monthly contributions?","acceptedAnswer":{"@type":"Answer","text":"No — this calculator models a single lump sum. Regular contributions grow faster; that needs a savings-with-contributions calculator."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MakerCost","item":"https://makercost.pshashank.com.np/zh-CN/"},{"@type":"ListItem","position":2,"name":"理财","item":"https://makercost.pshashank.com.np/zh-CN/#money"},{"@type":"ListItem","position":3,"name":"复利计算器","item":"https://makercost.pshashank.com.np/zh-CN/compound-interest-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"单利和复利有什么区别？","acceptedAnswer":{"@type":"Answer","text":"单利只按原始金额计算利息。复利则按原始金额加上已赚取的利息继续计息，因此会随时间加速增长。"}},{"@type":"Question","name":"72 法则是什么？","acceptedAnswer":{"@type":"Answer","text":"可用 72 除以年利率，快速估算翻倍所需时间。年利率为 8% 时，资金大约每 9 年翻一倍。"}},{"@type":"Question","name":"这包括每月追加存款吗？","acceptedAnswer":{"@type":"Answer","text":"不包括。本计算器模拟一次性存款。定期追加存款会产生不同的增长结果，需要使用包含定期存款的储蓄计算器。"}}]}</script>
 </head>
 <body>
 <header class="site-header">
 <nav><a class="brand" href="/zh-CN/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost — Make with Clarity" width="400" height="90"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="400" height="90"></a>
-<div class="navlinks"><a href="/zh-CN/#everyday">日常</a><a href="/zh-CN/#money">理财</a><a href="/zh-CN/#tools">计算器</a><a href="/zh-CN/guide/how-to-calculate-handmade-cost/" data-i18n="guides">指南</a></div>
+<div class="navlinks"><a href="/zh-CN/#everyday">日常</a><a href="/zh-CN/#money">理财</a><a href="/zh-CN/#tools">计算器</a><a href="/zh-CN/guide/" data-i18n="guides">指南</a></div>
 <label class="language-select"><span class="sr-only">语言</span><select data-language-select aria-label="语言"><option value="en">English</option><option value="zh-CN" selected>Chinese (Simplified)</option><option value="zh-TW">Chinese (Traditional)</option><option value="es">Español</option><option value="ar">العربية</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ru">Русский</option><option value="hi">हिन्दी</option></select></label>
 <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换颜色主题"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label data-i18n="darkMode">深色模式</span></button>
 </nav>
@@ -74,16 +75,16 @@
 </div>
 <div class="results" aria-live="polite" aria-atomic="true"></div>
 </form>
-<section class="how"><h2>工作原理</h2><p>Compound interest means you earn interest on your interest. The formula is A = P × (1 + r/n)^(n×t), where P is the starting amount, r the annual rate, n how many times per year interest compounds, and t the years.</p><p>More frequent compounding grows slightly faster: 8% compounded monthly ends higher than 8% compounded yearly, because each month's interest starts earning interest of its own.</p></section>
-<section class="faqs"><h2>常见问题</h2><h3>What's the difference between simple and compound interest?</h3><p>Simple interest is only paid on the original amount. Compound interest is paid on the original amount plus all interest already earned, which is why it accelerates over time.</p><h3>What is the rule of 72?</h3><p>A quick estimate of doubling time: divide 72 by the annual rate. At 8% a year, money doubles roughly every 9 years.</p><h3>Does this include monthly contributions?</h3><p>No — this calculator models a single lump sum. Regular contributions grow faster; that needs a savings-with-contributions calculator.</p></section>
+<section class="how"><h2>工作原理</h2><p>复利是指已赚取的利息也会继续产生利息。公式为 A = P × (1 + r/n)^(n×t)，其中 P 是初始金额，r 是年利率，n 是每年计息次数，t 是年数。</p><p>计息频率越高，增长通常略快：按月复利的 8% 最终金额会高于按年复利的 8%，因为每个月新增的利息也会继续产生利息。</p><p>此计算器模拟一笔按固定年利率增长的初始存款，并按所选频率（每年、每月或每日）计息。保持初始金额和期限不变，再比较利率或计息频率的影响。增长倍数表示最终余额与原始金额之比，并非年化回报率。</p><p>实际账户可能标示年化收益率，使用浮动利率，或按其他频率计息。本估算不包含定期存取款、税费、通胀或利率变化。投资回报并不确定；储蓄账户请查看服务方条款，并使用适用于您的余额和期限的利率。</p><p>复利频率决定已赚取的利息何时计入余额，并不会改变宣传的年利率本身。在相同名义利率下，更频繁计息通常会略微提高结果，但差异可能很小。比较产品前，请确认利率是名义利率还是实际收益率。</p></section>
+<section class="faqs"><h2>常见问题</h2><h3>单利和复利有什么区别？</h3><p>单利只按原始金额计算利息。复利则按原始金额加上已赚取的利息继续计息，因此会随时间加速增长。</p><h3>72 法则是什么？</h3><p>可用 72 除以年利率，快速估算翻倍所需时间。年利率为 8% 时，资金大约每 9 年翻一倍。</p><h3>这包括每月追加存款吗？</h3><p>不包括。本计算器模拟一次性存款。定期追加存款会产生不同的增长结果，需要使用包含定期存款的储蓄计算器。</p></section>
 
 </article>
 </main>
 <footer class="site-footer"><div class="footer-inner">
 <div class="footer-brand-block"><a class="footer-brand" href="/zh-CN/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost" width="190" height="41"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="190" height="41"></a><p>结果仅为信息参考和估算。<br>© 2026 MakerCost</p></div>
-<div class="footer-links"><a href="/zh-CN/about/">关于</a><a href="/zh-CN/guide/how-to-calculate-handmade-cost/">指南</a><a href="/zh-CN/contact/">联系</a><a href="/zh-CN/privacy/">隐私</a><a href="/zh-CN/terms/">条款</a></div>
+<div class="footer-links"><a href="/zh-CN/about/">关于</a><a href="/zh-CN/guide/" data-i18n="guides">指南</a><a href="/zh-CN/contact/">联系</a><a href="/zh-CN/privacy/">隐私</a><a href="/zh-CN/terms/">条款</a></div>
 </div></footer>
-<script src="/i18n.js?v=da86b0768c" defer></script>
+<script src="/i18n.js?v=2a94645271" defer></script>
 <script src="/runtime.js?v=88c5435502" defer></script>
 <script src="/formulas.js" defer></script>
 </body>

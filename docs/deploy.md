@@ -16,6 +16,15 @@ language, adds reciprocal `hreflang` and self-canonical links, and lists all
 language URLs in the sitemap. The language selector links to the equivalent page
 in the selected language.
 
+## HTTPS
+
+The generated canonical URLs and sitemap use HTTPS, but static output cannot
+redirect incoming HTTP requests. Enable HTTPS enforcement at the host. For
+GitHub Pages, use **Repository Settings → Pages → Enforce HTTPS** after the
+custom-domain certificate is ready. For other hosts, enable their HTTPS redirect
+or “always use HTTPS” setting and verify that an HTTP request redirects once to
+the HTTPS URL.
+
 ## Vercel (fastest)
 
 ```bash
@@ -42,8 +51,10 @@ The included Pages workflow uploads `dist/`; GitHub Pages automatically serves i
 
 ## After the first deploy
 
-1. Verify the site in Google Search Console (add the verification meta tag via
-   `headExtra` in `site.config.mjs`).
-2. Submit `https://yourdomain.com/sitemap.xml` in Search Console.
-3. Be patient: new sites typically take weeks to index and 6–12 months to build
+1. Add the HTML-tag verification value from Google Search Console to
+   `googleSiteVerification` in `site.config.mjs`, rebuild, and deploy. The
+   generator emits it as a `google-site-verification` meta tag. Alternatively,
+   verify domain ownership with a DNS TXT record at your DNS provider.
+2. In Search Console, submit `https://yourdomain.com/sitemap.xml`.
+3. Be patient: new sites may take weeks to be crawled and longer to earn
    meaningful search traffic. That timeline is normal, not a failure.

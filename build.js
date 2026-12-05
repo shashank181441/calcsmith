@@ -316,6 +316,7 @@ function shell({ title, description, path, body, jsonLd = [], noindex = false })
 <meta name="description" content="${esc(description)}">
 <meta name="author" content="${esc(site.name)}">
 <meta name="application-name" content="${esc(site.name)}">
+${site.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(site.googleSiteVerification)}">` : ""}
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(url(path))}">`}
 ${hreflang}
 <meta property="og:site_name" content="${esc(site.name)}">
@@ -349,7 +350,7 @@ ${ld}
 <body>
 <header class="site-header">
 <nav><a class="brand" href="/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost — Make with Clarity" width="400" height="90"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="400" height="90"></a>
-<div class="navlinks">${site.categories.map((c) => `<a href="/#${esc(c.id)}">${esc(c.title)}</a>`).join("")}<a href="/guide/how-to-calculate-handmade-cost/" data-i18n="guides">Guides</a></div>
+<div class="navlinks">${site.categories.map((c) => `<a href="/#${esc(c.id)}">${esc(c.title)}</a>`).join("")}<a href="/guide/" data-i18n="guides">Guides</a></div>
 <label class="language-select"><span class="sr-only">Language</span><select data-language-select aria-label="Language">${languageOptions}</select></label>
 <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label data-i18n="darkMode">Dark mode</span></button>
 </nav>
@@ -359,7 +360,7 @@ ${body}
 </main>
 <footer class="site-footer"><div class="footer-inner">
 <div class="footer-brand-block"><a class="footer-brand" href="/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost" width="190" height="41"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="190" height="41"></a><p>${esc(site.footerNote)}<br>© ${new Date().getFullYear()} ${esc(site.name)}</p></div>
-<div class="footer-links"><a href="/about/">About</a><a href="/guide/how-to-calculate-handmade-cost/">Guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+<div class="footer-links"><a href="/about/">About</a><a href="/guide/" data-i18n="guides">Guides</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
 </div></footer>
 <script src="${assetUrl("i18n.js")}" defer></script>
 <script src="${assetUrl("runtime.js")}" defer></script>
@@ -411,6 +412,19 @@ function fieldHtml(f) {
   return `<div class="field" data-field="${esc(f.id)}"><label for="${esc(f.id)}" data-i18n-key="${esc(f.id)}">${esc(f.label)}</label><div class="inwrap">${control}${f.unit ? `<span class="unit">${esc(f.unit)}</span>` : ""}</div></div>`;
 }
 
+function breadcrumbJsonLd(items) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: url(item.path),
+    })),
+  };
+}
+
 function calcPage(c) {
   const related = calcs
     .filter((x) => x.category === c.category && x.slug !== c.slug)
@@ -431,19 +445,14 @@ function calcPage(c) {
       operatingSystem: "Any",
       offers: { "@type": "Offer", price: "0" },
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: site.name, item: site.url },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: c.h1,
-          item: url(`/${c.slug}/`),
-        },
-      ],
-    },
+    breadcrumbJsonLd([
+      { name: site.name, path: "/" },
+      {
+        name: site.categories.find((category) => category.id === c.category).title,
+        path: `/#${c.category}`,
+      },
+      { name: c.h1, path: `/${c.slug}/` },
+    ]),
   ];
   if (c.faqs?.length)
     jsonLd.push({
@@ -545,13 +554,27 @@ ${paragraphs.map((p) => `<p>${esc(p)}</p>`).join("\n")}
     description: paragraphs[0],
     path,
     body,
+    jsonLd: [breadcrumbJsonLd([
+      { name: site.name, path: "/" },
+      { name: title, path },
+    ])],
   });
 }
 
 // Helper to create a page with raw HTML (used for guides with richer structure)
 function rawPage(title, path, htmlBody, description) {
   const body = `<article class="calc"><h1>${esc(title)}</h1>${htmlBody}</article>`;
-  return shell({ title: `${title} — ${site.name}`, description, path, body });
+  return shell({
+    title: `${title} — ${site.name}`,
+    description,
+    path,
+    body,
+    jsonLd: [breadcrumbJsonLd([
+      { name: site.name, path: "/" },
+      { name: "Guides", path: "/guide/" },
+      { name: title, path },
+    ])],
+  });
 }
 
 /* ---------- write ---------- */
@@ -590,7 +613,10 @@ for (const c of calcs) {
 
 const about = site.aboutParagraphs ?? [
   `${site.name} is a collection of free online calculators. ${site.tagline}`,
+  "MakerCost was created by Shashank Pandey, a full-stack engineer.",
   "Every calculator runs entirely in your browser — nothing you type is sent to a server.",
+  "Material and packaging costs use the purchase price and the share consumed. Labor cost is hours multiplied by the hourly rate. Batch cost adds those items to overhead, utilities and miscellaneous expenses; unit cost divides by sellable units after defective items are removed. Pricing can apply a markup, target margin, or manual selling price.",
+  "These are estimates based on the inputs you provide, not audited accounts or financial advice. Add shipping, marketplace fees, taxes, and equipment wear where they apply; check local requirements before selling.",
 ];
 const privacy = site.privacyParagraphs ?? [
   "Your inputs never leave your browser: all calculations run locally on your device and are not transmitted or stored.",
@@ -745,6 +771,14 @@ const guides = [
 <p>Use the <a href="/jewellery-cost/">Jewellery Cost Calculator</a>.</p>
 <h2>General advice</h2>
 <p>Start with a thorough material bill‑of‑materials, include realistic labor rates, add overhead and utilities, then pick a pricing method from the <a href="/guide/markup-vs-profit-margin/">Markup vs. Profit Margin guide</a>.</p>
+<section class="pricing-channels">
+<h2>Wholesale vs. retail pricing</h2>
+<p>Set a retail price from your full unit cost, then decide separately whether wholesale orders leave enough profit. Include materials, packaging, paid production time, overhead, utilities, and expected defects. Track one-time setup costs separately and decide how you will recover them rather than silently ignoring them.</p>
+<p>Wholesale prices are lower because buyers resell the product. They still need to cover your unit cost and leave your target profit after volume discounts, payment fees, and shipping commitments. Ask buyers what retail margin they expect; a standard multiplier will not fit every product or market.</p>
+<p>For example, if the full unit cost is $8, a $12 wholesale price leaves $4 gross profit before selling expenses. If a retailer sells it for $24, the retailer has a 50% gross margin before its own costs. Check that the retail price is realistic for your market, and do not accept a wholesale price below your full cost on the assumption that volume will make up the loss.</p>
+<h2>Check every sales channel</h2>
+<p>Compare direct, marketplace, and wholesale sales separately. Account for platform and payment fees, fulfillment, returns, delivery, and tax treatment. If these costs differ by channel, use a distinct price or add a clearly tracked channel cost instead of treating every sale as equally profitable. Review local rules for displayed taxes and wholesale terms.</p>
+</section>
 `,
   },
 ];
@@ -756,6 +790,25 @@ for (const g of guides) {
     rawPage(g.title, `/${g.slug}/`, g.html, g.description),
   );
 }
+
+const guideIndexBody = `
+<p>Practical guides to batch costing, material and labor calculations, and pricing handmade products.</p>
+<ul>${guides.map((guide) => `<li><a href="/${guide.slug}/">${esc(guide.title)}</a></li>`).join("")}</ul>
+`;
+mkdirSync(join(OUT, "guide"), { recursive: true });
+writeFileSync(
+  join(OUT, "guide", "index.html"),
+  shell({
+    title: `Guides — ${site.name}`,
+    description: "Practical guides to calculating handmade product costs and choosing sustainable prices.",
+    path: "/guide/",
+    body: `<article class="calc"><h1>Guides</h1>${guideIndexBody}</article>`,
+    jsonLd: [breadcrumbJsonLd([
+      { name: site.name, path: "/" },
+      { name: "Guides", path: "/guide/" },
+    ])],
+  }),
+);
 
 writeFileSync(
   join(OUT, "privacy", "index.html"),

@@ -126,11 +126,14 @@ export default {
   },
   explanation: [
     "This calculator gathers candle batch details, material, packaging, and labor information, then uses the MakerCost costing engine to compute total costs, unit cost, and suggested selling price based on the selected pricing method.",
-    "Materials, packaging, and labor are entered via repeatable tables. The engine handles unit conversion, validates inputs, and returns a detailed financial breakdown."
+    "Materials, packaging, and labor rows accept repeatable entries. Compatible units are converted automatically, and the result includes a detailed cost breakdown.",
+    "Start with the exact purchase pack and its price, then enter only the amount used for the batch. For example, if a 1 kg bag costs $20 and a batch uses 250 g, the material cost is $5. The calculator converts compatible mass, volume, or count units; purchase and consumed units must stay within the same unit category. Add separate rows for different materials instead of blending their prices.",
+    "Count only packaging actually used, include every paid production task, and allocate a fair share of overhead such as studio rent or tool wear to the batch. Enter batch utilities and other expenses once to avoid double counting. Defective units reduce sellable quantity, so they increase the cost allocated to each remaining unit. Review the cost breakdown before choosing a markup or target margin; the suggested price is a starting point, not a guarantee of demand.",
+    "For candles, list wax by mass, fragrance oil by volume, and wicks, jars, lids, warning labels, and boxes by count. Include test pours or expected rejects in production yield and allocate their material use to the batch. Consider dye, embeds, vessel breakage, and cleanup time. Cure time is not automatically a labor charge unless you assign labor or overhead for it."
   ],
   faqs: [
-    { q: "Can I add multiple material rows?", a: "Yes – click the Add button next to Materials to add as many rows as needed. Each row needs name, quantities, units, and price." },
-    { q: "What units are supported for materials?", a: "Mass units: mg, g, kg, oz, lb. Volume units: ml, L, fl oz. Count units: pieces, units. Purchase and consumed units must be from the same category." },
-    { q: "How does the pricing method work?", a: "Markup adds a percentage on top of unit cost. Target margin computes the selling price needed to achieve the desired profit margin. Manual lets you set any selling price you like." }
+    { q: "Can I add multiple material rows?", a: "Yes. Use Add in Materials to create a row for each component; enter its purchase amount, price, and consumed amount." },
+    { q: "Which units can I use?", a: "Use matching categories: mass (mg, g, kg, oz, lb), volume (ml, L, fl oz), or count (pieces, units)." },
+    { q: "How is the selling price calculated?", a: "Markup adds a percentage to unit cost; target margin calculates the price for a profit share of revenue; manual pricing uses the price you enter." }
   ],
 };

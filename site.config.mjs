@@ -6,6 +6,7 @@ export default {
   url: "https://makercost.pshashank.com.np", // placeholder domain
   socialImage: "/makercost-social.png",
   socialImageAlt: "MakerCost — free calculators for handmade product costing and pricing",
+  googleSiteVerification: "",
   language: "en",
   locale: "en-US",
   currency: "USD",

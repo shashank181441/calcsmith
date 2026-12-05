@@ -114,11 +114,14 @@ export default {
   },
   explanation: [
     "This calculator gathers batch details, materials, packaging, and labor, then uses the costing engine to compute totals, unit cost, and pricing based on the selected method.",
-    "Materials, packaging, and labor are entered via repeatable tables; the engine handles unit conversion and validation."
+    "Materials, packaging, and labor rows accept repeatable entries. Compatible units are converted automatically, and the result includes a detailed cost breakdown.",
+    "Start with the exact purchase pack and its price, then enter only the amount used for the batch. For example, if a 1 kg bag costs $20 and a batch uses 250 g, the material cost is $5. The calculator converts compatible mass, volume, or count units; purchase and consumed units must stay within the same unit category. Add separate rows for different materials instead of blending their prices.",
+    "Count only packaging actually used, include every paid production task, and allocate a fair share of overhead such as studio rent or tool wear to the batch. Enter batch utilities and other expenses once to avoid double counting. Defective units reduce sellable quantity, so they increase the cost allocated to each remaining unit. Review the cost breakdown before choosing a markup or target margin; the suggested price is a starting point, not a guarantee of demand.",
+    "For products without a dedicated form, use the repeatable material, packaging, and labor rows to reflect your recipe or build list. Include both direct inputs and a sensible batch share of studio overhead and utilities. The result is most useful when every saleable unit has a consistent bill of materials, and when production quantity accounts for defects, samples, or items kept for photography."
   ],
   faqs: [
-    { q: "Can I add multiple material rows?", a: "Yes – use the Add button in the Materials section to add rows. Each row requires name, quantities, units, and price." },
-    { q: "What units are supported?", a: "Mass: mg, g, kg, oz, lb. Volume: ml, L, fl oz. Count: pieces, units. Purchase and consumed units must belong to the same category." },
-    { q: "How does the pricing method work?", a: "Markup adds a percentage on top of unit cost. Target margin computes the selling price needed for the desired profit margin. Manual lets you set any price." }
+    { q: "Can I add multiple material rows?", a: "Yes. Use Add in Materials to create a row for each component; enter its purchase amount, price, and consumed amount." },
+    { q: "Which units can I use?", a: "Use matching categories: mass (mg, g, kg, oz, lb), volume (ml, L, fl oz), or count (pieces, units)." },
+    { q: "How is the selling price calculated?", a: "Markup adds a percentage to unit cost; target margin calculates the price for a profit share of revenue; manual pricing uses the price you enter." }
   ],
 };

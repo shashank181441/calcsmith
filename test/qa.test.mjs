@@ -152,6 +152,12 @@ describe("Language support", () => {
       "Divide the percentage by 100 and multiply. A shortcut: 10% is the number with the decimal point moved one place left; 5% is half of that; 1% is two places left.",
       "Can percentage change be more than 100%?",
       "Yes. Going from 50 to 150 is a 200% increase. Anything more than doubling is an increase above 100%.",
+      "Material and packaging costs use the purchase price and the share consumed. Labor cost is hours multiplied by the hourly rate. Batch cost adds those items to overhead, utilities and miscellaneous expenses; unit cost divides by sellable units after defective items are removed. Pricing can apply a markup, target margin, or manual selling price.",
+      "These are estimates based on the inputs you provide, not audited accounts or financial advice. Add shipping, marketplace fees, taxes, and equipment wear where they apply; check local requirements before selling.",
+      "MakerCost was created by Shashank Pandey, a full-stack engineer.",
+      "Practical guides to batch costing, material and labor calculations, and pricing handmade products.",
+      "Practical guides to calculating handmade product costs and choosing sustainable prices.",
+      "Wholesale vs. retail pricing",
       "Every batch incurs costs from the following categories:",
       "Materials are bought in bulk (purchase quantity). Only a portion is used for a specific batch (consumed quantity). The engine converts both quantities to a common base unit before calculating the cost proportion.",
       "Results are estimates for informational purposes only.",
@@ -165,6 +171,53 @@ describe("Language support", () => {
         const translated = i18n.translate(text);
         assert.ok(translated, `${language.code} translated ${text}`);
         if (language.code !== "en") assert.notEqual(translated, text, `${language.code} left text untranslated: ${text}`);
+      }
+    }
+  });
+
+  it("credits the creator on every localized About page", () => {
+    const source = readFileSync(join(ROOT, "static", "i18n.js"), "utf8");
+    const document = { documentElement: { lang: "en" } };
+    const window = {};
+    vm.runInNewContext(source, { window, document });
+    const i18n = window.CalcSmithI18n;
+    const attribution = "MakerCost was created by Shashank Pandey, a full-stack engineer.";
+
+    for (const language of site.languages) {
+      document.documentElement.lang = language.code;
+      const localizedFile = language.code === site.language
+        ? join(DIST_ROOT, "about", "index.html")
+        : join(DIST_ROOT, language.code, "about", "index.html");
+      const html = readFileSync(localizedFile, "utf8");
+      assert.ok(
+        html.includes(i18n.translate(attribution)),
+        `${language.code} About page is missing creator attribution`,
+      );
+    }
+  });
+
+  it("translates every calculator explanation and FAQ into every supported language", async () => {
+    const window = {};
+    vm.runInNewContext(
+      readFileSync(join(ROOT, "static", "i18n.js"), "utf8"),
+      { window, document: { documentElement: { lang: "en" } } },
+    );
+    const i18n = window.CalcSmithI18n;
+    const files = readdirSync(CALC_ROOT).filter((name) => name.endsWith(".mjs"));
+    for (const file of files) {
+      const { default: calculator } = await import(pathToFileURL(join(CALC_ROOT, file)).href);
+      const copy = [
+        ...(calculator.explanation || []),
+        ...(calculator.faqs || []).flatMap(({ q, a }) => [q, a]),
+      ];
+      for (const language of site.languages.filter(({ code }) => code !== "en")) {
+        for (const text of copy) {
+          assert.notEqual(
+            i18n.languages[language.code].text[text],
+            undefined,
+            `${language.code} is missing: ${text}`,
+          );
+        }
       }
     }
   });
@@ -204,6 +257,7 @@ describe("Generated guide and site pages", () => {
       "markup-vs-profit-margin",
       "pricing-specific-products"
     ];
+    assert.ok(existsSync(join(DIST_ROOT, "guide", "index.html")), "guide index");
     for (const slug of guides) {
       assert.ok(existsSync(join(DIST_ROOT, "guide", slug, "index.html")), slug);
     }
@@ -213,12 +267,57 @@ describe("Generated guide and site pages", () => {
     const sitemap = readFileSync(join(DIST_ROOT, "sitemap.xml"), "utf8");
     const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
     assert.equal(new Set(urls).size, urls.length, "sitemap URLs must be unique");
-    assert.equal(urls.length, 16 * site.languages.length);
+    assert.equal(urls.length, 17 * site.languages.length);
     for (const language of site.languages) {
       assert.ok(urls.includes(`${site.url}${language.code === site.language ? "/" : `/${language.code}/`}`));
       assert.ok(urls.includes(`${site.url}${language.code === site.language ? "/guide/how-to-calculate-handmade-cost/" : `/${language.code}/guide/how-to-calculate-handmade-cost/`}`));
     }
   });
+
+  it("provides localized wholesale and retail pricing guidance", () => {
+    const english = readFileSync(
+      join(DIST_ROOT, "guide", "pricing-specific-products", "index.html"),
+      "utf8",
+    );
+    const section = english.match(/<section class="pricing-channels">([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(section, "pricing guidance section");
+    const sourceCopy = [...section.matchAll(/<(?:h2|p)>([\s\S]*?)<\/(?:h2|p)>/g)]
+      .map((match) => match[1].replace(/<[^>]+>/g, ""));
+    for (const language of site.languages.filter(({ code }) => code !== "en")) {
+      const localized = readFileSync(
+        join(DIST_ROOT, language.code, "guide", "pricing-specific-products", "index.html"),
+        "utf8",
+      );
+      for (const text of sourceCopy) {
+        assert.ok(
+          !localized.includes(text),
+          `${language.code} left pricing guidance untranslated: ${text}`,
+        );
+      }
+    }
+
+    const fullArticle = english.match(/<main>([\s\S]*?)<\/main>/)?.[1] || "";
+    const words = fullArticle
+      .replace(/<[^>]+>/g, " ")
+      .match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) || [];
+    assert.ok(words.length >= 300, `pricing guide has only ${words.length} words`);
+  });
+});
+
+describe("Calculator explanatory content", async () => {
+  const files = readdirSync(CALC_ROOT).filter((name) => name.endsWith(".mjs"));
+  for (const file of files) {
+    const { default: calculator } = await import(pathToFileURL(join(CALC_ROOT, file)).href);
+    it(`${calculator.slug} has 300–500 words of guidance and FAQs`, () => {
+      const html = readFileSync(join(DIST_ROOT, calculator.slug, "index.html"), "utf8");
+      const copy = [...html.matchAll(/<section class="(?:how|faqs)">([\s\S]*?)<\/section>/g)]
+        .map((match) => match[1].replace(/<[^>]+>/g, " "))
+        .join(" ");
+      const words = copy.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) || [];
+      assert.ok(words.length >= 300, `only ${words.length} words`);
+      assert.ok(words.length <= 500, `${words.length} words exceeds the guidance range`);
+    });
+  }
 });
 
 describe("Generated page metadata", () => {
@@ -236,6 +335,7 @@ describe("Generated page metadata", () => {
         "contact",
         "privacy",
         "terms",
+        "guide",
         "guide/how-to-calculate-handmade-cost",
         "guide/material-and-labor-costs",
         "guide/markup-vs-profit-margin",
@@ -262,6 +362,14 @@ describe("Generated page metadata", () => {
       assert.match(html, /<link rel="icon" type="image\/png" sizes="32x32" href="\/favicon-32x32\.png">/);
       assert.match(html, /<link rel="apple-touch-icon" sizes="180x180" href="\/apple-touch-icon\.png">/);
       assert.doesNotMatch(html, /\$\{site\.(?:name|tagline|url)\}/, `${file} contains an unsubstituted placeholder`);
+      if (site.googleSiteVerification) {
+        assert.match(
+          html,
+          new RegExp(`<meta name="google-site-verification" content="${site.googleSiteVerification}">`),
+        );
+      } else {
+        assert.doesNotMatch(html, /name="google-site-verification"/);
+      }
       if (path !== "/404.html") {
         for (const language of site.languages) {
           const localePath = language.code === site.language ? path : `/${language.code}${path}`;
@@ -287,6 +395,14 @@ describe("Generated page metadata", () => {
           );
         }
         assert.ok(html.includes(`<link rel="alternate" hreflang="x-default" href="${site.url}${path}">`));
+        if (path !== "/") {
+          const structuredData = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+            .map((match) => JSON.parse(match[1]));
+          assert.ok(
+            structuredData.some((data) => data["@type"] === "BreadcrumbList"),
+            `${file} is missing BreadcrumbList structured data`,
+          );
+        }
       }
     }
 

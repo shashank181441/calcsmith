@@ -43,6 +43,9 @@ export default {
   explanation: [
     "To find X% of a number, divide X by 100 and multiply by the number. For example, 25% of 200 is 25 ÷ 100 × 200 = 50.",
     "To find what percent X is of Y, divide X by Y and multiply by 100. Percentage change compares an old and a new value: (new − old) ÷ |old| × 100.",
+    "Use each mode for a different question: X% of Y scales a base amount; X as a percent of Y compares a part with a whole; percentage change compares a starting value with a new one. The base matters. A $20 change on $100 is 20%, but the same change on $50 is 40%. For percentage change, the calculator divides by the absolute starting value, so equal rises and falls have equal magnitude and opposite signs.",
+    "Percentage change is undefined when the starting value X is zero, and this calculator flags that case. Enter the old amount as X and the new amount as Y; a negative result means a decrease. Percentages can exceed 100% because the denominator is the starting value, not a fixed limit. Round only after calculating to avoid small errors.",
+    "Percentages are ratios and have no unit, but the values being compared should measure the same thing over comparable periods. For example, comparing spending in one month with savings over a different period may not be meaningful unless that is the comparison you intend."
   ],
   faqs: [
     { q: "How do I calculate a percentage without a calculator?", a: "Divide the percentage by 100 and multiply. A shortcut: 10% is the number with the decimal point moved one place left; 5% is half of that; 1% is two places left." },

@@ -23,6 +23,10 @@ export default {
   },
   explanation: [
     "The tip is the bill multiplied by the tip percentage. The total is the bill plus the tip, and splitting divides that total equally.",
+    "Enter the amount you want to use as the bill, choose a tip percentage, and enter the number of people sharing it. The calculation is bill × percentage ÷ 100; the total adds that tip to the bill, and each person's share divides the total equally. The calculator does not add tax, service charges, discounts, or separate fees, so decide whether they belong in the bill amount before calculating.",
+    "Tipping customs and tax practices vary by location and service. Some people calculate a tip before tax, while others use the after-tax total; this tool simply applies the percentage to the amount you enter. It does not judge what tip is appropriate. For an uneven split or different orders, use the result as an equal-share estimate and adjust the amounts separately.",
+    "Currency rounding can make the displayed per-person amount differ by a few cents from the exact total when multiplied back by the group size. For large groups, agree on how to handle any rounding remainder. The result is a planning aid, not a payment processor or a record of what anyone has paid.",
+    "Before confirming the result, decide whether the tip is based on the meal subtotal or a full bill that includes drinks and shared fees. The calculator treats all entered value as one pool, so it cannot allocate different rates or costs to individual people."
   ],
   faqs: [
     { q: "What is a standard tip?", a: "In the US, 15–20% is common for table service. Other countries vary widely — in many places 10% or rounding up is the norm, and in some, tipping isn't expected at all." },

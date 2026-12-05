@@ -32,6 +32,9 @@ export default {
   explanation: [
     "Compound interest means you earn interest on your interest. The formula is A = P × (1 + r/n)^(n×t), where P is the starting amount, r the annual rate, n how many times per year interest compounds, and t the years.",
     "More frequent compounding grows slightly faster: 8% compounded monthly ends higher than 8% compounded yearly, because each month's interest starts earning interest of its own.",
+    "This calculator models one starting deposit at a fixed annual rate. It applies the rate at the selected compounding frequency: yearly, monthly, or daily. Compare scenarios using the same starting amount and time span to see the effect of changing the rate or frequency. The growth multiple compares the final balance with the original amount; it is not an annualized return.",
+    "Actual accounts may quote an annual percentage yield, use a variable rate, or compound on a different schedule. This estimate does not include regular contributions or withdrawals, taxes, fees, inflation, or changes in rate. For an investment, returns are uncertain; for a savings account, check the provider's terms and use the rate that applies to your balance and period.",
+    "Compounding frequency changes when earned interest is added to the balance, not the advertised annual rate itself. A more frequent schedule usually produces a slightly higher result at the same nominal rate, but the difference may be small. Check whether a quoted rate is nominal or an effective yield before comparing products.",
   ],
   faqs: [
     { q: "What's the difference between simple and compound interest?", a: "Simple interest is only paid on the original amount. Compound interest is paid on the original amount plus all interest already earned, which is why it accelerates over time." },

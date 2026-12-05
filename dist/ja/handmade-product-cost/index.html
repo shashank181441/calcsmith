@@ -7,6 +7,7 @@
 <meta name="description" content="製品のバッチ情報を入力し、材料、パッケージ、人件費を記入して価格設定方法を選ぶと、原価と推奨販売価格が表示されます。">
 <meta name="author" content="MakerCost">
 <meta name="application-name" content="MakerCost">
+
 <link rel="canonical" href="https://makercost.pshashank.com.np/ja/handmade-product-cost/">
 <link rel="alternate" hreflang="en" href="https://makercost.pshashank.com.np/handmade-product-cost/">
 <link rel="alternate" hreflang="zh-CN" href="https://makercost.pshashank.com.np/zh-CN/handmade-product-cost/">
@@ -47,13 +48,13 @@
 <style>:root{--accent:#884d35;--accent-dark:#d59a79}</style>
 <!-- AdSense: set adsenseClientId in site.config.mjs once your account is approved -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ハンドメイド製品原価計算機","url":"https://makercost.pshashank.com.np/ja/handmade-product-cost/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MakerCost","item":"https://makercost.pshashank.com.np"},{"@type":"ListItem","position":2,"name":"ハンドメイド製品原価計算機","item":"https://makercost.pshashank.com.np/ja/handmade-product-cost/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I add multiple material rows?","acceptedAnswer":{"@type":"Answer","text":"Yes – use the Add button in the Materials section to add rows. Each row requires name, quantities, units, and price."}},{"@type":"Question","name":"What units are supported?","acceptedAnswer":{"@type":"Answer","text":"Mass: mg, g, kg, oz, lb. Volume: ml, L, fl oz. Count: pieces, units. Purchase and consumed units must belong to the same category."}},{"@type":"Question","name":"How does the pricing method work?","acceptedAnswer":{"@type":"Answer","text":"Markup adds a percentage on top of unit cost. Target margin computes the selling price needed for the desired profit margin. Manual lets you set any price."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MakerCost","item":"https://makercost.pshashank.com.np/ja/"},{"@type":"ListItem","position":2,"name":"計算ツール","item":"https://makercost.pshashank.com.np/ja/#tools"},{"@type":"ListItem","position":3,"name":"ハンドメイド製品原価計算機","item":"https://makercost.pshashank.com.np/ja/handmade-product-cost/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"材料を複数行追加できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。「材料」の「追加」を使い、材料ごとに行を作成して購入量、価格、使用量を入力してください。"}},{"@type":"Question","name":"どの単位を使用できますか？","acceptedAnswer":{"@type":"Answer","text":"同じ種類の単位を使用してください。重量（mg、g、kg、oz、lb）、体積（ml、L、fl oz）、個数（個、単位）があります。"}},{"@type":"Question","name":"販売価格はどのように計算されますか？","acceptedAnswer":{"@type":"Answer","text":"マークアップは単位原価に割合を上乗せします。目標利益率は売上に占める利益の割合から価格を算出し、手動設定では入力した価格を使用します。"}}]}</script>
 </head>
 <body>
 <header class="site-header">
 <nav><a class="brand" href="/ja/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost — Make with Clarity" width="400" height="90"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="400" height="90"></a>
-<div class="navlinks"><a href="/ja/#everyday">日常</a><a href="/ja/#money">お金</a><a href="/ja/#tools">計算ツール</a><a href="/ja/guide/how-to-calculate-handmade-cost/" data-i18n="guides">ガイド</a></div>
+<div class="navlinks"><a href="/ja/#everyday">日常</a><a href="/ja/#money">お金</a><a href="/ja/#tools">計算ツール</a><a href="/ja/guide/" data-i18n="guides">ガイド</a></div>
 <label class="language-select"><span class="sr-only">言語</span><select data-language-select aria-label="言語"><option value="en">English</option><option value="zh-CN">Chinese (Simplified)</option><option value="zh-TW">Chinese (Traditional)</option><option value="es">Español</option><option value="ar">العربية</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja" selected>日本語</option><option value="ru">Русский</option><option value="hi">हिन्दी</option></select></label>
 <button class="theme-toggle" type="button" data-theme-toggle aria-label="カラーテーマを切り替え"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label data-i18n="darkMode">ダークモード</span></button>
 </nav>
@@ -98,16 +99,16 @@
 </div>
 <div class="results" aria-live="polite" aria-atomic="true"></div>
 </form>
-<section class="how"><h2>仕組み</h2><p>This calculator gathers batch details, materials, packaging, and labor, then uses the costing engine to compute totals, unit cost, and pricing based on the selected method.</p><p>Materials, packaging, and labor are entered via repeatable tables; the engine handles unit conversion and validation.</p></section>
-<section class="faqs"><h2>よくある質問</h2><h3>Can I add multiple material rows?</h3><p>Yes – use the Add button in the Materials section to add rows. Each row requires name, quantities, units, and price.</p><h3>What units are supported?</h3><p>Mass: mg, g, kg, oz, lb. Volume: ml, L, fl oz. Count: pieces, units. Purchase and consumed units must belong to the same category.</p><h3>How does the pricing method work?</h3><p>Markup adds a percentage on top of unit cost. Target margin computes the selling price needed for the desired profit margin. Manual lets you set any price.</p></section>
+<section class="how"><h2>仕組み</h2><p>この計算機はバッチ、材料、包装、人件費の情報を集め、原価計算エンジンで合計、単位原価、選択した方法に基づく価格を算出します。</p><p>材料、包装、人件費は複数行で入力できます。対応する単位は自動換算され、結果には詳細な費用内訳が表示されます。</p><p>購入した商品の正確な容量と価格を入力し、バッチで実際に使った量だけを指定します。たとえば、1 kg の袋が20ドルで、バッチに250 g使う場合、材料費は5ドルです。対応する重量、体積、個数の単位を換算しますが、購入単位と使用単位は同じ種類である必要があります。材料ごとに別の行を追加してください。</p><p>実際に使用した包装だけを計上し、有償の製造作業をすべて含め、作業場の賃料や工具の消耗などの間接費を適切にバッチへ配分します。光熱費やその他の費用は二重計上を避けるため一度だけ入力します。不良品は販売可能数を減らし、残りの製品に割り当てられる原価を高めます。価格を決める前に内訳を確認してください。推奨価格は出発点であり、需要を保証するものではありません。</p><p>専用フォームがない製品では、繰り返し入力できる材料、包装、人件費の欄を使ってレシピや構成表を記録します。直接費に加え、作業場の間接費や光熱費も適切に分配してください。販売可能な各製品で材料表を統一し、不良品、サンプル、撮影用に確保する品を生産数量に含めると、より実用的な結果になります。</p></section>
+<section class="faqs"><h2>よくある質問</h2><h3>材料を複数行追加できますか？</h3><p>はい。「材料」の「追加」を使い、材料ごとに行を作成して購入量、価格、使用量を入力してください。</p><h3>どの単位を使用できますか？</h3><p>同じ種類の単位を使用してください。重量（mg、g、kg、oz、lb）、体積（ml、L、fl oz）、個数（個、単位）があります。</p><h3>販売価格はどのように計算されますか？</h3><p>マークアップは単位原価に割合を上乗せします。目標利益率は売上に占める利益の割合から価格を算出し、手動設定では入力した価格を使用します。</p></section>
 <section class="related"><h2>関連する計算ツール</h2><ul><li><a href="/ja/candle-cost/">キャンドル原価計算機</a></li><li><a href="/ja/jewellery-cost/">ジュエリー原価計算機</a></li><li><a href="/ja/soap-cost/">石鹸原価計算機</a></li></ul></section>
 </article>
 </main>
 <footer class="site-footer"><div class="footer-inner">
 <div class="footer-brand-block"><a class="footer-brand" href="/ja/" aria-label="MakerCost home"><img class="brand-logo brand-logo-light" src="/makercost-logo.svg" alt="MakerCost" width="190" height="41"><img class="brand-logo brand-logo-dark" src="/makercost-logo-dark.svg" alt="" aria-hidden="true" width="190" height="41"></a><p>結果は情報提供のみを目的とした概算です。<br>© 2026 MakerCost</p></div>
-<div class="footer-links"><a href="/ja/about/">概要</a><a href="/ja/guide/how-to-calculate-handmade-cost/">ガイド</a><a href="/ja/contact/">お問い合わせ</a><a href="/ja/privacy/">プライバシー</a><a href="/ja/terms/">利用規約</a></div>
+<div class="footer-links"><a href="/ja/about/">概要</a><a href="/ja/guide/" data-i18n="guides">ガイド</a><a href="/ja/contact/">お問い合わせ</a><a href="/ja/privacy/">プライバシー</a><a href="/ja/terms/">利用規約</a></div>
 </div></footer>
-<script src="/i18n.js?v=da86b0768c" defer></script>
+<script src="/i18n.js?v=2a94645271" defer></script>
 <script src="/runtime.js?v=88c5435502" defer></script>
 <script src="/formulas.js" defer></script>
 </body>
